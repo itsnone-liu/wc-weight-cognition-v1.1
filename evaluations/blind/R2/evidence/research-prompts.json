@@ -1,0 +1,2284 @@
+{
+  "generatedAt": "2026-12-22T16:35:51.733Z",
+  "method": "重放 research_trail 中的工具调用 + makeTools(maxChars=6000) 重建每轮 prompt（含系统提示词），不调用 LLM。",
+  "llmCalls": 659,
+  "runs": [
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t64",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 44766,
+      "promptTokens": 16401,
+      "toolTextChars": 11894
+    },
+    {
+      "seed": "session-0d06f047-3ce2-4755-abc3-8640515d2766#t6",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 42412,
+      "promptTokens": 16373,
+      "toolTextChars": 11031
+    },
+    {
+      "seed": "note_4fe4f3586f46",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 41632,
+      "promptTokens": 16320,
+      "toolTextChars": 12207
+    },
+    {
+      "seed": "session-a110e199-cdda-4111-8147-bcb9804fb949#t13",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 45436,
+      "promptTokens": 16243,
+      "toolTextChars": 12275
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 43899,
+      "promptTokens": 16186,
+      "toolTextChars": 11940
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t90",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 43699,
+      "promptTokens": 16071,
+      "toolTextChars": 11037
+    },
+    {
+      "seed": "session-05bb8cb2-a675-4fff-be32-47ff13c35698#t4",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 42865,
+      "promptTokens": 16024,
+      "toolTextChars": 9875
+    },
+    {
+      "seed": "session-40484592-74f8-4b1c-8e9b-c65f2a0ae777#t4",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 46846,
+      "promptTokens": 15975,
+      "toolTextChars": 13188
+    },
+    {
+      "seed": "session-a6e1bc76-bac8-4756-92b3-777df26f08ae#t4",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 44873,
+      "promptTokens": 15888,
+      "toolTextChars": 12673
+    },
+    {
+      "seed": "a8404499-fa3c-4702-85c4-3afde2886aa8#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 42824,
+      "promptTokens": 15550,
+      "toolTextChars": 10106
+    },
+    {
+      "seed": "2bb921ca-7c84-4962-a1ad-60673435602c#t1",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 42365,
+      "promptTokens": 15530,
+      "toolTextChars": 11244
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t67",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 43844,
+      "promptTokens": 15459,
+      "toolTextChars": 11133
+    },
+    {
+      "seed": "note_eb6bb8f826ad",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 41462,
+      "promptTokens": 15382,
+      "toolTextChars": 12051
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t143",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 43132,
+      "promptTokens": 15345,
+      "toolTextChars": 11140
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 42993,
+      "promptTokens": 15093,
+      "toolTextChars": 11076
+    },
+    {
+      "seed": "b435dbd4-7575-4b28-bc31-ab5468f09422#t1",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 48203,
+      "promptTokens": 14833,
+      "toolTextChars": 13771
+    },
+    {
+      "seed": "session-a6e1bc76-bac8-4756-92b3-777df26f08ae#t14",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 42098,
+      "promptTokens": 14814,
+      "toolTextChars": 9210
+    },
+    {
+      "seed": "session-3af37323-aae8-4da4-b441-6c04f2fbbe56#t26",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 45277,
+      "promptTokens": 14803,
+      "toolTextChars": 11989
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t59",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 44505,
+      "promptTokens": 14573,
+      "toolTextChars": 11855
+    },
+    {
+      "seed": "ce671b1c-c69e-4858-a8ac-29ed2e891ba4#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 45544,
+      "promptTokens": 14528,
+      "toolTextChars": 12352
+    },
+    {
+      "seed": "note_89ad59c917f2",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 41750,
+      "promptTokens": 14473,
+      "toolTextChars": 11947
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 44515,
+      "promptTokens": 14313,
+      "toolTextChars": 12277
+    },
+    {
+      "seed": "session-118e978a-81ab-4310-8163-21df4543c443#t12",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 41638,
+      "promptTokens": 14279,
+      "toolTextChars": 10018
+    },
+    {
+      "seed": "ffc5ee38-716b-4143-8437-f5ac958454fc#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 38373,
+      "promptTokens": 14259,
+      "toolTextChars": 9263
+    },
+    {
+      "seed": "note_d7d9f8fef87d",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 41388,
+      "promptTokens": 14236,
+      "toolTextChars": 11787
+    },
+    {
+      "seed": "e5a31217-71f0-4ff2-84fa-69f34b13423d#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 38766,
+      "promptTokens": 14222,
+      "toolTextChars": 9225
+    },
+    {
+      "seed": "session-b1809260-4d40-4b18-a8a9-749072cb9f74#t2",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 43607,
+      "promptTokens": 14193,
+      "toolTextChars": 11868
+    },
+    {
+      "seed": "session-62f0035a-23c6-4b1b-979f-fb8f48d6fa28#t86",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 44160,
+      "promptTokens": 14185,
+      "toolTextChars": 11921
+    },
+    {
+      "seed": "session-05bb8cb2-a675-4fff-be32-47ff13c35698#t13",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 40198,
+      "promptTokens": 14164,
+      "toolTextChars": 9681
+    },
+    {
+      "seed": "note_885454f57e03",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 40958,
+      "promptTokens": 14082,
+      "toolTextChars": 12032
+    },
+    {
+      "seed": "512e69c2-c247-486f-8e86-f0208f8548f0#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 46512,
+      "promptTokens": 13936,
+      "toolTextChars": 13117
+    },
+    {
+      "seed": "session-c417072b-9bc8-4839-bb6e-895e2124a217#t41",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 41672,
+      "promptTokens": 13923,
+      "toolTextChars": 10881
+    },
+    {
+      "seed": "session-ecd93098-94c0-4706-a762-abb931d1f049#t79",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 43329,
+      "promptTokens": 13911,
+      "toolTextChars": 10918
+    },
+    {
+      "seed": "session-b1809260-4d40-4b18-a8a9-749072cb9f74#t4",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 43017,
+      "promptTokens": 13864,
+      "toolTextChars": 11966
+    },
+    {
+      "seed": "note_1f7bbc7d2995",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 42390,
+      "promptTokens": 13823,
+      "toolTextChars": 12863
+    },
+    {
+      "seed": "note_dcbe6b774abf",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 39581,
+      "promptTokens": 13781,
+      "toolTextChars": 11337
+    },
+    {
+      "seed": "session-118e978a-81ab-4310-8163-21df4543c443#t13",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 43346,
+      "promptTokens": 13769,
+      "toolTextChars": 10869
+    },
+    {
+      "seed": "session-0fb477de-84d6-4d0d-a405-af1ca0fffc31#t7",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 43386,
+      "promptTokens": 13759,
+      "toolTextChars": 10932
+    },
+    {
+      "seed": "note_c19d180929df",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 40835,
+      "promptTokens": 13735,
+      "toolTextChars": 11856
+    },
+    {
+      "seed": "session-3170cbc1-265f-410a-b889-097227dd8bbb#t37",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 42987,
+      "promptTokens": 13733,
+      "toolTextChars": 10943
+    },
+    {
+      "seed": "session-25533126-5c26-45da-ab5c-1377f00f3c8a#t40",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 42290,
+      "promptTokens": 13660,
+      "toolTextChars": 10255
+    },
+    {
+      "seed": "model_topic_d7357d6870@MACHINE-A",
+      "kind": "topic",
+      "rounds": 3,
+      "promptChars": 39042,
+      "promptTokens": 13585,
+      "toolTextChars": 11965
+    },
+    {
+      "seed": "note_e3b50693ed86",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 40222,
+      "promptTokens": 13491,
+      "toolTextChars": 11172
+    },
+    {
+      "seed": "session-50887dbc-a217-4718-b692-b4b5e0af8b22#t1",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 39423,
+      "promptTokens": 13475,
+      "toolTextChars": 10092
+    },
+    {
+      "seed": "session-118e978a-81ab-4310-8163-21df4543c443#t8",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 43407,
+      "promptTokens": 13455,
+      "toolTextChars": 11018
+    },
+    {
+      "seed": "session-59b302e1-5d5d-405d-a9dd-e53d6fbe21f2#t45",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 42519,
+      "promptTokens": 13421,
+      "toolTextChars": 10400
+    },
+    {
+      "seed": "session-a74f16b7-f580-494c-b494-be701febc259#t2",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 40425,
+      "promptTokens": 13387,
+      "toolTextChars": 8822
+    },
+    {
+      "seed": "session-59b302e1-5d5d-405d-a9dd-e53d6fbe21f2#t50",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 42492,
+      "promptTokens": 13381,
+      "toolTextChars": 10781
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t143",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 44794,
+      "promptTokens": 13371,
+      "toolTextChars": 12069
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t143",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 44794,
+      "promptTokens": 13371,
+      "toolTextChars": 12069
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t70",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 43508,
+      "promptTokens": 13355,
+      "toolTextChars": 10851
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 40267,
+      "promptTokens": 13305,
+      "toolTextChars": 9578
+    },
+    {
+      "seed": "session-b1809260-4d40-4b18-a8a9-749072cb9f74#t6",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 39914,
+      "promptTokens": 13255,
+      "toolTextChars": 8898
+    },
+    {
+      "seed": "817bed1a-c9eb-4ce5-8522-14c335f12fca#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 40883,
+      "promptTokens": 13244,
+      "toolTextChars": 9325
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t71",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 42372,
+      "promptTokens": 13191,
+      "toolTextChars": 10213
+    },
+    {
+      "seed": "note_17b95114875a",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 38954,
+      "promptTokens": 13169,
+      "toolTextChars": 10605
+    },
+    {
+      "seed": "session-baefa2f8-f766-49af-8921-27e35a6f59fc#t10",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 38783,
+      "promptTokens": 13121,
+      "toolTextChars": 7096
+    },
+    {
+      "seed": "207cec6c-4753-400f-a58f-ec85972a6d05#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 41824,
+      "promptTokens": 13117,
+      "toolTextChars": 10537
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t116",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 42520,
+      "promptTokens": 13023,
+      "toolTextChars": 9833
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t143",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 43102,
+      "promptTokens": 13020,
+      "toolTextChars": 11291
+    },
+    {
+      "seed": "0771ea4b-a616-4792-9416-0fac246cd3a5#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 41215,
+      "promptTokens": 12937,
+      "toolTextChars": 9075
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t80",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 42621,
+      "promptTokens": 12934,
+      "toolTextChars": 10867
+    },
+    {
+      "seed": "session-40484592-74f8-4b1c-8e9b-c65f2a0ae777#t2",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 41314,
+      "promptTokens": 12889,
+      "toolTextChars": 9625
+    },
+    {
+      "seed": "session-59b302e1-5d5d-405d-a9dd-e53d6fbe21f2#t49",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 41689,
+      "promptTokens": 12874,
+      "toolTextChars": 10919
+    },
+    {
+      "seed": "note_f9fb8a28f3e7",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 37762,
+      "promptTokens": 12798,
+      "toolTextChars": 9928
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t51",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 42426,
+      "promptTokens": 12760,
+      "toolTextChars": 10360
+    },
+    {
+      "seed": "session-0717b300-87f2-4862-9dbe-2239fa51e135#t32",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 40591,
+      "promptTokens": 12756,
+      "toolTextChars": 9816
+    },
+    {
+      "seed": "note_8ea6e643a0c4",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 38032,
+      "promptTokens": 12708,
+      "toolTextChars": 9418
+    },
+    {
+      "seed": "note_c95a595ecf95",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 39700,
+      "promptTokens": 12695,
+      "toolTextChars": 9904
+    },
+    {
+      "seed": "session-118e978a-81ab-4310-8163-21df4543c443#t10",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 40954,
+      "promptTokens": 12689,
+      "toolTextChars": 8942
+    },
+    {
+      "seed": "note_799528524105",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 37249,
+      "promptTokens": 12656,
+      "toolTextChars": 9145
+    },
+    {
+      "seed": "session-189048b9-0579-48ab-9926-3f3110303d41#t5",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 40544,
+      "promptTokens": 12640,
+      "toolTextChars": 8960
+    },
+    {
+      "seed": "c3fdfb37-e176-4b89-ae9a-d20cb2b20ed9#t1",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 41192,
+      "promptTokens": 12638,
+      "toolTextChars": 9256
+    },
+    {
+      "seed": "session-118e978a-81ab-4310-8163-21df4543c443#t6",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 42157,
+      "promptTokens": 12605,
+      "toolTextChars": 9862
+    },
+    {
+      "seed": "session-59b302e1-5d5d-405d-a9dd-e53d6fbe21f2#t47",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 37535,
+      "promptTokens": 12571,
+      "toolTextChars": 9707
+    },
+    {
+      "seed": "session-62f0035a-23c6-4b1b-979f-fb8f48d6fa28#t67",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 41512,
+      "promptTokens": 12500,
+      "toolTextChars": 10202
+    },
+    {
+      "seed": "session-c2cbb777-72cc-415a-b352-fa6daaf26b22#t9",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 42386,
+      "promptTokens": 12407,
+      "toolTextChars": 10416
+    },
+    {
+      "seed": "session-0fb477de-84d6-4d0d-a405-af1ca0fffc31#t5",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 39543,
+      "promptTokens": 12330,
+      "toolTextChars": 7501
+    },
+    {
+      "seed": "note_6a9baca43006",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 34986,
+      "promptTokens": 12330,
+      "toolTextChars": 8368
+    },
+    {
+      "seed": "session-59b302e1-5d5d-405d-a9dd-e53d6fbe21f2#t48",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 39591,
+      "promptTokens": 12320,
+      "toolTextChars": 8725
+    },
+    {
+      "seed": "model_topic_d4ef2e0e02@MACHINE-A",
+      "kind": "topic",
+      "rounds": 3,
+      "promptChars": 37038,
+      "promptTokens": 12306,
+      "toolTextChars": 10616
+    },
+    {
+      "seed": "591ac29d-f387-4959-a09f-bffd9d44959e#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 39867,
+      "promptTokens": 12234,
+      "toolTextChars": 10210
+    },
+    {
+      "seed": "session-25533126-5c26-45da-ab5c-1377f00f3c8a#t2",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 41515,
+      "promptTokens": 12195,
+      "toolTextChars": 10612
+    },
+    {
+      "seed": "session-59b302e1-5d5d-405d-a9dd-e53d6fbe21f2#t46",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 39677,
+      "promptTokens": 12165,
+      "toolTextChars": 9165
+    },
+    {
+      "seed": "session-a74f16b7-f580-494c-b494-be701febc259#t9",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 40743,
+      "promptTokens": 12155,
+      "toolTextChars": 10494
+    },
+    {
+      "seed": "session-3af37323-aae8-4da4-b441-6c04f2fbbe56#t28",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 41479,
+      "promptTokens": 12128,
+      "toolTextChars": 9145
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t119",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 38810,
+      "promptTokens": 12109,
+      "toolTextChars": 8465
+    },
+    {
+      "seed": "session-7752d295-f19c-4958-8b8f-f05d4c678989#t4",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 42120,
+      "promptTokens": 12090,
+      "toolTextChars": 10005
+    },
+    {
+      "seed": "591ac29d-f387-4959-a09f-bffd9d44959e#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 39670,
+      "promptTokens": 12025,
+      "toolTextChars": 9811
+    },
+    {
+      "seed": "session-3af37323-aae8-4da4-b441-6c04f2fbbe56#t17",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 39068,
+      "promptTokens": 11993,
+      "toolTextChars": 8418
+    },
+    {
+      "seed": "b56f5f20-0b9a-431c-8144-a535e69bd5b2#t1",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 34883,
+      "promptTokens": 11929,
+      "toolTextChars": 7886
+    },
+    {
+      "seed": "note_b7899389cf0b",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 38900,
+      "promptTokens": 11900,
+      "toolTextChars": 9502
+    },
+    {
+      "seed": "session-ecd93098-94c0-4706-a762-abb931d1f049#t69",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 39238,
+      "promptTokens": 11816,
+      "toolTextChars": 8708
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t90",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 36801,
+      "promptTokens": 11796,
+      "toolTextChars": 5153
+    },
+    {
+      "seed": "bd73d757-877f-4d2c-a4b0-acf79862df59#t1",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 41590,
+      "promptTokens": 11720,
+      "toolTextChars": 10814
+    },
+    {
+      "seed": "session-363ecd15-f50d-4262-82b4-faed641f3ef6#t3",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 40492,
+      "promptTokens": 11691,
+      "toolTextChars": 8964
+    },
+    {
+      "seed": "session-d65abcb7-4683-425d-964d-eabada4164f8#t3",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 40776,
+      "promptTokens": 11672,
+      "toolTextChars": 9539
+    },
+    {
+      "seed": "session-4d2ac142-1df2-4412-bc74-53cb7b424720#t8",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 35580,
+      "promptTokens": 11611,
+      "toolTextChars": 5001
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t21",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 40326,
+      "promptTokens": 11576,
+      "toolTextChars": 10184
+    },
+    {
+      "seed": "e09908cd-9eba-47c1-86e0-9343a7972e14#t1",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 36980,
+      "promptTokens": 11551,
+      "toolTextChars": 8591
+    },
+    {
+      "seed": "session-a3d4f587-8370-4d59-9986-6b85e4c822fc#t5",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 38391,
+      "promptTokens": 11549,
+      "toolTextChars": 7652
+    },
+    {
+      "seed": "session-118e978a-81ab-4310-8163-21df4543c443#t20",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 37953,
+      "promptTokens": 11547,
+      "toolTextChars": 7259
+    },
+    {
+      "seed": "session-0717b300-87f2-4862-9dbe-2239fa51e135#t42",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 37694,
+      "promptTokens": 11467,
+      "toolTextChars": 8120
+    },
+    {
+      "seed": "model_topic_4@mangzhong@desktop-n0hhqn3",
+      "kind": "topic",
+      "rounds": 3,
+      "promptChars": 35439,
+      "promptTokens": 11332,
+      "toolTextChars": 9936
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t56",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 38289,
+      "promptTokens": 11146,
+      "toolTextChars": 8085
+    },
+    {
+      "seed": "5a4b31e9-0632-4de1-9fb5-be53e7edfc9e#t1",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 33519,
+      "promptTokens": 11116,
+      "toolTextChars": 6048
+    },
+    {
+      "seed": "session-a57e312f-7a2d-41ef-9f7e-14684764c916#t2",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 35180,
+      "promptTokens": 11088,
+      "toolTextChars": 6440
+    },
+    {
+      "seed": "model_topic_d4ef2e0e02@MACHINE-A",
+      "kind": "topic",
+      "rounds": 3,
+      "promptChars": 33916,
+      "promptTokens": 11027,
+      "toolTextChars": 7650
+    },
+    {
+      "seed": "session-59b302e1-5d5d-405d-a9dd-e53d6fbe21f2#t9",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 36822,
+      "promptTokens": 11006,
+      "toolTextChars": 6711
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t11",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 38066,
+      "promptTokens": 11000,
+      "toolTextChars": 8652
+    },
+    {
+      "seed": "session-b54f089f-db30-45d5-8fb5-dc33383ead3c#t2",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 38051,
+      "promptTokens": 10911,
+      "toolTextChars": 6819
+    },
+    {
+      "seed": "model_topic_2@mangzhong@desktop-n0hhqn3",
+      "kind": "topic",
+      "rounds": 3,
+      "promptChars": 34825,
+      "promptTokens": 10812,
+      "toolTextChars": 9955
+    },
+    {
+      "seed": "session-53334760-88b7-4b99-980b-4c19327f4331#t5",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 38496,
+      "promptTokens": 10797,
+      "toolTextChars": 8170
+    },
+    {
+      "seed": "session-bd88973a-713f-4bc4-80c8-668ff46fd1ea#t5",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 37675,
+      "promptTokens": 10685,
+      "toolTextChars": 8247
+    },
+    {
+      "seed": "5a4b31e9-0632-4de1-9fb5-be53e7edfc9e#t1",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 31269,
+      "promptTokens": 10438,
+      "toolTextChars": 4906
+    },
+    {
+      "seed": "session-d65abcb7-4683-425d-964d-eabada4164f8#t6",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 36224,
+      "promptTokens": 10282,
+      "toolTextChars": 9350
+    },
+    {
+      "seed": "session-d65abcb7-4683-425d-964d-eabada4164f8#t6",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 35844,
+      "promptTokens": 10186,
+      "toolTextChars": 9824
+    },
+    {
+      "seed": "session-a3d4f587-8370-4d59-9986-6b85e4c822fc#t7",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 35608,
+      "promptTokens": 10128,
+      "toolTextChars": 6377
+    },
+    {
+      "seed": "session-d65abcb7-4683-425d-964d-eabada4164f8#t6",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 34165,
+      "promptTokens": 9688,
+      "toolTextChars": 8133
+    },
+    {
+      "seed": "session-b4313530-bd18-4852-a4dd-1396a1a4ad70#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 35452,
+      "promptTokens": 9598,
+      "toolTextChars": 8766
+    },
+    {
+      "seed": "session-0f36ca64-c851-4f2c-8a18-9506eca7d08e#t10",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 31616,
+      "promptTokens": 9261,
+      "toolTextChars": 6398
+    },
+    {
+      "seed": "session-0f7911b7-3dd3-4682-a08e-e8815e86bd51#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 32489,
+      "promptTokens": 9252,
+      "toolTextChars": 7853
+    },
+    {
+      "seed": "session-0fb477de-84d6-4d0d-a405-af1ca0fffc31#t8",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 31707,
+      "promptTokens": 9094,
+      "toolTextChars": 7228
+    },
+    {
+      "seed": "a1b806a4-fa27-4ae2-80ab-5cc87e3e02be#t1",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23661,
+      "promptTokens": 9080,
+      "toolTextChars": 6709
+    },
+    {
+      "seed": "session-12bcd18a-b1d0-4e7c-9261-fbc53da60c8f#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 32473,
+      "promptTokens": 9028,
+      "toolTextChars": 7617
+    },
+    {
+      "seed": "session-fecd5dac-4093-498e-ac83-10b726a2a883#t14",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 32070,
+      "promptTokens": 8936,
+      "toolTextChars": 6454
+    },
+    {
+      "seed": "model_topic_1@MACHINE-A",
+      "kind": "topic",
+      "rounds": 3,
+      "promptChars": 31065,
+      "promptTokens": 8866,
+      "toolTextChars": 8074
+    },
+    {
+      "seed": "session-a3d4f587-8370-4d59-9986-6b85e4c822fc#t6",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 29806,
+      "promptTokens": 8850,
+      "toolTextChars": 5472
+    },
+    {
+      "seed": "session-41a3a4f5-62a0-49da-bc48-070348eae329#t3",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 31528,
+      "promptTokens": 8726,
+      "toolTextChars": 7925
+    },
+    {
+      "seed": "session-d65abcb7-4683-425d-964d-eabada4164f8#t6",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 32085,
+      "promptTokens": 8703,
+      "toolTextChars": 7355
+    },
+    {
+      "seed": "session-d65abcb7-4683-425d-964d-eabada4164f8#t6",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 32282,
+      "promptTokens": 8679,
+      "toolTextChars": 7549
+    },
+    {
+      "seed": "session-d65abcb7-4683-425d-964d-eabada4164f8#t6",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 32357,
+      "promptTokens": 8643,
+      "toolTextChars": 8021
+    },
+    {
+      "seed": "session-aa5d8287-8521-4bc8-abc1-a86fec89033d#t3",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 29574,
+      "promptTokens": 8596,
+      "toolTextChars": 6425
+    },
+    {
+      "seed": "session-765235c1-4032-46cd-a4ba-93dcc9bba1bd#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 30166,
+      "promptTokens": 8502,
+      "toolTextChars": 6822
+    },
+    {
+      "seed": "7db43ad0-a60a-4ab6-b90c-e23a5e898f72#t1",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23697,
+      "promptTokens": 8277,
+      "toolTextChars": 6403
+    },
+    {
+      "seed": "session-05bb8cb2-a675-4fff-be32-47ff13c35698#t15",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 23353,
+      "promptTokens": 8073,
+      "toolTextChars": 6106
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t13",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 29334,
+      "promptTokens": 7735,
+      "toolTextChars": 5969
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t4",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 29317,
+      "promptTokens": 7720,
+      "toolTextChars": 5965
+    },
+    {
+      "seed": "b0c546ed-b506-419b-9397-018b57840362#t1",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 24190,
+      "promptTokens": 7641,
+      "toolTextChars": 6581
+    },
+    {
+      "seed": "session-4d2ac142-1df2-4412-bc74-53cb7b424720#t36",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 24817,
+      "promptTokens": 7614,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "session-baefa2f8-f766-49af-8921-27e35a6f59fc#t18",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 27162,
+      "promptTokens": 7546,
+      "toolTextChars": 4113
+    },
+    {
+      "seed": "session-a110e199-cdda-4111-8147-bcb9804fb949#t8",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 24601,
+      "promptTokens": 7528,
+      "toolTextChars": 7154
+    },
+    {
+      "seed": "0427691c-e1a9-4db3-8013-6689db21a6ad#t1",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 23025,
+      "promptTokens": 7520,
+      "toolTextChars": 6091
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t90",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23334,
+      "promptTokens": 7462,
+      "toolTextChars": 5685
+    },
+    {
+      "seed": "session-baefa2f8-f766-49af-8921-27e35a6f59fc#t8",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23397,
+      "promptTokens": 7373,
+      "toolTextChars": 5975
+    },
+    {
+      "seed": "session-bdcb95b9-a5c0-4d71-b124-27eff6768a06#t3",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 24315,
+      "promptTokens": 7333,
+      "toolTextChars": 6551
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 23506,
+      "promptTokens": 7293,
+      "toolTextChars": 6452
+    },
+    {
+      "seed": "c86d558e-9cf8-4a21-8867-96eff9a59cb1#t1",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 24110,
+      "promptTokens": 7288,
+      "toolTextChars": 6724
+    },
+    {
+      "seed": "session-a110e199-cdda-4111-8147-bcb9804fb949#t13",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 25909,
+      "promptTokens": 7287,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "session-c498ab90-c4ab-48f9-96e5-4c5ea38d8592#t18",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 21883,
+      "promptTokens": 7278,
+      "toolTextChars": 4888
+    },
+    {
+      "seed": "session-baefa2f8-f766-49af-8921-27e35a6f59fc#t21",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22864,
+      "promptTokens": 7275,
+      "toolTextChars": 5328
+    },
+    {
+      "seed": "note_b0c05b6e1f53",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 21365,
+      "promptTokens": 7249,
+      "toolTextChars": 6313
+    },
+    {
+      "seed": "session-4c2d71b6-8d92-4b04-a3ec-8f47c323f798#t26",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23289,
+      "promptTokens": 7246,
+      "toolTextChars": 5605
+    },
+    {
+      "seed": "session-124e50dc-2564-416a-a9f6-033d459c59be#t5",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23320,
+      "promptTokens": 7227,
+      "toolTextChars": 6155
+    },
+    {
+      "seed": "session-c498ab90-c4ab-48f9-96e5-4c5ea38d8592#t53",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22437,
+      "promptTokens": 7177,
+      "toolTextChars": 5269
+    },
+    {
+      "seed": "session-124e50dc-2564-416a-a9f6-033d459c59be#t14",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23221,
+      "promptTokens": 7167,
+      "toolTextChars": 6054
+    },
+    {
+      "seed": "session-a110e199-cdda-4111-8147-bcb9804fb949#t10",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 23663,
+      "promptTokens": 7155,
+      "toolTextChars": 6375
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t48",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23079,
+      "promptTokens": 7133,
+      "toolTextChars": 5726
+    },
+    {
+      "seed": "note_d3d8ae40120a",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 21616,
+      "promptTokens": 7133,
+      "toolTextChars": 6615
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t90",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23002,
+      "promptTokens": 7126,
+      "toolTextChars": 5362
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t90",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22973,
+      "promptTokens": 7117,
+      "toolTextChars": 5311
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t143",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23887,
+      "promptTokens": 7098,
+      "toolTextChars": 6314
+    },
+    {
+      "seed": "session-c498ab90-c4ab-48f9-96e5-4c5ea38d8592#t19",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23670,
+      "promptTokens": 7097,
+      "toolTextChars": 6067
+    },
+    {
+      "seed": "session-118e978a-81ab-4310-8163-21df4543c443#t11",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23405,
+      "promptTokens": 7082,
+      "toolTextChars": 5807
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 23395,
+      "promptTokens": 7029,
+      "toolTextChars": 6336
+    },
+    {
+      "seed": "session-c498ab90-c4ab-48f9-96e5-4c5ea38d8592#t56",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22635,
+      "promptTokens": 7022,
+      "toolTextChars": 5436
+    },
+    {
+      "seed": "session-05bb8cb2-a675-4fff-be32-47ff13c35698#t5",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 21471,
+      "promptTokens": 7003,
+      "toolTextChars": 4550
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t120",
+      "kind": "cross_project",
+      "rounds": 2,
+      "promptChars": 23542,
+      "promptTokens": 7000,
+      "toolTextChars": 5948
+    },
+    {
+      "seed": "note_99ebb4bcc2d9",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 21215,
+      "promptTokens": 6992,
+      "toolTextChars": 6300
+    },
+    {
+      "seed": "session-bdcb95b9-a5c0-4d71-b124-27eff6768a06#t29",
+      "kind": "cross_project",
+      "rounds": 2,
+      "promptChars": 22788,
+      "promptTokens": 6990,
+      "toolTextChars": 5683
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t143",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23377,
+      "promptTokens": 6950,
+      "toolTextChars": 5848
+    },
+    {
+      "seed": "note_d232a1433e51",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 21066,
+      "promptTokens": 6932,
+      "toolTextChars": 5658
+    },
+    {
+      "seed": "note_44ec50bb841f",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 20515,
+      "promptTokens": 6928,
+      "toolTextChars": 5471
+    },
+    {
+      "seed": "session-62f0035a-23c6-4b1b-979f-fb8f48d6fa28#t66",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22490,
+      "promptTokens": 6924,
+      "toolTextChars": 5383
+    },
+    {
+      "seed": "283c1d53-3d93-4582-bf82-979c2fb0d14d#t1",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23149,
+      "promptTokens": 6873,
+      "toolTextChars": 5672
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t8",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 23144,
+      "promptTokens": 6858,
+      "toolTextChars": 6649
+    },
+    {
+      "seed": "note_641e7916ece6",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 20409,
+      "promptTokens": 6853,
+      "toolTextChars": 5406
+    },
+    {
+      "seed": "session-baefa2f8-f766-49af-8921-27e35a6f59fc#t6",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22542,
+      "promptTokens": 6838,
+      "toolTextChars": 5326
+    },
+    {
+      "seed": "session-a74f16b7-f580-494c-b494-be701febc259#t8",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 22662,
+      "promptTokens": 6815,
+      "toolTextChars": 5109
+    },
+    {
+      "seed": "session-baefa2f8-f766-49af-8921-27e35a6f59fc#t15",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 23345,
+      "promptTokens": 6808,
+      "toolTextChars": 5782
+    },
+    {
+      "seed": "session-bdcb95b9-a5c0-4d71-b124-27eff6768a06#t47",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 23118,
+      "promptTokens": 6767,
+      "toolTextChars": 5554
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t50",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22920,
+      "promptTokens": 6754,
+      "toolTextChars": 5369
+    },
+    {
+      "seed": "session-bdcb95b9-a5c0-4d71-b124-27eff6768a06#t35",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22858,
+      "promptTokens": 6750,
+      "toolTextChars": 5248
+    },
+    {
+      "seed": "session-baefa2f8-f766-49af-8921-27e35a6f59fc#t7",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 22195,
+      "promptTokens": 6731,
+      "toolTextChars": 5128
+    },
+    {
+      "seed": "session-c498ab90-c4ab-48f9-96e5-4c5ea38d8592#t10",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22732,
+      "promptTokens": 6703,
+      "toolTextChars": 5512
+    },
+    {
+      "seed": "session-4d2ac142-1df2-4412-bc74-53cb7b424720#t3",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 23055,
+      "promptTokens": 6693,
+      "toolTextChars": 5965
+    },
+    {
+      "seed": "45b88cbe-22d2-4cd9-a8d4-1e917f16ed76#t1",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22987,
+      "promptTokens": 6693,
+      "toolTextChars": 6155
+    },
+    {
+      "seed": "session-c498ab90-c4ab-48f9-96e5-4c5ea38d8592#t16",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22900,
+      "promptTokens": 6672,
+      "toolTextChars": 5321
+    },
+    {
+      "seed": "session-bd8a9216-3512-47f7-81f9-0198ca39cc72#t11",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 22530,
+      "promptTokens": 6652,
+      "toolTextChars": 5306
+    },
+    {
+      "seed": "session-bd8a9216-3512-47f7-81f9-0198ca39cc72#t8",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 22943,
+      "promptTokens": 6649,
+      "toolTextChars": 5532
+    },
+    {
+      "seed": "session-bdcb95b9-a5c0-4d71-b124-27eff6768a06#t5",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22435,
+      "promptTokens": 6619,
+      "toolTextChars": 5051
+    },
+    {
+      "seed": "note_ba82879bdfd7",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 20511,
+      "promptTokens": 6606,
+      "toolTextChars": 5781
+    },
+    {
+      "seed": "session-ecd93098-94c0-4706-a762-abb931d1f049#t65",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22621,
+      "promptTokens": 6605,
+      "toolTextChars": 5126
+    },
+    {
+      "seed": "note_b293b2345f0b",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 21258,
+      "promptTokens": 6596,
+      "toolTextChars": 6158
+    },
+    {
+      "seed": "session-0f36ca64-c851-4f2c-8a18-9506eca7d08e#t9",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 21145,
+      "promptTokens": 6549,
+      "toolTextChars": 5478
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t39",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22610,
+      "promptTokens": 6527,
+      "toolTextChars": 5502
+    },
+    {
+      "seed": "note_3b436b60a467",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 20661,
+      "promptTokens": 6521,
+      "toolTextChars": 5496
+    },
+    {
+      "seed": "note_a2a51856fd18",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 21454,
+      "promptTokens": 6484,
+      "toolTextChars": 6200
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 21262,
+      "promptTokens": 6477,
+      "toolTextChars": 4321
+    },
+    {
+      "seed": "session-62f0035a-23c6-4b1b-979f-fb8f48d6fa28#t19",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 21197,
+      "promptTokens": 6472,
+      "toolTextChars": 3599
+    },
+    {
+      "seed": "session-c417072b-9bc8-4839-bb6e-895e2124a217#t82",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22902,
+      "promptTokens": 6471,
+      "toolTextChars": 5291
+    },
+    {
+      "seed": "session-6d248eaf-bce6-450c-a23d-2ea6332c8a48#t1",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 21271,
+      "promptTokens": 6466,
+      "toolTextChars": 4069
+    },
+    {
+      "seed": "note_976c84452ea3",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 18631,
+      "promptTokens": 6463,
+      "toolTextChars": 3762
+    },
+    {
+      "seed": "note_77ee91b74e4e",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 20260,
+      "promptTokens": 6461,
+      "toolTextChars": 5245
+    },
+    {
+      "seed": "session-506e519d-6b0d-40e7-bdf3-6c51e80a4a74#t2",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 22374,
+      "promptTokens": 6440,
+      "toolTextChars": 5447
+    },
+    {
+      "seed": "note_3b0af299c079",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 20225,
+      "promptTokens": 6430,
+      "toolTextChars": 5113
+    },
+    {
+      "seed": "note_65afcf91c248",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 20621,
+      "promptTokens": 6416,
+      "toolTextChars": 5547
+    },
+    {
+      "seed": "session-3170cbc1-265f-410a-b889-097227dd8bbb#t5",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 22318,
+      "promptTokens": 6403,
+      "toolTextChars": 5088
+    },
+    {
+      "seed": "48581b82-5824-4144-bf4e-50d2bd6a7269#t1",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 20848,
+      "promptTokens": 6391,
+      "toolTextChars": 5984
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t20",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 24721,
+      "promptTokens": 6347,
+      "toolTextChars": 2801
+    },
+    {
+      "seed": "session-bd8a9216-3512-47f7-81f9-0198ca39cc72#t9",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 22497,
+      "promptTokens": 6327,
+      "toolTextChars": 5186
+    },
+    {
+      "seed": "55e7b15f-a111-46f6-a002-578c37cb3c50#t1",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 22023,
+      "promptTokens": 6268,
+      "toolTextChars": 4330
+    },
+    {
+      "seed": "session-62f0035a-23c6-4b1b-979f-fb8f48d6fa28#t68",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 20902,
+      "promptTokens": 6255,
+      "toolTextChars": 3944
+    },
+    {
+      "seed": "session-b1809260-4d40-4b18-a8a9-749072cb9f74#t3",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 21020,
+      "promptTokens": 6227,
+      "toolTextChars": 4635
+    },
+    {
+      "seed": "session-3170cbc1-265f-410a-b889-097227dd8bbb#t12",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 21529,
+      "promptTokens": 6221,
+      "toolTextChars": 4023
+    },
+    {
+      "seed": "session-d65abcb7-4683-425d-964d-eabada4164f8#t3",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 22407,
+      "promptTokens": 6216,
+      "toolTextChars": 5330
+    },
+    {
+      "seed": "note_329e3b4c29d4",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 18190,
+      "promptTokens": 6201,
+      "toolTextChars": 4144
+    },
+    {
+      "seed": "session-4c2d71b6-8d92-4b04-a3ec-8f47c323f798#t35",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 21280,
+      "promptTokens": 6189,
+      "toolTextChars": 3864
+    },
+    {
+      "seed": "session-c498ab90-c4ab-48f9-96e5-4c5ea38d8592#t51",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 21677,
+      "promptTokens": 6183,
+      "toolTextChars": 4360
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t143",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 21520,
+      "promptTokens": 6180,
+      "toolTextChars": 4039
+    },
+    {
+      "seed": "session-50f66387-51b8-4954-b5a5-2bb7b9f83c01#t1",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 22322,
+      "promptTokens": 6161,
+      "toolTextChars": 5116
+    },
+    {
+      "seed": "model_topic_db224515df@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 19885,
+      "promptTokens": 6132,
+      "toolTextChars": 6456
+    },
+    {
+      "seed": "session-118e978a-81ab-4310-8163-21df4543c443#t9",
+      "kind": "open_sample",
+      "rounds": 2,
+      "promptChars": 21567,
+      "promptTokens": 6126,
+      "toolTextChars": 4050
+    },
+    {
+      "seed": "model_topic_db224515df@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 19866,
+      "promptTokens": 6075,
+      "toolTextChars": 6457
+    },
+    {
+      "seed": "model_topic_9a64707dd0@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 19470,
+      "promptTokens": 6054,
+      "toolTextChars": 6027
+    },
+    {
+      "seed": "model_topic_1@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 20001,
+      "promptTokens": 6014,
+      "toolTextChars": 6522
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t116",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 20636,
+      "promptTokens": 5994,
+      "toolTextChars": 4876
+    },
+    {
+      "seed": "note_8c83ecee9e08",
+      "kind": "note",
+      "rounds": 2,
+      "promptChars": 20144,
+      "promptTokens": 5983,
+      "toolTextChars": 5260
+    },
+    {
+      "seed": "bcb5b585-9bed-4c86-a1f2-73f62a5b9159#t1",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 21689,
+      "promptTokens": 5970,
+      "toolTextChars": 4556
+    },
+    {
+      "seed": "093a0d32-3f06-4456-a24b-d4339ef77911#t1",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 19869,
+      "promptTokens": 5901,
+      "toolTextChars": 4862
+    },
+    {
+      "seed": "model_topic_c363ec8b08@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 19119,
+      "promptTokens": 5801,
+      "toolTextChars": 5744
+    },
+    {
+      "seed": "model_topic_3@mangzhong@desktop-n0hhqn3",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 18986,
+      "promptTokens": 5780,
+      "toolTextChars": 5671
+    },
+    {
+      "seed": "model_topic_1@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 18970,
+      "promptTokens": 5618,
+      "toolTextChars": 5533
+    },
+    {
+      "seed": "model_topic_b2daaed324@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 19789,
+      "promptTokens": 5617,
+      "toolTextChars": 6291
+    },
+    {
+      "seed": "model_topic_1@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 18848,
+      "promptTokens": 5463,
+      "toolTextChars": 5416
+    },
+    {
+      "seed": "model_topic_2@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 19589,
+      "promptTokens": 5358,
+      "toolTextChars": 6131
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t17",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 20236,
+      "promptTokens": 5343,
+      "toolTextChars": 4746
+    },
+    {
+      "seed": "model_topic_1@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 19611,
+      "promptTokens": 5341,
+      "toolTextChars": 6175
+    },
+    {
+      "seed": "model_topic_1@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 17050,
+      "promptTokens": 5249,
+      "toolTextChars": 3653
+    },
+    {
+      "seed": "model_topic_3@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 18959,
+      "promptTokens": 5238,
+      "toolTextChars": 5526
+    },
+    {
+      "seed": "session-d182052c-a1ca-405d-bc72-953fb18b6fc9#t1",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 19159,
+      "promptTokens": 5132,
+      "toolTextChars": 5120
+    },
+    {
+      "seed": "session-71d8386d-0488-42da-9b78-4297862a2d10#t1",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 19131,
+      "promptTokens": 5119,
+      "toolTextChars": 5101
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t10",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 18334,
+      "promptTokens": 5048,
+      "toolTextChars": 4312
+    },
+    {
+      "seed": "model_topic_2@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 17324,
+      "promptTokens": 5043,
+      "toolTextChars": 3917
+    },
+    {
+      "seed": "session-baefa2f8-f766-49af-8921-27e35a6f59fc#t14",
+      "kind": "repeated_failure",
+      "rounds": 2,
+      "promptChars": 18585,
+      "promptTokens": 5030,
+      "toolTextChars": 3263
+    },
+    {
+      "seed": "session-c2743f8c-a2c3-4e0b-bd6a-dfcec1cd88e4#t19",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 17405,
+      "promptTokens": 4727,
+      "toolTextChars": 3215
+    },
+    {
+      "seed": "model_topic_3@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 16606,
+      "promptTokens": 4703,
+      "toolTextChars": 3293
+    },
+    {
+      "seed": "session-782aab7d-9a01-45de-9d80-9024037661d3#t1",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 17826,
+      "promptTokens": 4674,
+      "toolTextChars": 3836
+    },
+    {
+      "seed": "model_topic_d096040dca@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 17328,
+      "promptTokens": 4515,
+      "toolTextChars": 3916
+    },
+    {
+      "seed": "session-d71ac8a8-a975-44ca-987f-3986bc71de4a#t1",
+      "kind": "unexplained_failure",
+      "rounds": 2,
+      "promptChars": 16666,
+      "promptTokens": 4455,
+      "toolTextChars": 2909
+    },
+    {
+      "seed": "model_topic_1@mangzhong@desktop-n0hhqn3",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 15695,
+      "promptTokens": 4287,
+      "toolTextChars": 2406
+    },
+    {
+      "seed": "model_topic_2@MACHINE-A",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 14813,
+      "promptTokens": 3810,
+      "toolTextChars": 1438
+    },
+    {
+      "seed": "model_topic_1@mangzhong@desktop-n0hhqn3",
+      "kind": "topic",
+      "rounds": 2,
+      "promptChars": 14294,
+      "promptTokens": 3635,
+      "toolTextChars": 1059
+    },
+    {
+      "seed": "session-05bb8cb2-a675-4fff-be32-47ff13c35698#t14",
+      "kind": "unexplained_failure",
+      "rounds": 1,
+      "promptChars": 8409,
+      "promptTokens": 2495,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "session-05bb8cb2-a675-4fff-be32-47ff13c35698#t18",
+      "kind": "unexplained_failure",
+      "rounds": 1,
+      "promptChars": 8373,
+      "promptTokens": 2492,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    },
+    {
+      "seed": "periodic",
+      "kind": "reflect",
+      "rounds": 1,
+      "promptChars": 6495,
+      "promptTokens": 1627,
+      "toolTextChars": 0
+    }
+  ],
+  "totalPromptChars": 7957515,
+  "totalPromptTokens": 2481193,
+  "avgPromptTokensPerCall": 3765,
+  "byKind": {
+    "repeated_failure": {
+      "runs": 25,
+      "calls": 62,
+      "promptChars": 749922,
+      "promptTokens": 239685,
+      "toolTextChars": 175238
+    },
+    "unexplained_failure": {
+      "runs": 93,
+      "calls": 253,
+      "promptChars": 3087046,
+      "promptTokens": 935106,
+      "toolTextChars": 704777
+    },
+    "open_sample": {
+      "runs": 78,
+      "calls": 192,
+      "promptChars": 2474807,
+      "promptTokens": 781400,
+      "toolTextChars": 600207
+    },
+    "topic": {
+      "runs": 25,
+      "calls": 56,
+      "promptChars": 557528,
+      "promptTokens": 167661,
+      "toolTextChars": 149827
+    },
+    "cross_project": {
+      "runs": 2,
+      "calls": 4,
+      "promptChars": 46330,
+      "promptTokens": 13990,
+      "toolTextChars": 11631
+    },
+    "reflect": {
+      "runs": 12,
+      "calls": 12,
+      "promptChars": 77940,
+      "promptTokens": 19524,
+      "toolTextChars": 0
+    },
+    "note": {
+      "runs": 32,
+      "calls": 80,
+      "promptChars": 963942,
+      "promptTokens": 323827,
+      "toolTextChars": 262591
+    }
+  },
+  "top10PromptRuns": [
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t64",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 44766,
+      "promptTokens": 16401,
+      "toolTextChars": 11894
+    },
+    {
+      "seed": "session-0d06f047-3ce2-4755-abc3-8640515d2766#t6",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 42412,
+      "promptTokens": 16373,
+      "toolTextChars": 11031
+    },
+    {
+      "seed": "note_4fe4f3586f46",
+      "kind": "note",
+      "rounds": 3,
+      "promptChars": 41632,
+      "promptTokens": 16320,
+      "toolTextChars": 12207
+    },
+    {
+      "seed": "session-a110e199-cdda-4111-8147-bcb9804fb949#t13",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 45436,
+      "promptTokens": 16243,
+      "toolTextChars": 12275
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+      "kind": "repeated_failure",
+      "rounds": 3,
+      "promptChars": 43899,
+      "promptTokens": 16186,
+      "toolTextChars": 11940
+    },
+    {
+      "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t90",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 43699,
+      "promptTokens": 16071,
+      "toolTextChars": 11037
+    },
+    {
+      "seed": "session-05bb8cb2-a675-4fff-be32-47ff13c35698#t4",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 42865,
+      "promptTokens": 16024,
+      "toolTextChars": 9875
+    },
+    {
+      "seed": "session-40484592-74f8-4b1c-8e9b-c65f2a0ae777#t4",
+      "kind": "open_sample",
+      "rounds": 3,
+      "promptChars": 46846,
+      "promptTokens": 15975,
+      "toolTextChars": 13188
+    },
+    {
+      "seed": "session-a6e1bc76-bac8-4756-92b3-777df26f08ae#t4",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 44873,
+      "promptTokens": 15888,
+      "toolTextChars": 12673
+    },
+    {
+      "seed": "a8404499-fa3c-4702-85c4-3afde2886aa8#t1",
+      "kind": "unexplained_failure",
+      "rounds": 3,
+      "promptChars": 42824,
+      "promptTokens": 15550,
+      "toolTextChars": 10106
+    }
+  ],
+  "incrementalSaving": {
+    "note": "仅作量级示意：O(R^2)→O(R) 重发的证据通常占多轮 prompt 的一半以上",
+    "fullChars": 7957515
+  },
+  "note": "token = CJK 1/字 + 其它 0.25/字；实际 tokenizer 可能有 ±15% 偏差。"
+}

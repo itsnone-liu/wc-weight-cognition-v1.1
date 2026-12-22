@@ -1,0 +1,28 @@
+dup runs total 46 {
+  '2026-12-03': 27,
+  '2026-12-04': 1,
+  '2026-12-07': 3,
+  '2026-12-08': 2,
+  '2026-12-10': 1,
+  '2026-12-11': 1,
+  '2026-12-12': 1,
+  '2026-12-13': 1,
+  '2026-12-14': 1,
+  '2026-12-15': 1,
+  '2026-12-16': 1,
+  '2026-12-17': 2,
+  '2026-12-18': 1,
+  '2026-12-19': 1,
+  '2026-12-20': 1,
+  '2026-12-21': 1
+}
+runs since 12-10: 137 calls 353
+by kind since 12-10: {
+  unexplained_failure: { runs: 59, calls: 165, newcog: 7 },
+  open_sample: { runs: 31, calls: 86, newcog: 8 },
+  note: { runs: 32, calls: 80, newcog: 17 },
+  topic: { runs: 3, calls: 8, newcog: 0 },
+  reflect: { runs: 11, calls: 11, newcog: 0 },
+  repeated_failure: { runs: 1, calls: 3, newcog: 0 }
+}
+empty-obj runs since 12-10: 91

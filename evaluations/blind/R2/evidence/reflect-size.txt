@@ -1,0 +1,1 @@
+{"outcome":"dry_run","materialChars":21961,"material":{"experiences":12,"cognitions":24,"troubles":12,"leads":0,"compare":0,"opportunity":null}}

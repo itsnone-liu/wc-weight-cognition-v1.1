@@ -1,0 +1,13 @@
+{
+ "calls": 659,
+ "system": 1053082,
+ "seed": 311738,
+ "instr": 17659,
+ "evidenceResend": 1096456,
+ "evidenceNew": 807144,
+ "total": 2478935,
+ "evidenceResendShare": 0.442,
+ "systemShare": 0.425,
+ "seedShare": 0.126,
+ "evidenceNewShare": 0.326
+}

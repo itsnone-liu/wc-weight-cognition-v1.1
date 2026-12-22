@@ -1,0 +1,147 @@
+{
+ "generatedAt": "2026-12-22T16:22:42.369Z",
+ "method": "重放 research_trail 中的工具调用 + makeTools(maxChars=6000) 重建每轮 prompt（含系统提示词），不调用 LLM。",
+ "llmCalls": 659,
+ "runs": 267,
+ "totalPromptChars": 7957515,
+ "totalPromptTokens": 2481193,
+ "avgPromptTokensPerCall": 3765,
+ "byKind": {
+  "repeated_failure": {
+   "runs": 25,
+   "calls": 62,
+   "promptChars": 749922,
+   "promptTokens": 239685,
+   "toolTextChars": 175238
+  },
+  "unexplained_failure": {
+   "runs": 93,
+   "calls": 253,
+   "promptChars": 3087046,
+   "promptTokens": 935106,
+   "toolTextChars": 704777
+  },
+  "open_sample": {
+   "runs": 78,
+   "calls": 192,
+   "promptChars": 2474807,
+   "promptTokens": 781400,
+   "toolTextChars": 600207
+  },
+  "topic": {
+   "runs": 25,
+   "calls": 56,
+   "promptChars": 557528,
+   "promptTokens": 167661,
+   "toolTextChars": 149827
+  },
+  "cross_project": {
+   "runs": 2,
+   "calls": 4,
+   "promptChars": 46330,
+   "promptTokens": 13990,
+   "toolTextChars": 11631
+  },
+  "reflect": {
+   "runs": 12,
+   "calls": 12,
+   "promptChars": 77940,
+   "promptTokens": 19524,
+   "toolTextChars": 0
+  },
+  "note": {
+   "runs": 32,
+   "calls": 80,
+   "promptChars": 963942,
+   "promptTokens": 323827,
+   "toolTextChars": 262591
+  }
+ },
+ "top10PromptRuns": [
+  {
+   "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t64",
+   "kind": "open_sample",
+   "rounds": 3,
+   "promptChars": 44766,
+   "promptTokens": 16401,
+   "toolTextChars": 11894
+  },
+  {
+   "seed": "session-0d06f047-3ce2-4755-abc3-8640515d2766#t6",
+   "kind": "open_sample",
+   "rounds": 3,
+   "promptChars": 42412,
+   "promptTokens": 16373,
+   "toolTextChars": 11031
+  },
+  {
+   "seed": "note_4fe4f3586f46",
+   "kind": "note",
+   "rounds": 3,
+   "promptChars": 41632,
+   "promptTokens": 16320,
+   "toolTextChars": 12207
+  },
+  {
+   "seed": "session-a110e199-cdda-4111-8147-bcb9804fb949#t13",
+   "kind": "open_sample",
+   "rounds": 3,
+   "promptChars": 45436,
+   "promptTokens": 16243,
+   "toolTextChars": 12275
+  },
+  {
+   "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+   "kind": "repeated_failure",
+   "rounds": 3,
+   "promptChars": 43899,
+   "promptTokens": 16186,
+   "toolTextChars": 11940
+  },
+  {
+   "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t90",
+   "kind": "open_sample",
+   "rounds": 3,
+   "promptChars": 43699,
+   "promptTokens": 16071,
+   "toolTextChars": 11037
+  },
+  {
+   "seed": "session-05bb8cb2-a675-4fff-be32-47ff13c35698#t4",
+   "kind": "unexplained_failure",
+   "rounds": 3,
+   "promptChars": 42865,
+   "promptTokens": 16024,
+   "toolTextChars": 9875
+  },
+  {
+   "seed": "session-40484592-74f8-4b1c-8e9b-c65f2a0ae777#t4",
+   "kind": "open_sample",
+   "rounds": 3,
+   "promptChars": 46846,
+   "promptTokens": 15975,
+   "toolTextChars": 13188
+  },
+  {
+   "seed": "session-a6e1bc76-bac8-4756-92b3-777df26f08ae#t4",
+   "kind": "unexplained_failure",
+   "rounds": 3,
+   "promptChars": 44873,
+   "promptTokens": 15888,
+   "toolTextChars": 12673
+  },
+  {
+   "seed": "a8404499-fa3c-4702-85c4-3afde2886aa8#t1",
+   "kind": "unexplained_failure",
+   "rounds": 3,
+   "promptChars": 42824,
+   "promptTokens": 15550,
+   "toolTextChars": 10106
+  }
+ ],
+ "incrementalSaving": {
+  "note": "仅作量级示意：O(R^2)→O(R) 重发的证据通常占多轮 prompt 的一半以上",
+  "fullChars": 7957515
+ },
+ "note": "token = CJK 1/字 + 其它 0.25/字；实际 tokenizer 可能有 ±15% 偏差。"
+}

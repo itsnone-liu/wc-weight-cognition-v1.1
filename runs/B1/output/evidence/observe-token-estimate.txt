@@ -1,0 +1,21 @@
+{
+ "l1Calls": 946,
+ "l1Chars": 5531636,
+ "l1Tokens": 3042400,
+ "foldCalls": 130,
+ "foldChars": 791440,
+ "l2Calls": 1546,
+ "l2Chars": 7702653,
+ "l2Tokens": 4236459,
+ "totalCalls": 2622,
+ "totalTokens": 7714151,
+ "cnt": {
+  "direct": 1454,
+  "chunked": 92
+ },
+ "logReality": {
+  "nightlyObserveCalls": 611,
+  "backfillObserveCalls": 1623,
+  "noteCallsFromLog": 760
+ }
+}

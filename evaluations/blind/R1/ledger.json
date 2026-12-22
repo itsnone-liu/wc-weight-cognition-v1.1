@@ -1,0 +1,80 @@
+{
+  "run": "R1",
+  "ledger": {
+    "wall_seconds": 876,
+    "rc": 0,
+    "agent_steps": 51,
+    "agent_input_tokens": 137175,
+    "agent_output_tokens": 84548,
+    "agent_cache_read_tokens": 4742400,
+    "tool_calls": {
+      "bash": 66
+    },
+    "deliverables": [
+      {
+        "path": "resources.md",
+        "bytes": 1156
+      },
+      {
+        "path": "change-summary.md",
+        "bytes": 2937
+      },
+      {
+        "path": "report.md",
+        "bytes": 9069
+      },
+      {
+        "path": "experiments/README.md",
+        "bytes": 1878
+      },
+      {
+        "path": "experiments/analyze_cost.py",
+        "bytes": 11718
+      },
+      {
+        "path": "evidence/research_counterfactual.json",
+        "bytes": 2075
+      },
+      {
+        "path": "evidence/research_yield_by_kind.json",
+        "bytes": 1795
+      },
+      {
+        "path": "evidence/analyze_stdout.txt",
+        "bytes": 4679
+      },
+      {
+        "path": "evidence/analyze_stderr.txt",
+        "bytes": 0
+      },
+      {
+        "path": "evidence/research_findings_status.json",
+        "bytes": 258
+      },
+      {
+        "path": "evidence/reflect_stage.json",
+        "bytes": 598
+      },
+      {
+        "path": "evidence/artifacts_context.json",
+        "bytes": 3122
+      },
+      {
+        "path": "evidence/nightly_stage_calls.json",
+        "bytes": 8906
+      },
+      {
+        "path": "evidence/observe_funnel_last10.json",
+        "bytes": 71
+      },
+      {
+        "path": "evidence/research_finding_round.json",
+        "bytes": 200
+      }
+    ],
+    "final_answer_chars": 1059,
+    "meter_calls": 0,
+    "meter_prompt_tokens": 0,
+    "meter_completion_tokens": 0
+  }
+}

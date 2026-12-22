@@ -1,0 +1,12 @@
+{
+  "distinct_linked_cognitions": 42,
+  "by_status_kind": {
+    "active/procedure": 3,
+    "active/lesson": 17,
+    "candidate/lesson": 7,
+    "active/insight": 10,
+    "candidate/insight": 1,
+    "candidate/methodology": 3,
+    "candidate/env_fact": 1
+  }
+}

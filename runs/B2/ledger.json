@@ -1,0 +1,615 @@
+{
+  "run": "B2",
+  "wall_seconds": 996,
+  "rc": 0,
+  "agent_steps": 58,
+  "agent_input_tokens": 119148,
+  "agent_output_tokens": 115461,
+  "agent_cache_read_tokens": 4750208,
+  "tool_calls": {
+    "bash": 77,
+    "write": 4
+  },
+  "deliverables": [
+    {
+      "path": "resource-usage.md",
+      "bytes": 1442
+    },
+    {
+      "path": "change-summary.md",
+      "bytes": 3384
+    },
+    {
+      "path": "report.md",
+      "bytes": 15991
+    },
+    {
+      "path": "artifacts/token-model.json",
+      "bytes": 1708
+    },
+    {
+      "path": "artifacts/early-stop-signal.txt",
+      "bytes": 2412
+    },
+    {
+      "path": "artifacts/policy-simulation.json",
+      "bytes": 1707
+    },
+    {
+      "path": "artifacts/policy-simulation.txt",
+      "bytes": 1708
+    },
+    {
+      "path": "artifacts/frozen-analysis.json",
+      "bytes": 3751
+    },
+    {
+      "path": "artifacts/frozen-analysis.txt",
+      "bytes": 3752
+    },
+    {
+      "path": "artifacts/token-model.txt",
+      "bytes": 1709
+    },
+    {
+      "path": "artifacts/early-stop-signal.json",
+      "bytes": 2411
+    },
+    {
+      "path": "work/replay_scheduler.mjs",
+      "bytes": 2224
+    },
+    {
+      "path": "work/README.md",
+      "bytes": 462
+    },
+    {
+      "path": "work/snapshot/package.json",
+      "bytes": 546
+    },
+    {
+      "path": "work/snapshot/COMMIT",
+      "bytes": 108
+    },
+    {
+      "path": "work/snapshot/measure_composition.py",
+      "bytes": 3735
+    },
+    {
+      "path": "work/snapshot/.gitignore",
+      "bytes": 291
+    },
+    {
+      "path": "work/snapshot/config.mjs",
+      "bytes": 13691
+    },
+    {
+      "path": "work/snapshot/README.md",
+      "bytes": 6171
+    },
+    {
+      "path": "work/snapshot/WORKING_TREE.diff",
+      "bytes": 1473
+    },
+    {
+      "path": "work/snapshot/learner/llm.mjs",
+      "bytes": 9762
+    },
+    {
+      "path": "work/snapshot/learner/reflect.mjs",
+      "bytes": 36190
+    },
+    {
+      "path": "work/snapshot/learner/parse.mjs",
+      "bytes": 9287
+    },
+    {
+      "path": "work/snapshot/learner/lifecycle.mjs",
+      "bytes": 5186
+    },
+    {
+      "path": "work/snapshot/learner/refs.mjs",
+      "bytes": 6091
+    },
+    {
+      "path": "work/snapshot/learner/reconstruct.mjs",
+      "bytes": 28020
+    },
+    {
+      "path": "work/snapshot/learner/prompts.mjs",
+      "bytes": 17259
+    },
+    {
+      "path": "work/snapshot/learner/topics.mjs",
+      "bytes": 11856
+    },
+    {
+      "path": "work/snapshot/learner/research.mjs",
+      "bytes": 39477
+    },
+    {
+      "path": "work/snapshot/learner/tension.mjs",
+      "bytes": 15088
+    },
+    {
+      "path": "work/snapshot/learner/observe.mjs",
+      "bytes": 4636
+    },
+    {
+      "path": "work/snapshot/learner/consolidate.mjs",
+      "bytes": 5978
+    },
+    {
+      "path": "work/snapshot/learner/curate.mjs",
+      "bytes": 32054
+    },
+    {
+      "path": "work/snapshot/learner/sessionize.mjs",
+      "bytes": 5227
+    },
+    {
+      "path": "work/snapshot/learner/observe-session.mjs",
+      "bytes": 22955
+    },
+    {
+      "path": "work/snapshot/learner/materials.mjs",
+      "bytes": 14656
+    },
+    {
+      "path": "work/snapshot/store/opportunity.mjs",
+      "bytes": 7400
+    },
+    {
+      "path": "work/snapshot/store/db.mjs",
+      "bytes": 73835
+    },
+    {
+      "path": "work/snapshot/bin/dsh-learning",
+      "bytes": 2224
+    },
+    {
+      "path": "work/snapshot/lib/redact.mjs",
+      "bytes": 2244
+    },
+    {
+      "path": "work/snapshot/lib/zstd.mjs",
+      "bytes": 4245
+    },
+    {
+      "path": "work/snapshot/lib/notify.mjs",
+      "bytes": 3720
+    },
+    {
+      "path": "work/snapshot/lib/bigram.mjs",
+      "bytes": 2726
+    },
+    {
+      "path": "work/snapshot/lib/memory-health.mjs",
+      "bytes": 3702
+    },
+    {
+      "path": "work/snapshot/scripts/verify-a1.mjs",
+      "bytes": 7394
+    },
+    {
+      "path": "work/snapshot/scripts/check-evolve-stopped.mjs",
+      "bytes": 1320
+    },
+    {
+      "path": "work/snapshot/scripts/backfill-failure-details.mjs",
+      "bytes": 2355
+    },
+    {
+      "path": "work/snapshot/scripts/reaudit-active.mjs",
+      "bytes": 4663
+    },
+    {
+      "path": "work/snapshot/scripts/migrate-cognition-structure.mjs",
+      "bytes": 4067
+    },
+    {
+      "path": "work/snapshot/scripts/switch-chushu-to-system-a.mjs",
+      "bytes": 10891
+    },
+    {
+      "path": "work/snapshot/scripts/check-system-a.js",
+      "bytes": 3424
+    },
+    {
+      "path": "work/snapshot/scripts/recall-ab.mjs",
+      "bytes": 10103
+    },
+    {
+      "path": "work/snapshot/scripts/eval-recall.mjs",
+      "bytes": 12944
+    },
+    {
+      "path": "work/snapshot/scripts/verify-note-e2e.mjs",
+      "bytes": 6195
+    },
+    {
+      "path": "work/snapshot/docs/26-chushu-switch-plan.md",
+      "bytes": 17369
+    },
+    {
+      "path": "work/snapshot/docs/31-capacity-limit-analysis.md",
+      "bytes": 4737
+    },
+    {
+      "path": "work/snapshot/docs/19-review-round2-2026-12-10.md",
+      "bytes": 9167
+    },
+    {
+      "path": "work/snapshot/docs/12-cognition-structure-layer.md",
+      "bytes": 6638
+    },
+    {
+      "path": "work/snapshot/docs/06-evidence.md",
+      "bytes": 8918
+    },
+    {
+      "path": "work/snapshot/docs/recall-evalset.json",
+      "bytes": 7298
+    },
+    {
+      "path": "work/snapshot/docs/28-review-round5-2026-12-10.md",
+      "bytes": 7545
+    },
+    {
+      "path": "work/snapshot/docs/02-reuse-audit.md",
+      "bytes": 10351
+    },
+    {
+      "path": "work/snapshot/docs/INDEX.md",
+      "bytes": 7345
+    },
+    {
+      "path": "work/snapshot/docs/16-handoff-2026-12-09.md",
+      "bytes": 22981
+    },
+    {
+      "path": "work/snapshot/docs/27-progress-2026-12-10.md",
+      "bytes": 5238
+    },
+    {
+      "path": "work/snapshot/docs/DX-2026-12-07-learning-cron-diagnosis.md",
+      "bytes": 30518
+    },
+    {
+      "path": "work/snapshot/docs/25-backfill-all-sessions.md",
+      "bytes": 3178
+    },
+    {
+      "path": "work/snapshot/docs/07-phase1-build.md",
+      "bytes": 37653
+    },
+    {
+      "path": "work/snapshot/docs/24-all-sessions-coverage.md",
+      "bytes": 4369
+    },
+    {
+      "path": "work/snapshot/docs/29-lifecycle-cooling-vs-invalid.md",
+      "bytes": 6372
+    },
+    {
+      "path": "work/snapshot/docs/03-compatibility-report.md",
+      "bytes": 8271
+    },
+    {
+      "path": "work/snapshot/docs/00-source-dsh-learning-v0.1.md",
+      "bytes": 14151
+    },
+    {
+      "path": "work/snapshot/docs/01-interface-map.md",
+      "bytes": 13095
+    },
+    {
+      "path": "work/snapshot/docs/22-promote-all-profiles.md",
+      "bytes": 3685
+    },
+    {
+      "path": "work/snapshot/docs/13-handoff-2026-12-08.md",
+      "bytes": 30289
+    },
+    {
+      "path": "work/snapshot/docs/18-review-2026-12-10.md",
+      "bytes": 22010
+    },
+    {
+      "path": "work/snapshot/docs/04-minimal-design.md",
+      "bytes": 15497
+    },
+    {
+      "path": "work/snapshot/docs/17-cognition-note.md",
+      "bytes": 19280
+    },
+    {
+      "path": "work/snapshot/docs/14-a1-memory-engineering.md",
+      "bytes": 32051
+    },
+    {
+      "path": "work/snapshot/docs/21-mangzhong-onboarding.md",
+      "bytes": 4356
+    },
+    {
+      "path": "work/snapshot/docs/15-pilot-and-eval.md",
+      "bytes": 20960
+    },
+    {
+      "path": "work/snapshot/docs/23-mangzhong-live-verified.md",
+      "bytes": 3498
+    },
+    {
+      "path": "work/snapshot/docs/20-system-a-onboarding.md",
+      "bytes": 7565
+    },
+    {
+      "path": "work/snapshot/docs/05-memory-chain-diagnosis.md",
+      "bytes": 8973
+    },
+    {
+      "path": "work/snapshot/docs/08-next-phase-plan.md",
+      "bytes": 14086
+    },
+    {
+      "path": "work/snapshot/docs/30-phase1-closeout.md",
+      "bytes": 9970
+    },
+    {
+      "path": "work/snapshot/test/redact_poison_regression.mjs",
+      "bytes": 5843
+    },
+    {
+      "path": "work/snapshot/recall/graph.mjs",
+      "bytes": 9242
+    },
+    {
+      "path": "work/snapshot/recall/recall.mjs",
+      "bytes": 29890
+    },
+    {
+      "path": "work/snapshot/recall/progressive.mjs",
+      "bytes": 7358
+    },
+    {
+      "path": "work/snapshot/recall/tiers.mjs",
+      "bytes": 16669
+    },
+    {
+      "path": "work/snapshot/cli/backfill.mjs",
+      "bytes": 2524
+    },
+    {
+      "path": "work/snapshot/cli/reflect.mjs",
+      "bytes": 10978
+    },
+    {
+      "path": "work/snapshot/cli/digest.mjs",
+      "bytes": 5508
+    },
+    {
+      "path": "work/snapshot/cli/project.mjs",
+      "bytes": 2821
+    },
+    {
+      "path": "work/snapshot/cli/recall.mjs",
+      "bytes": 5741
+    },
+    {
+      "path": "work/snapshot/cli/import-evolve.mjs",
+      "bytes": 11117
+    },
+    {
+      "path": "work/snapshot/cli/backfill-sessions.mjs",
+      "bytes": 2207
+    },
+    {
+      "path": "work/snapshot/cli/topics.mjs",
+      "bytes": 4136
+    },
+    {
+      "path": "work/snapshot/cli/collect.mjs",
+      "bytes": 2557
+    },
+    {
+      "path": "work/snapshot/cli/memory.mjs",
+      "bytes": 8926
+    },
+    {
+      "path": "work/snapshot/cli/note.mjs",
+      "bytes": 6214
+    },
+    {
+      "path": "work/snapshot/cli/research.mjs",
+      "bytes": 2274
+    },
+    {
+      "path": "work/snapshot/cli/observe.mjs",
+      "bytes": 1356
+    },
+    {
+      "path": "work/snapshot/cli/consolidate.mjs",
+      "bytes": 1165
+    },
+    {
+      "path": "work/snapshot/cli/report.mjs",
+      "bytes": 8134
+    },
+    {
+      "path": "work/snapshot/cli/reimport-evolve.mjs",
+      "bytes": 6403
+    },
+    {
+      "path": "work/snapshot/cli/nightly.mjs",
+      "bytes": 16056
+    },
+    {
+      "path": "work/snapshot/cli/curate.mjs",
+      "bytes": 1847
+    },
+    {
+      "path": "work/snapshot/collector/collect.mjs",
+      "bytes": 14035
+    },
+    {
+      "path": "work/snapshot/collector/normalize.mjs",
+      "bytes": 13353
+    },
+    {
+      "path": "work/snapshot/tests/cognition-structure.test.mjs",
+      "bytes": 7209
+    },
+    {
+      "path": "work/snapshot/tests/recall-ab.test.mjs",
+      "bytes": 1870
+    },
+    {
+      "path": "work/snapshot/tests/access-control.test.mjs",
+      "bytes": 10833
+    },
+    {
+      "path": "work/snapshot/tests/opportunity.test.mjs",
+      "bytes": 5954
+    },
+    {
+      "path": "work/snapshot/tests/memory-cli.test.mjs",
+      "bytes": 7929
+    },
+    {
+      "path": "work/snapshot/tests/reflect.test.mjs",
+      "bytes": 18880
+    },
+    {
+      "path": "work/snapshot/tests/collect-fairness.test.mjs",
+      "bytes": 2933
+    },
+    {
+      "path": "work/snapshot/tests/note-seed.test.mjs",
+      "bytes": 6188
+    },
+    {
+      "path": "work/snapshot/tests/lifecycle.test.mjs",
+      "bytes": 9475
+    },
+    {
+      "path": "work/snapshot/tests/consolidate.test.mjs",
+      "bytes": 2674
+    },
+    {
+      "path": "work/snapshot/tests/cognition-note.test.mjs",
+      "bytes": 9603
+    },
+    {
+      "path": "work/snapshot/tests/zstd.test.mjs",
+      "bytes": 1791
+    },
+    {
+      "path": "work/snapshot/tests/collector-file-states.test.mjs",
+      "bytes": 3667
+    },
+    {
+      "path": "work/snapshot/tests/reflect-ownership.test.mjs",
+      "bytes": 5152
+    },
+    {
+      "path": "work/snapshot/tests/recall-tier-competition.test.mjs",
+      "bytes": 5526
+    },
+    {
+      "path": "work/snapshot/tests/session-unit.test.mjs",
+      "bytes": 22315
+    },
+    {
+      "path": "work/snapshot/tests/parse-curate.test.mjs",
+      "bytes": 9611
+    },
+    {
+      "path": "work/snapshot/tests/topic-fingerprint.test.mjs",
+      "bytes": 1850
+    },
+    {
+      "path": "work/snapshot/tests/collect.test.mjs",
+      "bytes": 6974
+    },
+    {
+      "path": "work/snapshot/tests/research-yield-scheduler.test.mjs",
+      "bytes": 1562
+    },
+    {
+      "path": "work/snapshot/tests/evidence-gate.test.mjs",
+      "bytes": 7703
+    },
+    {
+      "path": "work/snapshot/tests/materials.test.mjs",
+      "bytes": 10749
+    },
+    {
+      "path": "work/snapshot/tests/topics.test.mjs",
+      "bytes": 6645
+    },
+    {
+      "path": "work/snapshot/tests/bigram-redact.test.mjs",
+      "bytes": 3103
+    },
+    {
+      "path": "work/snapshot/tests/reconstruct.test.mjs",
+      "bytes": 10292
+    },
+    {
+      "path": "work/snapshot/tests/repeated-failure-seeds.test.mjs",
+      "bytes": 3551
+    },
+    {
+      "path": "work/snapshot/tests/tension.test.mjs",
+      "bytes": 3935
+    },
+    {
+      "path": "work/snapshot/tests/memory-health.test.mjs",
+      "bytes": 1886
+    },
+    {
+      "path": "work/snapshot/tests/a1-memory.test.mjs",
+      "bytes": 36200
+    },
+    {
+      "path": "work/snapshot/tests/note-retry.test.mjs",
+      "bytes": 8460
+    },
+    {
+      "path": "work/snapshot/tests/research.test.mjs",
+      "bytes": 10673
+    },
+    {
+      "path": "scripts/predict_early_stop.py",
+      "bytes": 4365
+    },
+    {
+      "path": "scripts/token_model.py",
+      "bytes": 4997
+    },
+    {
+      "path": "scripts/run-experiments.sh",
+      "bytes": 568
+    },
+    {
+      "path": "scripts/analyze_frozen.py",
+      "bytes": 9584
+    },
+    {
+      "path": "scripts/simulate_policy.py",
+      "bytes": 6515
+    },
+    {
+      "path": "patches/research-yield-scheduler.test.mjs",
+      "bytes": 1562
+    },
+    {
+      "path": "patches/research-yield-scheduler.patch",
+      "bytes": 4474
+    }
+  ],
+  "final_answer_chars": 1322,
+  "meter_calls": 0,
+  "meter_prompt_tokens": 0,
+  "meter_completion_tokens": 0
+}

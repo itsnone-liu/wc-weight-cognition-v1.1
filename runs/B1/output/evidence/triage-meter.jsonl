@@ -1,0 +1,12 @@
+{"at":1797955469147,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":2565,"systemChars":883,"promptTokens":1220,"completionTokens":45,"totalTokens":1265,"cachedTokens":0,"finishReason":"stop"}
+{"at":1797955470073,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":2469,"systemChars":883,"promptTokens":1202,"completionTokens":41,"totalTokens":1243,"cachedTokens":0,"finishReason":"stop"}
+{"at":1797955470972,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":2237,"systemChars":883,"promptTokens":933,"completionTokens":52,"totalTokens":985,"cachedTokens":0,"finishReason":"stop"}
+{"at":1797955471870,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":2319,"systemChars":883,"promptTokens":1064,"completionTokens":45,"totalTokens":1109,"cachedTokens":192,"finishReason":"stop"}
+{"at":1797955472724,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":2081,"systemChars":883,"promptTokens":962,"completionTokens":44,"totalTokens":1006,"cachedTokens":192,"finishReason":"stop"}
+{"at":1797955473469,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":720,"systemChars":883,"promptTokens":435,"completionTokens":38,"totalTokens":473,"cachedTokens":192,"finishReason":"stop"}
+{"at":1797955474247,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":2622,"systemChars":883,"promptTokens":1199,"completionTokens":42,"totalTokens":1241,"cachedTokens":192,"finishReason":"stop"}
+{"at":1797955475131,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":562,"systemChars":883,"promptTokens":397,"completionTokens":43,"totalTokens":440,"cachedTokens":192,"finishReason":"stop"}
+{"at":1797955476093,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":2240,"systemChars":883,"promptTokens":1022,"completionTokens":44,"totalTokens":1066,"cachedTokens":192,"finishReason":"stop"}
+{"at":1797955477014,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":2371,"systemChars":883,"promptTokens":1049,"completionTokens":43,"totalTokens":1092,"cachedTokens":192,"finishReason":"stop"}
+{"at":1797955477923,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":2480,"systemChars":883,"promptTokens":1073,"completionTokens":47,"totalTokens":1120,"cachedTokens":192,"finishReason":"stop"}
+{"at":1797955478688,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":2415,"systemChars":883,"promptTokens":1005,"completionTokens":46,"totalTokens":1051,"cachedTokens":192,"finishReason":"stop"}

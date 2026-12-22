@@ -1,0 +1,3 @@
+{"at":1797955992306,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":70,"systemChars":6381,"promptTokens":1531,"completionTokens":6,"totalTokens":1537,"cachedTokens":0,"finishReason":"stop"}
+{"at":1797955993227,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":70,"systemChars":6381,"promptTokens":1531,"completionTokens":6,"totalTokens":1537,"cachedTokens":1472,"finishReason":"stop"}
+{"at":1797955993738,"ok":true,"attempt":0,"model":"deepseek-v4.1-flash","promptChars":70,"systemChars":6381,"promptTokens":1531,"completionTokens":6,"totalTokens":1537,"cachedTokens":1472,"finishReason":"stop"}

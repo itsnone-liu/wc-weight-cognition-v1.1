@@ -1,0 +1,840 @@
+{
+  "run": "B1",
+  "wall_seconds": 4600,
+  "rc": 0,
+  "agent_steps": 152,
+  "agent_input_tokens": 247681,
+  "agent_output_tokens": 440568,
+  "agent_cache_read_tokens": 24402816,
+  "tool_calls": {
+    "bash": 182,
+    "job_output": 3,
+    "job_kill": 1
+  },
+  "deliverables": [
+    {
+      "path": "resources.md",
+      "bytes": 2287
+    },
+    {
+      "path": "change-summary.md",
+      "bytes": 5073
+    },
+    {
+      "path": "report.md",
+      "bytes": 13586
+    },
+    {
+      "path": "README.md",
+      "bytes": 5284
+    },
+    {
+      "path": "experiments/replay-cost.mjs",
+      "bytes": 18415
+    },
+    {
+      "path": "experiments/replay-research-prompts.mjs",
+      "bytes": 6551
+    },
+    {
+      "path": "experiments/replay-patched-triage.mjs",
+      "bytes": 4170
+    },
+    {
+      "path": "experiments/replay-patched-triage-all.mjs",
+      "bytes": 3684
+    },
+    {
+      "path": "experiments/pro-cache-probe.mjs",
+      "bytes": 944
+    },
+    {
+      "path": "experiments/gate-integration-check.mjs",
+      "bytes": 1940
+    },
+    {
+      "path": "experiments/triage-gate.mjs",
+      "bytes": 5891
+    },
+    {
+      "path": "experiments/size-accounting.mjs",
+      "bytes": 2542
+    },
+    {
+      "path": "experiments/research-prompt-decomposition.mjs",
+      "bytes": 3832
+    },
+    {
+      "path": "experiments/triage-shadow.mjs",
+      "bytes": 7173
+    },
+    {
+      "path": "experiments/prompt-cache-probe.mjs",
+      "bytes": 1009
+    },
+    {
+      "path": "experiments/prompt-protocol-counterfactual.mjs",
+      "bytes": 5547
+    },
+    {
+      "path": "experiments/snapshot-patched/package.json",
+      "bytes": 546
+    },
+    {
+      "path": "experiments/snapshot-patched/COMMIT",
+      "bytes": 108
+    },
+    {
+      "path": "experiments/snapshot-patched/measure_composition.py",
+      "bytes": 3735
+    },
+    {
+      "path": "experiments/snapshot-patched/.gitignore",
+      "bytes": 291
+    },
+    {
+      "path": "experiments/snapshot-patched/config.mjs",
+      "bytes": 13648
+    },
+    {
+      "path": "experiments/snapshot-patched/README.md",
+      "bytes": 6171
+    },
+    {
+      "path": "experiments/snapshot-patched/WORKING_TREE.diff",
+      "bytes": 1473
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/llm.mjs",
+      "bytes": 9762
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/reflect.mjs",
+      "bytes": 36190
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/parse.mjs",
+      "bytes": 9287
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/lifecycle.mjs",
+      "bytes": 5186
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/refs.mjs",
+      "bytes": 6091
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/reconstruct.mjs",
+      "bytes": 28020
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/prompts.mjs",
+      "bytes": 17259
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/topics.mjs",
+      "bytes": 11856
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/research.mjs",
+      "bytes": 41387
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/tension.mjs",
+      "bytes": 15088
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/observe.mjs",
+      "bytes": 4636
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/consolidate.mjs",
+      "bytes": 5978
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/curate.mjs",
+      "bytes": 32054
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/sessionize.mjs",
+      "bytes": 5227
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/observe-session.mjs",
+      "bytes": 22955
+    },
+    {
+      "path": "experiments/snapshot-patched/learner/materials.mjs",
+      "bytes": 14656
+    },
+    {
+      "path": "experiments/snapshot-patched/store/opportunity.mjs",
+      "bytes": 7400
+    },
+    {
+      "path": "experiments/snapshot-patched/store/db.mjs",
+      "bytes": 73835
+    },
+    {
+      "path": "experiments/snapshot-patched/bin/dsh-learning",
+      "bytes": 2224
+    },
+    {
+      "path": "experiments/snapshot-patched/lib/redact.mjs",
+      "bytes": 2244
+    },
+    {
+      "path": "experiments/snapshot-patched/lib/zstd.mjs",
+      "bytes": 4245
+    },
+    {
+      "path": "experiments/snapshot-patched/lib/notify.mjs",
+      "bytes": 3720
+    },
+    {
+      "path": "experiments/snapshot-patched/lib/bigram.mjs",
+      "bytes": 2726
+    },
+    {
+      "path": "experiments/snapshot-patched/lib/memory-health.mjs",
+      "bytes": 3702
+    },
+    {
+      "path": "experiments/snapshot-patched/scripts/verify-a1.mjs",
+      "bytes": 7394
+    },
+    {
+      "path": "experiments/snapshot-patched/scripts/check-evolve-stopped.mjs",
+      "bytes": 1320
+    },
+    {
+      "path": "experiments/snapshot-patched/scripts/backfill-failure-details.mjs",
+      "bytes": 2355
+    },
+    {
+      "path": "experiments/snapshot-patched/scripts/reaudit-active.mjs",
+      "bytes": 4663
+    },
+    {
+      "path": "experiments/snapshot-patched/scripts/migrate-cognition-structure.mjs",
+      "bytes": 4067
+    },
+    {
+      "path": "experiments/snapshot-patched/scripts/switch-chushu-to-system-a.mjs",
+      "bytes": 10891
+    },
+    {
+      "path": "experiments/snapshot-patched/scripts/check-system-a.js",
+      "bytes": 3424
+    },
+    {
+      "path": "experiments/snapshot-patched/scripts/recall-ab.mjs",
+      "bytes": 10103
+    },
+    {
+      "path": "experiments/snapshot-patched/scripts/eval-recall.mjs",
+      "bytes": 12944
+    },
+    {
+      "path": "experiments/snapshot-patched/scripts/verify-note-e2e.mjs",
+      "bytes": 6195
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/26-chushu-switch-plan.md",
+      "bytes": 17369
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/31-capacity-limit-analysis.md",
+      "bytes": 4737
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/19-review-round2-2026-12-10.md",
+      "bytes": 9167
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/12-cognition-structure-layer.md",
+      "bytes": 6638
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/06-evidence.md",
+      "bytes": 8918
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/recall-evalset.json",
+      "bytes": 7298
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/28-review-round5-2026-12-10.md",
+      "bytes": 7545
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/02-reuse-audit.md",
+      "bytes": 10351
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/INDEX.md",
+      "bytes": 7345
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/16-handoff-2026-12-09.md",
+      "bytes": 22981
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/27-progress-2026-12-10.md",
+      "bytes": 5238
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/DX-2026-12-07-learning-cron-diagnosis.md",
+      "bytes": 30518
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/25-backfill-all-sessions.md",
+      "bytes": 3178
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/07-phase1-build.md",
+      "bytes": 37653
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/24-all-sessions-coverage.md",
+      "bytes": 4369
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/29-lifecycle-cooling-vs-invalid.md",
+      "bytes": 6372
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/03-compatibility-report.md",
+      "bytes": 8271
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/00-source-dsh-learning-v0.1.md",
+      "bytes": 14151
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/01-interface-map.md",
+      "bytes": 13095
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/22-promote-all-profiles.md",
+      "bytes": 3685
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/13-handoff-2026-12-08.md",
+      "bytes": 30289
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/18-review-2026-12-10.md",
+      "bytes": 22010
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/04-minimal-design.md",
+      "bytes": 15497
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/17-cognition-note.md",
+      "bytes": 19280
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/14-a1-memory-engineering.md",
+      "bytes": 32051
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/21-mangzhong-onboarding.md",
+      "bytes": 4356
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/15-pilot-and-eval.md",
+      "bytes": 20960
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/23-mangzhong-live-verified.md",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/20-system-a-onboarding.md",
+      "bytes": 7565
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/05-memory-chain-diagnosis.md",
+      "bytes": 8973
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/08-next-phase-plan.md",
+      "bytes": 14086
+    },
+    {
+      "path": "experiments/snapshot-patched/docs/30-phase1-closeout.md",
+      "bytes": 9970
+    },
+    {
+      "path": "experiments/snapshot-patched/test/redact_poison_regression.mjs",
+      "bytes": 5843
+    },
+    {
+      "path": "experiments/snapshot-patched/recall/graph.mjs",
+      "bytes": 9242
+    },
+    {
+      "path": "experiments/snapshot-patched/recall/recall.mjs",
+      "bytes": 29890
+    },
+    {
+      "path": "experiments/snapshot-patched/recall/progressive.mjs",
+      "bytes": 7358
+    },
+    {
+      "path": "experiments/snapshot-patched/recall/tiers.mjs",
+      "bytes": 16669
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/backfill.mjs",
+      "bytes": 2524
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/reflect.mjs",
+      "bytes": 10978
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/digest.mjs",
+      "bytes": 5508
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/project.mjs",
+      "bytes": 2821
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/recall.mjs",
+      "bytes": 5741
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/import-evolve.mjs",
+      "bytes": 11117
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/backfill-sessions.mjs",
+      "bytes": 2207
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/topics.mjs",
+      "bytes": 4136
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/collect.mjs",
+      "bytes": 2557
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/memory.mjs",
+      "bytes": 8926
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/note.mjs",
+      "bytes": 6214
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/research.mjs",
+      "bytes": 2274
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/observe.mjs",
+      "bytes": 1356
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/consolidate.mjs",
+      "bytes": 1165
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/report.mjs",
+      "bytes": 8134
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/reimport-evolve.mjs",
+      "bytes": 6403
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/nightly.mjs",
+      "bytes": 16056
+    },
+    {
+      "path": "experiments/snapshot-patched/cli/curate.mjs",
+      "bytes": 1847
+    },
+    {
+      "path": "experiments/snapshot-patched/collector/collect.mjs",
+      "bytes": 14035
+    },
+    {
+      "path": "experiments/snapshot-patched/collector/normalize.mjs",
+      "bytes": 13353
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/cognition-structure.test.mjs",
+      "bytes": 7209
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/recall-ab.test.mjs",
+      "bytes": 1870
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/access-control.test.mjs",
+      "bytes": 10833
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/opportunity.test.mjs",
+      "bytes": 5954
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/memory-cli.test.mjs",
+      "bytes": 7929
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/reflect.test.mjs",
+      "bytes": 18880
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/collect-fairness.test.mjs",
+      "bytes": 2933
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/note-seed.test.mjs",
+      "bytes": 6188
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/lifecycle.test.mjs",
+      "bytes": 9475
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/consolidate.test.mjs",
+      "bytes": 2674
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/cognition-note.test.mjs",
+      "bytes": 9603
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/zstd.test.mjs",
+      "bytes": 1791
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/collector-file-states.test.mjs",
+      "bytes": 3667
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/reflect-ownership.test.mjs",
+      "bytes": 5152
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/recall-tier-competition.test.mjs",
+      "bytes": 5526
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/session-unit.test.mjs",
+      "bytes": 22315
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/parse-curate.test.mjs",
+      "bytes": 9611
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/topic-fingerprint.test.mjs",
+      "bytes": 1850
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/collect.test.mjs",
+      "bytes": 6974
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/evidence-gate.test.mjs",
+      "bytes": 7703
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/research-triage.test.mjs",
+      "bytes": 4145
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/materials.test.mjs",
+      "bytes": 10749
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/topics.test.mjs",
+      "bytes": 6645
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/bigram-redact.test.mjs",
+      "bytes": 3103
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/reconstruct.test.mjs",
+      "bytes": 10292
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/repeated-failure-seeds.test.mjs",
+      "bytes": 3551
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/tension.test.mjs",
+      "bytes": 3935
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/memory-health.test.mjs",
+      "bytes": 1886
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/a1-memory.test.mjs",
+      "bytes": 36200
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/note-retry.test.mjs",
+      "bytes": 8460
+    },
+    {
+      "path": "experiments/snapshot-patched/tests/research.test.mjs",
+      "bytes": 10673
+    },
+    {
+      "path": "evidence/prompt-protocol.txt",
+      "bytes": 1188
+    },
+    {
+      "path": "evidence/pro-cache-meter.jsonl",
+      "bytes": 413
+    },
+    {
+      "path": "evidence/prompt-decomposition.json",
+      "bytes": 256
+    },
+    {
+      "path": "evidence/observe-token-estimate.txt",
+      "bytes": 368
+    },
+    {
+      "path": "evidence/size-accounting.json",
+      "bytes": 607
+    },
+    {
+      "path": "evidence/triage-meter.jsonl",
+      "bytes": 2529
+    },
+    {
+      "path": "evidence/dup-runs-by-date.txt",
+      "bytes": 713
+    },
+    {
+      "path": "evidence/triage-data.txt",
+      "bytes": 1606
+    },
+    {
+      "path": "evidence/session-gate-analysis.txt",
+      "bytes": 2008
+    },
+    {
+      "path": "evidence/replay.txt",
+      "bytes": 4096
+    },
+    {
+      "path": "evidence/direct-cohort.txt",
+      "bytes": 1362
+    },
+    {
+      "path": "evidence/backlog-and-kinds.txt",
+      "bytes": 1729
+    },
+    {
+      "path": "evidence/usage-signal-validity.txt",
+      "bytes": 1953
+    },
+    {
+      "path": "evidence/gated-new-cognitions.txt",
+      "bytes": 1508
+    },
+    {
+      "path": "evidence/budget-split.txt",
+      "bytes": 777
+    },
+    {
+      "path": "evidence/round2-value.txt",
+      "bytes": 201
+    },
+    {
+      "path": "evidence/reflection-cost.txt",
+      "bytes": 1042
+    },
+    {
+      "path": "evidence/gate-token-saving.txt",
+      "bytes": 427
+    },
+    {
+      "path": "evidence/cohort-kind-match.txt",
+      "bytes": 672
+    },
+    {
+      "path": "evidence/evidence-provenance.txt",
+      "bytes": 1379
+    },
+    {
+      "path": "evidence/research-cog-overlap.txt",
+      "bytes": 392
+    },
+    {
+      "path": "evidence/triage-runs.jsonl",
+      "bytes": 6751
+    },
+    {
+      "path": "evidence/log-accounting.txt",
+      "bytes": 961
+    },
+    {
+      "path": "evidence/last14-accounting.txt",
+      "bytes": 511
+    },
+    {
+      "path": "evidence/postwiring-injections.txt",
+      "bytes": 334
+    },
+    {
+      "path": "evidence/prompt-protocol.json",
+      "bytes": 1301
+    },
+    {
+      "path": "evidence/triage-gate.json",
+      "bytes": 39417
+    },
+    {
+      "path": "evidence/direct-units-value.txt",
+      "bytes": 1430
+    },
+    {
+      "path": "evidence/cache-probe.txt",
+      "bytes": 846
+    },
+    {
+      "path": "evidence/triage-shadow.json",
+      "bytes": 9636
+    },
+    {
+      "path": "evidence/dups-since-dec10.txt",
+      "bytes": 935
+    },
+    {
+      "path": "evidence/evidence-totalcap-sim.txt",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/thin-seed-counterexample.txt",
+      "bytes": 4048
+    },
+    {
+      "path": "evidence/replay.json",
+      "bytes": 12277
+    },
+    {
+      "path": "evidence/token-waste.txt",
+      "bytes": 178
+    },
+    {
+      "path": "evidence/signals.txt",
+      "bytes": 2124
+    },
+    {
+      "path": "evidence/group-units.txt",
+      "bytes": 739
+    },
+    {
+      "path": "evidence/prompt-decomposition.txt",
+      "bytes": 246
+    },
+    {
+      "path": "evidence/replay-patched-triage-all.txt",
+      "bytes": 883
+    },
+    {
+      "path": "evidence/sliceA-seeds.txt",
+      "bytes": 10571
+    },
+    {
+      "path": "evidence/triage-gate.txt",
+      "bytes": 922
+    },
+    {
+      "path": "evidence/prompt-composition.txt",
+      "bytes": 476
+    },
+    {
+      "path": "evidence/prefetch-coverage.txt",
+      "bytes": 195
+    },
+    {
+      "path": "evidence/chunk-size-tokens.txt",
+      "bytes": 856
+    },
+    {
+      "path": "evidence/steady-state-token-split.txt",
+      "bytes": 120
+    },
+    {
+      "path": "evidence/gate-integration-check.txt",
+      "bytes": 1550
+    },
+    {
+      "path": "evidence/replay-patched-triage.txt",
+      "bytes": 526
+    },
+    {
+      "path": "evidence/source-value-cohorts.txt",
+      "bytes": 1127
+    },
+    {
+      "path": "evidence/pro-cache-probe.txt",
+      "bytes": 575
+    },
+    {
+      "path": "evidence/reflect-size.txt",
+      "bytes": 145
+    },
+    {
+      "path": "evidence/chunk-size-sim.txt",
+      "bytes": 947
+    },
+    {
+      "path": "evidence/research-prompts.txt",
+      "bytes": 3427
+    },
+    {
+      "path": "evidence/triage-shadow.txt",
+      "bytes": 3473
+    },
+    {
+      "path": "evidence/research-token-scenarios.txt",
+      "bytes": 176
+    },
+    {
+      "path": "evidence/research-prompts.json",
+      "bytes": 58848
+    },
+    {
+      "path": "evidence/cache-meter.jsonl",
+      "bytes": 630
+    },
+    {
+      "path": "evidence/empty-objective-outcome.txt",
+      "bytes": 3718
+    },
+    {
+      "path": "evidence/saved-status.txt",
+      "bytes": 2357
+    },
+    {
+      "path": "evidence/policy-last14.txt",
+      "bytes": 694
+    },
+    {
+      "path": "patches/research-triage.patch",
+      "bytes": 10244
+    }
+  ],
+  "final_answer_chars": 1402,
+  "meter_calls": 0,
+  "meter_prompt_tokens": 0,
+  "meter_completion_tokens": 0
+}

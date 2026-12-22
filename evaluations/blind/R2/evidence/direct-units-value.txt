@@ -1,0 +1,55 @@
+cogs traceable to direct sessions: 38
+kinds: {
+  insight: 3,
+  lesson: 14,
+  env_fact: 15,
+  procedure: 3,
+  methodology: 1,
+  preference: 2
+}
+injected: 6 used: 0
+[
+  [
+    'cog_585e344ae91a',
+    'lesson',
+    'active',
+    1,
+    '在 dsh-ws 项目中，当用户请求操作包含中文敏感词（如"视频"+"删除"+"新建文件夹"组合，或"R18视频"等）的 Windows 远程文件时，API 的'
+  ],
+  [
+    'cog_d2f16d865411',
+    'lesson',
+    'active',
+    1,
+    '在《流云北去》项目中，将包含性暴力描写的章节全文（如ch01-风波亭后.md）发送给Grok API会触发上游403内容审核拦截（grok upstream r'
+  ],
+  [
+    'cog_af843ad18c31',
+    'insight',
+    'active',
+    2,
+    'MACHINE-B(IP-REDACTED)的SSH端口不稳定：曾通过tailscale serve映射2222→22，但该映射会消失，导致ssh -p 2222失败而ss'
+  ],
+  [
+    'cog_752c53668581',
+    'preference',
+    'active',
+    159,
+    'User wants 1–2 weeks of silent observation with no further changes to dsh-learni'
+  ],
+  [
+    'cog_3ab553aa64e7',
+    'env_fact',
+    'active',
+    152,
+    'Remote host reachable via `ssh -i /root/.ssh/pc_ed25519 -p 2222 -o BatchMode=yes'
+  ],
+  [
+    'cog_1afaeb217c4f',
+    'preference',
+    'active',
+    10,
+    'User authorizes direct pushes to the private dsh-learning repo (audit-only, dese'
+  ]
+]
+all saved cogs: [ [Object: null prototype] { n: 392, inj: 22, used: 0 } ]

@@ -1,0 +1,26 @@
+{
+ "totalRuns": 137,
+ "kept": 128,
+ "gated": 9,
+ "totalCalls": 353,
+ "keptCalls": 328,
+ "savedCalls": 25,
+ "savedShare": 0.071,
+ "gatedNewCognitions": 1,
+ "gatedInjectedCognitions": 0,
+ "gatedUsedCognitions": 0,
+ "gatedNewList": [
+  {
+   "seed": "session-ecd93098-94c0-4706-a762-abb931d1f049#t69",
+   "kind": "open_sample",
+   "cognition": "cog_e29763d13ddc",
+   "injected": false,
+   "used": false
+  }
+ ],
+ "byReason": {
+  "empty_objective": 6,
+  "low_yield_kind_daily_quota": 2,
+  "recent_duplicate_no_new_material": 1
+ }
+}

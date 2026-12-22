@@ -1,0 +1,35 @@
+EMPTY repeated_failure session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74 
+HAS open_sample session-cca1d4be-d536-4d05-bae7-21b2522306c9#t14 奇怪了，我一开始拿到的也没注册账号也没交钱，就可以正常对话。记忆我们自己来，做云
+EMPTY repeated_failure session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74 
+HAS unexplained_failure session-d65abcb7-4683-425d-964d-eabada4164f8#t3 先处理记忆库问题
+HAS open_sample session-cca1d4be-d536-4d05-bae7-21b2522306c9#t14 奇怪了，我一开始拿到的也没注册账号也没交钱，就可以正常对话。记忆我们自己来，做云
+HAS open_sample session-cca1d4be-d536-4d05-bae7-21b2522306c9#t90 加载硬约束。另外我觉得是应该让声音回复最终的结论，中间过程的表达会消耗回复导致最
+EMPTY repeated_failure session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74 
+HAS unexplained_failure session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t11 不用Google订阅我折腾这个做什么，我的目的是用Google订阅。所以现在我认
+EMPTY repeated_failure session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74 
+HAS open_sample session-cca1d4be-d536-4d05-bae7-21b2522306c9#t14 奇怪了，我一开始拿到的也没注册账号也没交钱，就可以正常对话。记忆我们自己来，做云
+HAS open_sample session-baefa2f8-f766-49af-8921-27e35a6f59fc#t8 补室内空间设计视频
+HAS open_sample session-bdcb95b9-a5c0-4d71-b124-27eff6768a06#t3 已经restart过了，按照Hermes的说法，根因（两层同根）：
+1. /co
+HAS open_sample session-bdcb95b9-a5c0-4d71-b124-27eff6768a06#t5 查一下
+HAS open_sample session-0d06f047-3ce2-4755-abc3-8640515d2766#t6 样章发我 ⏎ 看过了，这不是教材，这是教材大纲 ⏎ 你看一下网盘里的室内空间设计
+HAS open_sample session-124e50dc-2564-416a-a9f6-033d459c59be#t14 ``
+ssh -p 2222 pc@IP-REDACTED
+```
+HAS unexplained_failure session-a57e312f-7a2d-41ef-9f7e-14684764c916#t2 还是老问题。第一省字，耻辱就耻辱，不要耻，类似的还有，不要省字，用正常的现代文。
+HAS open_sample session-bdcb95b9-a5c0-4d71-b124-27eff6768a06#t47 依然是
+HAS open_sample session-c417072b-9bc8-4839-bb6e-895e2124a217#t82 部署吧
+HAS unexplained_failure session-59b302e1-5d5d-405d-a9dd-e53d6fbe21f2#t46 发了，没回应
+HAS open_sample session-cca1d4be-d536-4d05-bae7-21b2522306c9#t39 好，开始吧，先本地跑通
+HAS open_sample session-118e978a-81ab-4310-8163-21df4543c443#t11 现在采集的是以前的会话吧?如果是可以考虑一次采集完
+HAS unexplained_failure session-a6e1bc76-bac8-4756-92b3-777df26f08ae#t4 东财出问题他应该自己想办法才对
+HAS unexplained_failure session-50f66387-51b8-4954-b5a5-2bb7b9f83c01#t1 把boris电脑刚才会话里查到两个视频大文件的新建文件夹里的视频文件都清楚
+HAS unexplained_failure session-363ecd15-f50d-4262-82b4-faed641f3ef6#t3 改1214
+HAS open_sample session-ecd93098-94c0-4706-a762-abb931d1f049#t79 进度?
+EMPTY open_sample session-ecd93098-94c0-4706-a762-abb931d1f049#t69 ?
+HAS unexplained_failure session-a74f16b7-f580-494c-b494-be701febc259#t8 ssh已恢复
+HAS open_sample session-118e978a-81ab-4310-8163-21df4543c443#t9 MACHINE-B次会话群消息已发
+HAS unexplained_failure session-782aab7d-9a01-45de-9d80-9024037661d3#t1 用一句话回答：2+2等于几？
+HAS open_sample session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t67 这篇原文是汤圆服务器的生成程序做的，所以经管类原来的程序没有做数据上的约束，此外
+(node:3) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

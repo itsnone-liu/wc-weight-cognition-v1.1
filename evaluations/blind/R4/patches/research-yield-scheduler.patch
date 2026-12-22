@@ -1,0 +1,95 @@
+--- config.mjs	2026-12-23 00:37:45.594616607 +0800
++++ ../output/work/snapshot/config.mjs	2026-12-23 00:54:08.029443724 +0800
+@@ -199,6 +199,11 @@
+   researchRounds: int('DSH_LEARNING_RESEARCH_ROUNDS', 2),
+   researchCallsPerSeed: int('DSH_LEARNING_RESEARCH_CALLS', 6),
+   researchEvidenceChars: int('DSH_LEARNING_RESEARCH_EVIDENCE', 6000),
++  // 任务一（B2）实验开关：按 seed_kind 的历史产出率剪枝（默认 0 = 关闭，行为不变）。
++  // minRate 是"每个已决 seed 至少产出多少条 NEW_COGMENT"的下限；样本不足 minSamples 的 kind 不剪。
++  researchYieldMinRate: Number(process.env.DSH_LEARNING_RESEARCH_YIELD_MIN || 0),
++  researchYieldMinSamples: int('DSH_LEARNING_RESEARCH_YIELD_SAMPLES', 10),
++  researchYieldWindowDays: int('DSH_LEARNING_RESEARCH_YIELD_DAYS', 30),
+   researchOpenSampleRatio: int('DSH_LEARNING_RESEARCH_OPEN_PCT', 40),
+   // At least this many seeds per night must come from a project that is NOT the
+   // dominant one. Without it the store is 90% one project and cross-project
+--- learner/research.mjs	2026-12-23 00:37:45.598616619 +0800
++++ ../output/work/snapshot/learner/research.mjs	2026-12-23 00:54:08.033443735 +0800
+@@ -271,6 +271,57 @@
+   return seeds;
+ }
+ 
++/**
++ * 任务一（B2）：按 seed_kind 的历史产出率做剪枝。
++ *
++ * 证据（冻结库 research_trail，2026-12-03..21）：
++ *   note           32 seeds / 17 胜（53%）
++ *   open_sample    67 / 16（24%）
++ *   unexplained    86 / 11（13%）
++ *   repeated       18 /  1（ 6%）
++ *   topic          14 /  0（ 0%）  ← 118 条 trail 记录 ≈ 93 次工具调用
++ * 这一分布跨月稳定，且与"哪个种子更可能产出"有关，与模型能力无关。
++ * 因此把"seed 种类"的先验做成可审计的、只用**已决** trail 行的贝叶斯剪枝，
++ * 而不是凭直觉删掉某个 kind。默认关闭（researchYieldMinRate = 0）。
++ */
++export function seedYieldPriors(db, { now = Date.now(), windowDays = 30 } = {}) {
++  const since = now - windowDays * 86_400_000;
++  const rows = db.prepare(
++    `SELECT seed_kind AS kind,
++            COUNT(*) AS decided,
++            SUM(CASE WHEN conclusion LIKE 'NEW_COGMENT%' THEN 1 ELSE 0 END) AS wins
++       FROM research_trail
++      WHERE at >= ? AND conclusion IS NOT NULL AND conclusion != ''
++      GROUP BY seed_kind`,
++  ).all(since);
++  const out = new Map();
++  for (const r of rows) {
++    const decided = Number(r.decided ?? 0);
++    const wins = Number(r.wins ?? 0);
++    out.set(r.kind, { decided, wins, rate: decided ? wins / decided : 0 });
++  }
++  return out;
++}
++
++/**
++ * Drop seeds whose kind has a low historical yield over a sufficient sample.
++ * Never empties the batch: a night with no seed would silently stop learning.
++ */
++export function filterSeedsByYield(db, seeds, {
++  minRate = 0, minSamples = 10, windowDays = 30, now = Date.now(),
++} = {}) {
++  if (!(Number(minRate) > 0)) return { seeds, dropped: [] };
++  const priors = seedYieldPriors(db, { now, windowDays });
++  const keep = [];
++  const dropped = [];
++  for (const seed of seeds) {
++    const p = priors.get(seed.kind);
++    const cut = p && p.decided >= minSamples && p.rate < Number(minRate);
++    (cut ? dropped : keep).push(seed);
++  }
++  return { seeds: keep.length ? keep : seeds, dropped };
++}
++
+ // ───────────────────────────────── tool surface ─────────────────────────────────
+ 
+ /**
+@@ -695,11 +746,18 @@
+   const seeds = selectSeeds(db, {
+     n: seedCount, openPercent, day, respectHistory, foreignSeeds, noteSeeds,
+   });
++  const filtered = filterSeedsByYield(db, seeds, {
++    minRate: config.researchYieldMinRate ?? 0,
++    minSamples: config.researchYieldMinSamples ?? 10,
++    windowDays: config.researchYieldWindowDays ?? 30,
++  });
++  const kept = filtered.seeds;
+   const stats = {
+-    seeds: seeds.length, openSamples: 0, noteSeeds: 0, calls: 0, toolCalls: 0,
++    seeds: kept.length, openSamples: 0, noteSeeds: 0, calls: 0, toolCalls: 0,
+     conclusions: {}, errors: [], dryRun,
++    seedsDropped: filtered.dropped.length,
+   };
+-  for (const seed of seeds) {
++  for (const seed of kept) {
+     if (seed.kind === 'open_sample') stats.openSamples += 1;
+     if (seed.kind === 'note') stats.noteSeeds += 1;
+     if (dryRun) { log({ seed: seed.ref, kind: seed.kind, dryRun: true }); continue; }

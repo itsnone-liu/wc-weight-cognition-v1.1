@@ -1,0 +1,36 @@
+{
+  "units": 302,
+  "chunkResults": {
+    "6000": {
+      "calls": 1668,
+      "directUnits": 105,
+      "inputChars": 9598124,
+      "estPromptTokens": 3691586
+    },
+    "9000": {
+      "calls": 1149,
+      "directUnits": 130,
+      "inputChars": 8724870,
+      "estPromptTokens": 3355719
+    },
+    "11000": {
+      "calls": 984,
+      "directUnits": 150,
+      "inputChars": 8462079,
+      "estPromptTokens": 3254646
+    },
+    "12000": {
+      "calls": 925,
+      "directUnits": 161,
+      "inputChars": 8363031,
+      "estPromptTokens": 3216550
+    },
+    "13000": {
+      "calls": 860,
+      "directUnits": 174,
+      "inputChars": 8257160,
+      "estPromptTokens": 3175831
+    }
+  },
+  "charsPerToken": 2.6
+}

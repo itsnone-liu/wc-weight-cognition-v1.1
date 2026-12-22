@@ -1,0 +1,27 @@
+{
+  "runs": {
+    "runs": 12,
+    "calls": 12,
+    "calls_per_run": 1.0,
+    "new": 1,
+    "yield": 0.083,
+    "calls_per_new": 12.0,
+    "prompt_tokens_lb": 9200,
+    "tool_calls": 0
+  },
+  "outcomes": [
+    "sufficient",
+    "sufficient",
+    "sufficient",
+    "sufficient",
+    "sufficient",
+    "sufficient",
+    "sufficient",
+    "sufficient",
+    "abstraction",
+    "sufficient",
+    "sufficient",
+    "sufficient"
+  ],
+  "note": "reflect is the weekly reflection stage (seed_kind=reflect in research_trail), not a research seed; productive outcome = abstraction/correction/gap/reconstruct"
+}

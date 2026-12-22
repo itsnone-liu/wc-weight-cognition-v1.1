@@ -1,0 +1,42 @@
+[
+  [Object: null prototype] {
+    id: 'note_af29ccccb8b4',
+    project: null,
+    status: 'pending',
+    q: 'P5 影子运行结果与教训',
+    c: 'P5 影子（20 条真实经历）：143 提案/107 ops/60 新节点（entity 21）+47 边，7 条跨旧结构、2 条 supersedes 旧 a'
+  },
+  [Object: null prototype] {
+    id: 'note_594adff074ab',
+    project: null,
+    status: 'pending',
+    q: 'P3.5 替代验证与 P4 对照结果',
+    c: 'P3.5 三领域（dsh/course/stock 各30条）经历结晶：9 calls 模型自主决策，keep_raw=true 64 / false 26，创'
+  },
+  [Object: null prototype] {
+    id: 'note_f7611ae33955',
+    project: null,
+    status: 'pending',
+    q: '查 alpha 运行情况时该查哪台机器？',
+    c: '用户已纠正：alpha 主实例在 boris-wu（IP-REDACTED，E:\\dsh\\alpha），不是 mingt。mingt 是 12-19 冷备。'
+  },
+  [Object: null prototype] {
+    id: 'note_c8b91d13ce47',
+    project: null,
+    status: 'pending',
+    q: 'P3 结晶与有限容量阶段结果',
+    c: 'P3（commit d8e0929）已在隔离副本完成：P3-1 结晶 16 候选→12 applied（8 版本链 merge + 3 exact_dup me'
+  },
+  [Object: null prototype] {
+    id: 'note_7f085ed1842a',
+    project: null,
+    status: 'pending',
+    q: 'alpha 运行主机在哪？',
+    c: '旧记忆 cog_92f0d208fbff 仍写 V3 alpha 在 mingt；用户 2026-12-22 明确纠正「alpha 已迁移到 boris」。实测'
+  }
+]
+[
+  [Object: null prototype] { status: 'deferred', n: 15 },
+  [Object: null prototype] { status: 'merged', n: 17 },
+  [Object: null prototype] { status: 'pending', n: 79 }
+]

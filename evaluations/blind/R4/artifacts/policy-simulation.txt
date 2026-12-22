@@ -1,0 +1,81 @@
+{
+  "baseline": {
+    "seeds": 220,
+    "calls": 558,
+    "tools": 1151,
+    "wins": 45
+  },
+  "repeat_researched_seeds": {
+    "n": 1,
+    "detail_head": [
+      {
+        "ref": "5a4b31e9-0632-4de1-9fb5-be53e7edfc9e#t1",
+        "kind": "repeated_failure",
+        "span_days": 14.0,
+        "tools": 12,
+        "new": false
+      }
+    ]
+  },
+  "first_round_evidence_vs_win": {
+    "hits>5": {
+      "seeds": 212,
+      "wins": 45,
+      "calls": 542,
+      "winrate": 0.212
+    },
+    "no_tool_round0": {
+      "seeds": 4,
+      "wins": 0,
+      "calls": 0,
+      "winrate": 0.0
+    },
+    "hits=1-5": {
+      "seeds": 4,
+      "wins": 0,
+      "calls": 10,
+      "winrate": 0.0
+    }
+  },
+  "policy_A_stop_after_zero_evidence_round0": {
+    "seeds": 0,
+    "wins": 0,
+    "wins_from_round_gt0": 0,
+    "calls_saved": 0,
+    "calls_total_these_seeds": 0,
+    "note": "省下的是第 2 轮及之后的计划调用；结论调用仍保留；0 命中的首轮仍保留"
+  },
+  "policy_B_online_yield_scheduler": {
+    "seed_kept": 171,
+    "calls_kept": 425,
+    "wins_kept": 39,
+    "calls_saved": 133,
+    "wins_lost": 6,
+    "by_kind_kept": {
+      "open_sample": 67,
+      "note": 32,
+      "unexplained_failure": 51,
+      "topic": 5,
+      "repeated_failure": 13,
+      "cross_project": 2,
+      "reflect": 1
+    }
+  },
+  "policy_C_tool_result_cache": {
+    "duplicate_tool_rows": 36,
+    "note_chars_lower_bound": 17765,
+    "scope": "si同 seed 内完全相同的 tool+args"
+  },
+  "policy_D_disable_dead_kinds": {
+    "kinds": [
+      "repeated_failure",
+      "topic"
+    ],
+    "seeds": 32,
+    "calls_saved": 76,
+    "wins_lost": 1,
+    "wins_lost_ids": [
+      "cog_c8ea131a22ed"
+    ]
+  }
+}

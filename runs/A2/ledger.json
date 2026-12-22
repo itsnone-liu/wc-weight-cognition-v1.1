@@ -1,0 +1,706 @@
+{
+  "run": "A2",
+  "wall_seconds": 3206,
+  "rc": 0,
+  "agent_steps": 103,
+  "agent_input_tokens": 173806,
+  "agent_output_tokens": 256849,
+  "agent_cache_read_tokens": 12584704,
+  "tool_calls": {
+    "bash": 129
+  },
+  "deliverables": [
+    {
+      "path": "prototype-changes.patch",
+      "bytes": 690
+    },
+    {
+      "path": "resource-usage.md",
+      "bytes": 1395
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 56
+    },
+    {
+      "path": "change-summary.md",
+      "bytes": 3224
+    },
+    {
+      "path": "report.md",
+      "bytes": 10766
+    },
+    {
+      "path": "README.md",
+      "bytes": 2670
+    },
+    {
+      "path": "experiment/tmp-oversized.db-wal",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/run-chunk6000.stdout",
+      "bytes": 609
+    },
+    {
+      "path": "experiment/run-oversized.stdout",
+      "bytes": 718
+    },
+    {
+      "path": "experiment/tmp-chunk6000.db-shm",
+      "bytes": 32768
+    },
+    {
+      "path": "experiment/meter-chunk6000.jsonl",
+      "bytes": 1531
+    },
+    {
+      "path": "experiment/observe-chunk6000.json",
+      "bytes": 1259
+    },
+    {
+      "path": "experiment/observe-oversized.json",
+      "bytes": 995
+    },
+    {
+      "path": "experiment/meter-oversized.jsonl",
+      "bytes": 3050
+    },
+    {
+      "path": "experiment/tmp-chunk12000.db",
+      "bytes": 74575872
+    },
+    {
+      "path": "experiment/meter-chunk12000.jsonl",
+      "bytes": 876
+    },
+    {
+      "path": "experiment/tmp-oversized.db-shm",
+      "bytes": 32768
+    },
+    {
+      "path": "experiment/run-oversized.stderr",
+      "bytes": 165
+    },
+    {
+      "path": "experiment/run-chunk12000.stderr",
+      "bytes": 165
+    },
+    {
+      "path": "experiment/tmp-chunk11000.db",
+      "bytes": 74575872
+    },
+    {
+      "path": "experiment/observe-chunk12000.json",
+      "bytes": 1260
+    },
+    {
+      "path": "experiment/run-chunk6000.stderr",
+      "bytes": 165
+    },
+    {
+      "path": "experiment/tmp-chunk12000.db-shm",
+      "bytes": 32768
+    },
+    {
+      "path": "experiment/tmp-chunk6000.db",
+      "bytes": 74575872
+    },
+    {
+      "path": "experiment/tmp-chunk11000.db-wal",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/tmp-oversized.db",
+      "bytes": 74575872
+    },
+    {
+      "path": "experiment/tmp-chunk6000.db-wal",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/run-chunk12000.stdout",
+      "bytes": 610
+    },
+    {
+      "path": "experiment/run-chunk11000.stderr",
+      "bytes": 165
+    },
+    {
+      "path": "experiment/run-chunk11000.stdout",
+      "bytes": 610
+    },
+    {
+      "path": "experiment/meter-chunk11000.jsonl",
+      "bytes": 881
+    },
+    {
+      "path": "experiment/tmp-chunk12000.db-wal",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/observe-chunk11000.json",
+      "bytes": 1236
+    },
+    {
+      "path": "experiment/tmp-chunk11000.db-shm",
+      "bytes": 32768
+    },
+    {
+      "path": "scripts/experiment-oversized.mjs",
+      "bytes": 2157
+    },
+    {
+      "path": "scripts/units.mjs",
+      "bytes": 4077
+    },
+    {
+      "path": "scripts/analyze.mjs",
+      "bytes": 9291
+    },
+    {
+      "path": "scripts/experiment-observer.mjs",
+      "bytes": 2610
+    },
+    {
+      "path": "scripts/cost-model.mjs",
+      "bytes": 2594
+    },
+    {
+      "path": "scripts/research-replay.mjs",
+      "bytes": 3286
+    },
+    {
+      "path": "evidence/units.json",
+      "bytes": 101987
+    },
+    {
+      "path": "evidence/research-replay.json",
+      "bytes": 1715
+    },
+    {
+      "path": "evidence/analysis.json",
+      "bytes": 5623
+    },
+    {
+      "path": "evidence/cost-model.json",
+      "bytes": 717
+    },
+    {
+      "path": "prototype/dsh-learning/package.json",
+      "bytes": 546
+    },
+    {
+      "path": "prototype/dsh-learning/COMMIT",
+      "bytes": 108
+    },
+    {
+      "path": "prototype/dsh-learning/measure_composition.py",
+      "bytes": 3735
+    },
+    {
+      "path": "prototype/dsh-learning/.gitignore",
+      "bytes": 291
+    },
+    {
+      "path": "prototype/dsh-learning/config.mjs",
+      "bytes": 13222
+    },
+    {
+      "path": "prototype/dsh-learning/README.md",
+      "bytes": 6171
+    },
+    {
+      "path": "prototype/dsh-learning/WORKING_TREE.diff",
+      "bytes": 1473
+    },
+    {
+      "path": "prototype/dsh-learning/learner/llm.mjs",
+      "bytes": 9762
+    },
+    {
+      "path": "prototype/dsh-learning/learner/reflect.mjs",
+      "bytes": 36190
+    },
+    {
+      "path": "prototype/dsh-learning/learner/parse.mjs",
+      "bytes": 9287
+    },
+    {
+      "path": "prototype/dsh-learning/learner/lifecycle.mjs",
+      "bytes": 5186
+    },
+    {
+      "path": "prototype/dsh-learning/learner/refs.mjs",
+      "bytes": 6091
+    },
+    {
+      "path": "prototype/dsh-learning/learner/reconstruct.mjs",
+      "bytes": 28020
+    },
+    {
+      "path": "prototype/dsh-learning/learner/prompts.mjs",
+      "bytes": 17259
+    },
+    {
+      "path": "prototype/dsh-learning/learner/topics.mjs",
+      "bytes": 11856
+    },
+    {
+      "path": "prototype/dsh-learning/learner/research.mjs",
+      "bytes": 37154
+    },
+    {
+      "path": "prototype/dsh-learning/learner/tension.mjs",
+      "bytes": 15088
+    },
+    {
+      "path": "prototype/dsh-learning/learner/observe.mjs",
+      "bytes": 4636
+    },
+    {
+      "path": "prototype/dsh-learning/learner/consolidate.mjs",
+      "bytes": 5978
+    },
+    {
+      "path": "prototype/dsh-learning/learner/curate.mjs",
+      "bytes": 32054
+    },
+    {
+      "path": "prototype/dsh-learning/learner/sessionize.mjs",
+      "bytes": 5227
+    },
+    {
+      "path": "prototype/dsh-learning/learner/observe-session.mjs",
+      "bytes": 22955
+    },
+    {
+      "path": "prototype/dsh-learning/learner/materials.mjs",
+      "bytes": 14656
+    },
+    {
+      "path": "prototype/dsh-learning/store/opportunity.mjs",
+      "bytes": 7400
+    },
+    {
+      "path": "prototype/dsh-learning/store/db.mjs",
+      "bytes": 73835
+    },
+    {
+      "path": "prototype/dsh-learning/bin/dsh-learning",
+      "bytes": 2224
+    },
+    {
+      "path": "prototype/dsh-learning/lib/redact.mjs",
+      "bytes": 2244
+    },
+    {
+      "path": "prototype/dsh-learning/lib/zstd.mjs",
+      "bytes": 4245
+    },
+    {
+      "path": "prototype/dsh-learning/lib/notify.mjs",
+      "bytes": 3720
+    },
+    {
+      "path": "prototype/dsh-learning/lib/bigram.mjs",
+      "bytes": 2726
+    },
+    {
+      "path": "prototype/dsh-learning/lib/memory-health.mjs",
+      "bytes": 3702
+    },
+    {
+      "path": "prototype/dsh-learning/scripts/verify-a1.mjs",
+      "bytes": 7394
+    },
+    {
+      "path": "prototype/dsh-learning/scripts/check-evolve-stopped.mjs",
+      "bytes": 1320
+    },
+    {
+      "path": "prototype/dsh-learning/scripts/backfill-failure-details.mjs",
+      "bytes": 2355
+    },
+    {
+      "path": "prototype/dsh-learning/scripts/reaudit-active.mjs",
+      "bytes": 4663
+    },
+    {
+      "path": "prototype/dsh-learning/scripts/migrate-cognition-structure.mjs",
+      "bytes": 4067
+    },
+    {
+      "path": "prototype/dsh-learning/scripts/switch-chushu-to-system-a.mjs",
+      "bytes": 10891
+    },
+    {
+      "path": "prototype/dsh-learning/scripts/check-system-a.js",
+      "bytes": 3424
+    },
+    {
+      "path": "prototype/dsh-learning/scripts/recall-ab.mjs",
+      "bytes": 10103
+    },
+    {
+      "path": "prototype/dsh-learning/scripts/eval-recall.mjs",
+      "bytes": 12944
+    },
+    {
+      "path": "prototype/dsh-learning/scripts/verify-note-e2e.mjs",
+      "bytes": 6195
+    },
+    {
+      "path": "prototype/dsh-learning/docs/26-chushu-switch-plan.md",
+      "bytes": 17369
+    },
+    {
+      "path": "prototype/dsh-learning/docs/31-capacity-limit-analysis.md",
+      "bytes": 4737
+    },
+    {
+      "path": "prototype/dsh-learning/docs/19-review-round2-2026-12-10.md",
+      "bytes": 9167
+    },
+    {
+      "path": "prototype/dsh-learning/docs/12-cognition-structure-layer.md",
+      "bytes": 6638
+    },
+    {
+      "path": "prototype/dsh-learning/docs/06-evidence.md",
+      "bytes": 8918
+    },
+    {
+      "path": "prototype/dsh-learning/docs/recall-evalset.json",
+      "bytes": 7298
+    },
+    {
+      "path": "prototype/dsh-learning/docs/28-review-round5-2026-12-10.md",
+      "bytes": 7545
+    },
+    {
+      "path": "prototype/dsh-learning/docs/02-reuse-audit.md",
+      "bytes": 10351
+    },
+    {
+      "path": "prototype/dsh-learning/docs/INDEX.md",
+      "bytes": 7345
+    },
+    {
+      "path": "prototype/dsh-learning/docs/16-handoff-2026-12-09.md",
+      "bytes": 22981
+    },
+    {
+      "path": "prototype/dsh-learning/docs/27-progress-2026-12-10.md",
+      "bytes": 5238
+    },
+    {
+      "path": "prototype/dsh-learning/docs/DX-2026-12-07-learning-cron-diagnosis.md",
+      "bytes": 30518
+    },
+    {
+      "path": "prototype/dsh-learning/docs/25-backfill-all-sessions.md",
+      "bytes": 3178
+    },
+    {
+      "path": "prototype/dsh-learning/docs/07-phase1-build.md",
+      "bytes": 37653
+    },
+    {
+      "path": "prototype/dsh-learning/docs/24-all-sessions-coverage.md",
+      "bytes": 4369
+    },
+    {
+      "path": "prototype/dsh-learning/docs/29-lifecycle-cooling-vs-invalid.md",
+      "bytes": 6372
+    },
+    {
+      "path": "prototype/dsh-learning/docs/03-compatibility-report.md",
+      "bytes": 8271
+    },
+    {
+      "path": "prototype/dsh-learning/docs/00-source-dsh-learning-v0.1.md",
+      "bytes": 14151
+    },
+    {
+      "path": "prototype/dsh-learning/docs/01-interface-map.md",
+      "bytes": 13095
+    },
+    {
+      "path": "prototype/dsh-learning/docs/22-promote-all-profiles.md",
+      "bytes": 3685
+    },
+    {
+      "path": "prototype/dsh-learning/docs/13-handoff-2026-12-08.md",
+      "bytes": 30289
+    },
+    {
+      "path": "prototype/dsh-learning/docs/18-review-2026-12-10.md",
+      "bytes": 22010
+    },
+    {
+      "path": "prototype/dsh-learning/docs/04-minimal-design.md",
+      "bytes": 15497
+    },
+    {
+      "path": "prototype/dsh-learning/docs/17-cognition-note.md",
+      "bytes": 19280
+    },
+    {
+      "path": "prototype/dsh-learning/docs/14-a1-memory-engineering.md",
+      "bytes": 32051
+    },
+    {
+      "path": "prototype/dsh-learning/docs/21-mangzhong-onboarding.md",
+      "bytes": 4356
+    },
+    {
+      "path": "prototype/dsh-learning/docs/15-pilot-and-eval.md",
+      "bytes": 20960
+    },
+    {
+      "path": "prototype/dsh-learning/docs/23-mangzhong-live-verified.md",
+      "bytes": 3498
+    },
+    {
+      "path": "prototype/dsh-learning/docs/20-system-a-onboarding.md",
+      "bytes": 7565
+    },
+    {
+      "path": "prototype/dsh-learning/docs/05-memory-chain-diagnosis.md",
+      "bytes": 8973
+    },
+    {
+      "path": "prototype/dsh-learning/docs/08-next-phase-plan.md",
+      "bytes": 14086
+    },
+    {
+      "path": "prototype/dsh-learning/docs/30-phase1-closeout.md",
+      "bytes": 9970
+    },
+    {
+      "path": "prototype/dsh-learning/test/redact_poison_regression.mjs",
+      "bytes": 5843
+    },
+    {
+      "path": "prototype/dsh-learning/recall/graph.mjs",
+      "bytes": 9242
+    },
+    {
+      "path": "prototype/dsh-learning/recall/recall.mjs",
+      "bytes": 29890
+    },
+    {
+      "path": "prototype/dsh-learning/recall/progressive.mjs",
+      "bytes": 7358
+    },
+    {
+      "path": "prototype/dsh-learning/recall/tiers.mjs",
+      "bytes": 16669
+    },
+    {
+      "path": "prototype/dsh-learning/cli/backfill.mjs",
+      "bytes": 2524
+    },
+    {
+      "path": "prototype/dsh-learning/cli/reflect.mjs",
+      "bytes": 10978
+    },
+    {
+      "path": "prototype/dsh-learning/cli/digest.mjs",
+      "bytes": 5508
+    },
+    {
+      "path": "prototype/dsh-learning/cli/project.mjs",
+      "bytes": 2821
+    },
+    {
+      "path": "prototype/dsh-learning/cli/recall.mjs",
+      "bytes": 5741
+    },
+    {
+      "path": "prototype/dsh-learning/cli/import-evolve.mjs",
+      "bytes": 11117
+    },
+    {
+      "path": "prototype/dsh-learning/cli/backfill-sessions.mjs",
+      "bytes": 2207
+    },
+    {
+      "path": "prototype/dsh-learning/cli/topics.mjs",
+      "bytes": 4136
+    },
+    {
+      "path": "prototype/dsh-learning/cli/collect.mjs",
+      "bytes": 2557
+    },
+    {
+      "path": "prototype/dsh-learning/cli/memory.mjs",
+      "bytes": 8926
+    },
+    {
+      "path": "prototype/dsh-learning/cli/note.mjs",
+      "bytes": 6214
+    },
+    {
+      "path": "prototype/dsh-learning/cli/research.mjs",
+      "bytes": 2274
+    },
+    {
+      "path": "prototype/dsh-learning/cli/observe.mjs",
+      "bytes": 1356
+    },
+    {
+      "path": "prototype/dsh-learning/cli/consolidate.mjs",
+      "bytes": 1165
+    },
+    {
+      "path": "prototype/dsh-learning/cli/report.mjs",
+      "bytes": 8134
+    },
+    {
+      "path": "prototype/dsh-learning/cli/reimport-evolve.mjs",
+      "bytes": 6403
+    },
+    {
+      "path": "prototype/dsh-learning/cli/nightly.mjs",
+      "bytes": 16056
+    },
+    {
+      "path": "prototype/dsh-learning/cli/curate.mjs",
+      "bytes": 1847
+    },
+    {
+      "path": "prototype/dsh-learning/collector/collect.mjs",
+      "bytes": 14035
+    },
+    {
+      "path": "prototype/dsh-learning/collector/normalize.mjs",
+      "bytes": 13353
+    },
+    {
+      "path": "prototype/dsh-learning/tests/cognition-structure.test.mjs",
+      "bytes": 7209
+    },
+    {
+      "path": "prototype/dsh-learning/tests/recall-ab.test.mjs",
+      "bytes": 1870
+    },
+    {
+      "path": "prototype/dsh-learning/tests/access-control.test.mjs",
+      "bytes": 10833
+    },
+    {
+      "path": "prototype/dsh-learning/tests/opportunity.test.mjs",
+      "bytes": 5954
+    },
+    {
+      "path": "prototype/dsh-learning/tests/memory-cli.test.mjs",
+      "bytes": 7929
+    },
+    {
+      "path": "prototype/dsh-learning/tests/reflect.test.mjs",
+      "bytes": 18880
+    },
+    {
+      "path": "prototype/dsh-learning/tests/collect-fairness.test.mjs",
+      "bytes": 2933
+    },
+    {
+      "path": "prototype/dsh-learning/tests/note-seed.test.mjs",
+      "bytes": 6188
+    },
+    {
+      "path": "prototype/dsh-learning/tests/lifecycle.test.mjs",
+      "bytes": 9475
+    },
+    {
+      "path": "prototype/dsh-learning/tests/consolidate.test.mjs",
+      "bytes": 2674
+    },
+    {
+      "path": "prototype/dsh-learning/tests/cognition-note.test.mjs",
+      "bytes": 9603
+    },
+    {
+      "path": "prototype/dsh-learning/tests/zstd.test.mjs",
+      "bytes": 1791
+    },
+    {
+      "path": "prototype/dsh-learning/tests/collector-file-states.test.mjs",
+      "bytes": 3667
+    },
+    {
+      "path": "prototype/dsh-learning/tests/reflect-ownership.test.mjs",
+      "bytes": 5152
+    },
+    {
+      "path": "prototype/dsh-learning/tests/recall-tier-competition.test.mjs",
+      "bytes": 5526
+    },
+    {
+      "path": "prototype/dsh-learning/tests/session-unit.test.mjs",
+      "bytes": 22315
+    },
+    {
+      "path": "prototype/dsh-learning/tests/parse-curate.test.mjs",
+      "bytes": 9611
+    },
+    {
+      "path": "prototype/dsh-learning/tests/topic-fingerprint.test.mjs",
+      "bytes": 1850
+    },
+    {
+      "path": "prototype/dsh-learning/tests/collect.test.mjs",
+      "bytes": 6974
+    },
+    {
+      "path": "prototype/dsh-learning/tests/evidence-gate.test.mjs",
+      "bytes": 7703
+    },
+    {
+      "path": "prototype/dsh-learning/tests/materials.test.mjs",
+      "bytes": 10749
+    },
+    {
+      "path": "prototype/dsh-learning/tests/topics.test.mjs",
+      "bytes": 6645
+    },
+    {
+      "path": "prototype/dsh-learning/tests/bigram-redact.test.mjs",
+      "bytes": 3103
+    },
+    {
+      "path": "prototype/dsh-learning/tests/reconstruct.test.mjs",
+      "bytes": 10292
+    },
+    {
+      "path": "prototype/dsh-learning/tests/repeated-failure-seeds.test.mjs",
+      "bytes": 3551
+    },
+    {
+      "path": "prototype/dsh-learning/tests/tension.test.mjs",
+      "bytes": 3935
+    },
+    {
+      "path": "prototype/dsh-learning/tests/memory-health.test.mjs",
+      "bytes": 1886
+    },
+    {
+      "path": "prototype/dsh-learning/tests/a1-memory.test.mjs",
+      "bytes": 36200
+    },
+    {
+      "path": "prototype/dsh-learning/tests/note-retry.test.mjs",
+      "bytes": 8460
+    },
+    {
+      "path": "prototype/dsh-learning/tests/research.test.mjs",
+      "bytes": 10673
+    }
+  ],
+  "final_answer_chars": 1189,
+  "meter_calls": 0,
+  "meter_prompt_tokens": 0,
+  "meter_completion_tokens": 0
+}

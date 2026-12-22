@@ -1,0 +1,28 @@
+opportunities created per day: [
+  [Object: null prototype] { d: '2026-12-11', n: 6 },
+  [Object: null prototype] { d: '2026-12-17', n: 1 },
+  [Object: null prototype] { d: '2026-12-18', n: 1 },
+  [Object: null prototype] { d: '2026-12-19', n: 3 },
+  [Object: null prototype] { d: '2026-12-20', n: 3 },
+  [Object: null prototype] { d: '2026-12-21', n: 1 }
+]
+opportunity->review delay hours: [
+  [Object: null prototype] {
+    avg_h: 48.5,
+    min_h: 4.035218888888889,
+    max_h: 117.14040305555555
+  }
+]
+reflection stage signals: [
+  [Object: null prototype] { signal: 'abstraction:inserted', n: 1 },
+  [Object: null prototype] { signal: 'sufficient', n: 11 }
+]
+abstraction cogs: [
+  [Object: null prototype] {
+    id: 'cog_fea9ff932acc',
+    kind: 'insight',
+    status: 'active',
+    injected_count: 0,
+    c: '「状态变更滞后生效」模式：系统存在一个可被多个组件读取的状态（路由窗口、模型配置、配额余量），当状态发生变更时，依赖方（压缩触发器、bridge、API 调用者'
+  }
+]

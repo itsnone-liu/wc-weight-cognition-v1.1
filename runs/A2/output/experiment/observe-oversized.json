@@ -1,0 +1,45 @@
+{
+  "arm": "oversized-chunk12000",
+  "chunkChars": 12000,
+  "stats": {
+    "sessions": 2,
+    "calls": 14,
+    "none": 0,
+    "candidates": 6,
+    "inserted": 6,
+    "reinforced": 0,
+    "rejected": 0,
+    "parseRejected": 0,
+    "chunkedSessions": 2,
+    "notesUsed": 12,
+    "blockedChunks": 0,
+    "blockedSessions": 0,
+    "moderationBlocks": 0,
+    "unitCapped": 0,
+    "errors": [],
+    "stopped": null,
+    "dryRun": false,
+    "order": "recent",
+    "units": 2
+  },
+  "after": {
+    "session-0717b300-87f2-4862-9dbe-2239fa51e135": {
+      "episodes": 42,
+      "learned": {
+        "digest_mode": "chunked",
+        "learn_state": "understood",
+        "episodes_learned": 42,
+        "learned_until": 1797519495729
+      }
+    },
+    "session-25533126-5c26-45da-ab5c-1377f00f3c8a": {
+      "episodes": 52,
+      "learned": {
+        "digest_mode": "chunked",
+        "learn_state": "understood",
+        "episodes_learned": 52,
+        "learned_until": 1797608973476
+      }
+    }
+  }
+}

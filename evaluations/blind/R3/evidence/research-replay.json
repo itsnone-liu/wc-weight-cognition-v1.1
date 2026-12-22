@@ -1,0 +1,100 @@
+{
+  "baseline": {
+    "seeds": 220,
+    "calls": 557,
+    "new": 42
+  },
+  "byConclusionRound": {
+    "round=2": {
+      "seeds": 121,
+      "calls": 360,
+      "new": 19,
+      "nothing": 97,
+      "other": 5
+    },
+    "round=1": {
+      "seeds": 96,
+      "calls": 194,
+      "new": 23,
+      "nothing": 72,
+      "other": 1
+    },
+    "round=0": {
+      "seeds": 3,
+      "calls": 3,
+      "new": 0,
+      "nothing": 0,
+      "other": 3
+    }
+  },
+  "byKind": {
+    "repeated_failure": {
+      "seeds": 18,
+      "calls": 44,
+      "toolRows": 111,
+      "new": 1,
+      "nothing": 17,
+      "other": 0
+    },
+    "unexplained_failure": {
+      "seeds": 86,
+      "calls": 230,
+      "toolRows": 464,
+      "new": 9,
+      "nothing": 72,
+      "other": 5
+    },
+    "open_sample": {
+      "seeds": 67,
+      "calls": 165,
+      "toolRows": 333,
+      "new": 15,
+      "nothing": 49,
+      "other": 3
+    },
+    "topic": {
+      "seeds": 14,
+      "calls": 33,
+      "toolRows": 93,
+      "new": 0,
+      "nothing": 14,
+      "other": 0
+    },
+    "cross_project": {
+      "seeds": 2,
+      "calls": 4,
+      "toolRows": 6,
+      "new": 0,
+      "nothing": 2,
+      "other": 0
+    },
+    "reflect": {
+      "seeds": 1,
+      "calls": 1,
+      "toolRows": 0,
+      "new": 0,
+      "nothing": 0,
+      "other": 1
+    },
+    "note": {
+      "seeds": 32,
+      "calls": 80,
+      "toolRows": 144,
+      "new": 17,
+      "nothing": 15,
+      "other": 0
+    }
+  },
+  "costOfNothing": {
+    "3 calls": 99,
+    "2 calls": 70
+  },
+  "policyStats": {
+    "newTotal": 42,
+    "newAtRound0": 0,
+    "callsForNewAtRound0": 0,
+    "callsSpentOnNothing": 437,
+    "callsSpentOnNew": 103,
+    "seedsThatNeverConcluded": 0
+  }
+}

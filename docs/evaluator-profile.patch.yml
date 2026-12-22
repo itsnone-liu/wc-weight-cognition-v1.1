@@ -1,0 +1,20 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      exp-llmapi:
+        apiKeyEnv: LLMAPI_API_KEY
+        api: openai-completions
+        baseURL: https://llmapi.pro/v1
+        models:
+          - id: claude-sonnet-5-5
+            contextWindow: 200000
+- id: agent-default-model
+  config:
+    provider: exp-llmapi
+    model: claude-sonnet-5-5
+- id: a1-recall
+  disabled: true
+- id: cognition-note
+  disabled: true
+- id: reflection-opportunity
+  disabled: true

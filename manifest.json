@@ -1,0 +1,56 @@
+{
+  "experiment": "weight-cognition-v1.1 / C-B / task1 (DSH long-term learning resource efficiency)",
+  "frozen_at": "2026-12-22T21:00:00+08:00",
+  "plan_sha256": "1dd1db285da0bcd1140b43878a04afc1649622f6beab6c9d2424f4903b51ddd7",
+  "scope": "ONLY task 1 (C-B task1: DSH 长期学习的资源效率). Task 2 (短剧), C-A, C-AB NOT executed.",
+  "runs_planned": 4,
+  "runs": [
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ],
+  "design": {
+    "A": "shared brief only",
+    "B": "shared brief + B prompt (plan 4.1) "
+  },
+  "models": {
+    "experiment_subagent_proposed": "gemini-4-neon @ llmapi (per plan 3.1; amended 2026-12-22 after user instruction)",
+    "hosting_agent": "current session model (deepseek harness)",
+    "learning_runtime_models": {
+      "extract": "deepseek-v4.1-flash-1214 (flash)",
+      "research": "deepseek-v4-pro",
+      "reflect": "deepseek-v4-pro"
+    },
+    "experiment_subagent_used": "gemini-4-neon @ https://llmapi.pro/v1 (api openai-completions)",
+    "evaluator": "claude-sonnet-5-5 @ llmapi (mimo-v2.6-pro 401 unavailable)"
+  },
+  "material_hashes": {
+    "snapshot_commit": "7177596011ff59d98f2ddaa9fbfd57bbfea0be53",
+    "snapshot_working_tree_diff": "shared/snapshot/WORKING_TREE.diff",
+    "learning_frozen_db_sha256": "7d0ca45036674f48154390e0ac42b6534e3239a89ad50237a4e146a606207633",
+    "learning_frozen_log_sha256": "bb58b56ac17dd99f854f35d27cfde5c5cbb9e55e0c779051af00b00e1a10264f",
+    "cron_frozen_log_sha256": "8ae415ccfd3c0623b0a91012c6995681521f1ea0325bcc2de19522750bc9b608",
+    "learning_frozen_db_sha256_pre_cleanup": "ad96b9b197a4010055b8c4b8b77527e1ef200152056ee0c6dc14ee32ebfa6000"
+  },
+  "metering": "shared/snapshot/learner/llm.mjs patched: DSH_LEARNING_METER env -> JSONL (one record per model call: ok/model/promptTokens/completionTokens/finishReason; failures ok:false). Production code untouched.",
+  "isolation": {
+    "agent": "DSH 0.2.1 headless via /opt/dsh-021/node_modules/.bin/dsh with isolated DSH_HOME per run",
+    "profile_patch": "shared/profile/cordis.patch.yml (default route -> token-plan deepseek-v4-pro)",
+    "workdir": "per-run copy of shared snapshot + data"
+  },
+  "budget": {
+    "per_run_llm_calls": 40,
+    "per_run_wall_minutes": 90,
+    "note": "host counts metered calls; stop run if exceeded"
+  },
+  "private_group_map": "private/group-map.json (not shown to evaluators)",
+  "amendment_1": "shared/AMENDMENT-1-2026-12-22.md (removed 3 host-written cognition notes from frozen DB and prod DB)",
+  "amendment_2": "shared/AMENDMENT-2-model-change.md (3 deepseek-v4-pro runs abandoned; 4 formal runs on gemini-4-neon)",
+  "abandoned_runs": [
+    "_abandoned-model-change/A1",
+    "_abandoned-model-change/A2",
+    "_abandoned-model-change/B1"
+  ],
+  "profile_patch": "shared/profile/cordis.patch.yml (exp-llmapi -> gemini-4-neon)"
+}

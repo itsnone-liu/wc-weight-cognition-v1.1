@@ -1,0 +1,81 @@
+saved cogs status: [
+  [Object: null prototype] { status: 'active', n: 148, inj: 22 },
+  [Object: null prototype] { status: 'candidate', n: 235, inj: 0 },
+  [Object: null prototype] { status: 'retired', n: 9, inj: 0 }
+]
+saved cogs created>=12-10: [
+  [Object: null prototype] { status: 'active', n: 109, inj: 10 },
+  [Object: null prototype] { status: 'candidate', n: 177, inj: 0 }
+]
+research cogs status: [
+  [Object: null prototype] { status: 'active', n: 31, inj: 8 },
+  [Object: null prototype] { status: 'candidate', n: 12, inj: 0 }
+]
+nd_ prefix sample: [
+  [Object: null prototype] {
+    id: 'nd_023586c62e75',
+    kind: 'lesson',
+    status: 'candidate',
+    injected_count: 0,
+    created_at: 1797058959683,
+    origin: 'induction',
+    c: '# BULL regime 确认条件过于宽松\n' +
+      '\n' +
+      '**claim**: BULL regime 的确认条件（创业板收盘≥2444 + 510300修正pm/am≥'
+  },
+  [Object: null prototype] {
+    id: 'nd_04152dde580f',
+    kind: 'insight',
+    status: 'active',
+    injected_count: 0,
+    created_at: 1797058959687,
+    origin: 'induction',
+    c: '# [解释] 「开盘方向前置条件」假说（基于 2026-11-19 新证据）：回落+放量是否为…\n' +
+      '\n' +
+      '**claim**: 「开盘方向前置条件」假说（基于 202'
+  },
+  [Object: null prototype] {
+    id: 'nd_07422739e5',
+    kind: 'hypothesis',
+    status: 'active',
+    injected_count: 0,
+    created_at: 1797049565271,
+    origin: 'external',
+    c: '# 承接有价格敏感区间，不是均匀分布\n' +
+      '\n' +
+      '**claim**: 承接有价格敏感区间，不是均匀分布（v3）：承接不是均匀分布在所有价位的。存在一个价格敏感区间（近期'
+  }
+]
+nd count: [ [Object: null prototype] { n: 92, inj: 11 } ]
+status overall by origin: [
+  [Object: null prototype] {
+    origin: 'external',
+    status: 'active',
+    n: 37
+  },
+  [Object: null prototype] {
+    origin: 'external',
+    status: 'candidate',
+    n: 229
+  },
+  [Object: null prototype] {
+    origin: 'external',
+    status: 'retired',
+    n: 25
+  },
+  [Object: null prototype] {
+    origin: 'induction',
+    status: 'active',
+    n: 672
+  },
+  [Object: null prototype] {
+    origin: 'induction',
+    status: 'candidate',
+    n: 269
+  },
+  [Object: null prototype] {
+    origin: 'induction',
+    status: 'retired',
+    n: 9
+  }
+]

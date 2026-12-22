@@ -1,0 +1,21 @@
+diff --git a/config.mjs b/config.mjs
+index 622f2f6..9d503bf 100644
+--- a/config.mjs
++++ b/config.mjs
+@@ -110,13 +110,13 @@ export const config = {
+   llm: {
+     // Resolution order is documented in learner/llm.mjs.
+     baseURL: process.env.DSH_LEARNING_BASE_URL || 'https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1',
+-    model: process.env.DSH_LEARNING_MODEL || 'deepseek-v4.1-flash',
++    model: process.env.DSH_LEARNING_MODEL || 'deepseek-v4.1-flash-1214',
+     // Per-task tiers (review 2026-12-03-2 §3): cheap Flash for extraction and
+     // compression, the strong model only where reasoning actually pays — cross-episode
+     // association and abstraction. Costs stay where the intelligence is needed.
+     models: {
+-      extract: process.env.DSH_LEARNING_MODEL_EXTRACT || process.env.DSH_LEARNING_MODEL || 'deepseek-v4.1-flash',
+-      digest: process.env.DSH_LEARNING_MODEL_DIGEST || process.env.DSH_LEARNING_MODEL || 'deepseek-v4.1-flash',
++      extract: process.env.DSH_LEARNING_MODEL_EXTRACT || process.env.DSH_LEARNING_MODEL || 'deepseek-v4.1-flash-1214',
++      digest: process.env.DSH_LEARNING_MODEL_DIGEST || process.env.DSH_LEARNING_MODEL || 'deepseek-v4.1-flash-1214',
+       // Association and abstraction run on the pro model (user decision 2026-12-03):
+       // reasoning is what the money is for; extraction stays on Flash because it is a
+       // classification task that reasoning actively hurts (see learner/llm.mjs).

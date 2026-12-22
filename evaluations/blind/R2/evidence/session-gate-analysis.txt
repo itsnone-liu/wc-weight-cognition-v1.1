@@ -1,0 +1,82 @@
+grouped x mode x state: [
+  [Object: null prototype] {
+    grp: 0,
+    digest_mode: 'blocked',
+    learn_state: 'blocked',
+    n: 2
+  },
+  [Object: null prototype] {
+    grp: 0,
+    digest_mode: 'chunked',
+    learn_state: 'nothing',
+    n: 47
+  },
+  [Object: null prototype] {
+    grp: 0,
+    digest_mode: 'chunked',
+    learn_state: 'understood',
+    n: 39
+  },
+  [Object: null prototype] {
+    grp: 0,
+    digest_mode: 'direct',
+    learn_state: 'blocked',
+    n: 1
+  },
+  [Object: null prototype] {
+    grp: 0,
+    digest_mode: 'direct',
+    learn_state: 'nothing',
+    n: 67
+  },
+  [Object: null prototype] {
+    grp: 0,
+    digest_mode: 'direct',
+    learn_state: 'understood',
+    n: 3
+  },
+  [Object: null prototype] {
+    grp: 1,
+    digest_mode: 'chunked',
+    learn_state: 'nothing',
+    n: 358
+  },
+  [Object: null prototype] {
+    grp: 1,
+    digest_mode: 'chunked',
+    learn_state: 'understood',
+    n: 686
+  },
+  [Object: null prototype] {
+    grp: 1,
+    digest_mode: 'direct',
+    learn_state: 'nothing',
+    n: 311
+  },
+  [Object: null prototype] {
+    grp: 1,
+    digest_mode: 'direct',
+    learn_state: 'understood',
+    n: 32
+  }
+]
+ALL n=1546 understood=760 rate=0.49
+direct n=414 understood=35 rate=0.08
+chunked n=1130 understood=725 rate=0.64
+1 episode n=1390 understood=708 rate=0.51
+<=2 eps n=1424 understood=719 rate=0.50
+no failed ep n=898 understood=488 rate=0.54
+no tool attempts n=284 understood=53 rate=0.19
+all objectives empty n=1 understood=1 rate=1.00
+all obj empty & no tools 0
+no tools & no failed n=45 understood=17 rate=0.38
+short content <200 n=172 understood=52 rate=0.30
+has failed ep n=648 understood=272 rate=0.42
+>=3 eps n=122 understood=41 rate=0.34
+direct & no tools & no failed n=40 understood=14 rate=0.35
+direct & empty objs 0
+direct & 1 ep n=373 understood=33 rate=0.09
+RECENT ALL n=1069 understood=604 rate=0.57
+RECENT direct n=160 understood=35 rate=0.22
+RECENT chunked n=907 understood=569 rate=0.63
+RECENT no tools no fail n=23 understood=17 rate=0.74

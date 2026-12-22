@@ -1,0 +1,8 @@
+{
+  conclusions: 37,
+  withExternalEvidence: 30,
+  externalRefs: 69,
+  top10Hit: 42,
+  top10HitAnyConclusion: 21,
+  noQueryEvidence: 0
+} external ref coverage by top10 deterministic search: 0.61

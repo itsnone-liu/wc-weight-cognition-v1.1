@@ -1,0 +1,49 @@
+all {
+  researchN: 43,
+  researchInj: 8,
+  researchRec: 9,
+  obsN: 1198,
+  obsInj: 409,
+  obsRec: 115
+}
+created>=12-10 {
+  researchN: 33,
+  researchInj: 4,
+  researchRec: 4,
+  obsN: 589,
+  obsInj: 18,
+  obsRec: 4
+}
+created>=12-14 {
+  researchN: 25,
+  researchInj: 2,
+  researchRec: 2,
+  obsN: 73,
+  obsInj: 4,
+  obsRec: 1
+}
+active {
+  researchN: 31,
+  researchInj: 8,
+  researchRec: 9,
+  obsN: 678,
+  obsInj: 409,
+  obsRec: 114
+}
+research {
+  lesson: { n: 24, inj: 3, rec: 4, active: 17 },
+  insight: { n: 12, inj: 3, rec: 3, active: 11 },
+  methodology: { n: 3, inj: 0, rec: 0, active: 0 },
+  procedure: { n: 3, inj: 2, rec: 2, active: 3 },
+  env_fact: { n: 1, inj: 0, rec: 0, active: 0 }
+}
+observe {
+  env_fact: { n: 349, inj: 106, rec: 32, active: 213 },
+  procedure: { n: 81, inj: 5, rec: 4, active: 23 },
+  lesson: { n: 294, inj: 87, rec: 12, active: 130 },
+  preference: { n: 13, inj: 2, rec: 2, active: 8 },
+  insight: { n: 320, inj: 206, rec: 65, active: 289 },
+  hypothesis: { n: 135, inj: 0, rec: 0, active: 10 },
+  framework: { n: 5, inj: 2, rec: 0, active: 4 },
+  methodology: { n: 1, inj: 1, rec: 0, active: 1 }
+}

@@ -1,0 +1,26 @@
+{
+ "runs": 267,
+ "kept": 190,
+ "gated": 77,
+ "totalTokens": 2474033,
+ "keptTokens": 1824321,
+ "gatedTokens": 649712,
+ "savedTokenShare": 0.263,
+ "gatedNew": [
+  [
+   "session-6768a594-ae1a-43d9-8638-0a8cff86",
+   "cog_c8ea131a22ed",
+   13269
+  ],
+  [
+   "session-cca1d4be-d536-4d05-bae7-21b25223",
+   "cog_30ff47403a4d",
+   12983
+  ],
+  [
+   "session-ecd93098-94c0-4706-a762-abb931d1",
+   "cog_e29763d13ddc",
+   11782
+  ]
+ ]
+}

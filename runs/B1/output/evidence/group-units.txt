@@ -1,0 +1,17 @@
+learning units total 1546 sessions 1546
+{
+  'single|direct|nothing': { units: 67, sessions: 67 },
+  'single|chunked|understood': { units: 39, sessions: 39 },
+  'single|chunked|nothing': { units: 47, sessions: 47 },
+  'single|direct|blocked': { units: 1, sessions: 1 },
+  'grouped|direct|nothing': { units: 311, sessions: 3041 },
+  'grouped|chunked|understood': { units: 686, sessions: 6839 },
+  'grouped|chunked|nothing': { units: 358, sessions: 3564 },
+  'single|blocked|blocked': { units: 2, sessions: 2 },
+  'grouped|direct|understood': { units: 32, sessions: 254 },
+  'single|direct|understood': { units: 3, sessions: 3 }
+}
+grouped units {
+  direct: { units: 343, u: 32, sess: 3295 },
+  chunked: { units: 1044, u: 686, sess: 10403 }
+}

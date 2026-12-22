@@ -1,0 +1,40 @@
+{
+ "totalRuns": 267,
+ "kept": 190,
+ "gated": 77,
+ "totalCalls": 659,
+ "keptCalls": 469,
+ "savedCalls": 190,
+ "savedShare": 0.288,
+ "gatedNewCognitions": 3,
+ "gatedInjectedCognitions": 0,
+ "gatedUsedCognitions": 0,
+ "gatedNewList": [
+  {
+   "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+   "kind": "repeated_failure",
+   "cognition": "cog_c8ea131a22ed",
+   "injected": false,
+   "used": false
+  },
+  {
+   "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t143",
+   "kind": "open_sample",
+   "cognition": "cog_30ff47403a4d",
+   "injected": false,
+   "used": false
+  },
+  {
+   "seed": "session-ecd93098-94c0-4706-a762-abb931d1f049#t69",
+   "kind": "open_sample",
+   "cognition": "cog_e29763d13ddc",
+   "injected": false,
+   "used": false
+  }
+ ],
+ "byReason": {
+  "empty_objective": 32,
+  "recent_duplicate_no_new_material": 13,
+  "low_yield_kind_daily_quota": 32
+ }
+}

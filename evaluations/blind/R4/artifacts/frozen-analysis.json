@@ -1,0 +1,181 @@
+{
+  "log_accounting": {
+    "nightly_runs": 38,
+    "backfill_runs": 15,
+    "first": "2026-12-03T11:43:38.072Z",
+    "last": "2026-12-21T20:46:08.809Z",
+    "nightly": {},
+    "nightly_calls": {
+      "observe": 611,
+      "research": 591,
+      "topics_research": 18,
+      "shadow_plan": 96,
+      "reflect": 12
+    },
+    "nightly_observe": {
+      "calls": 611,
+      "sessions": 747,
+      "units": 177,
+      "candidates": 173,
+      "inserted": 173,
+      "none": 76,
+      "parseRejected": 166,
+      "chunkedSessions": 80,
+      "notesUsed": 257
+    },
+    "nightly_research": {
+      "calls": 591,
+      "seeds": 236
+    },
+    "nightly_research_conclusions": {
+      "NOTHING": 179,
+      "budget_exhausted": 3,
+      "NEW_COGMENT": 50,
+      "provider_blocked": 4
+    },
+    "backfill_totals": {
+      "calls": 1623,
+      "sessions": 2346,
+      "units": 300,
+      "candidates": 230,
+      "inserted": 230
+    }
+  },
+  "research_by_seed_kind": {
+    "unexplained_failure": {
+      "seeds": 86,
+      "wins": 11,
+      "tools": 464,
+      "zero": 44,
+      "stored": 9
+    },
+    "open_sample": {
+      "seeds": 67,
+      "wins": 16,
+      "tools": 333,
+      "zero": 59,
+      "stored": 15
+    },
+    "note": {
+      "seeds": 32,
+      "wins": 17,
+      "tools": 144,
+      "zero": 3,
+      "stored": 17
+    },
+    "repeated_failure": {
+      "seeds": 18,
+      "wins": 1,
+      "tools": 111,
+      "zero": 28,
+      "stored": 1
+    },
+    "topic": {
+      "seeds": 14,
+      "wins": 0,
+      "tools": 93,
+      "zero": 21,
+      "stored": 0
+    },
+    "cross_project": {
+      "seeds": 2,
+      "wins": 0,
+      "tools": 6,
+      "zero": 2,
+      "stored": 0
+    },
+    "reflect": {
+      "seeds": 1,
+      "wins": 0,
+      "tools": 0,
+      "zero": 0,
+      "stored": 0
+    }
+  },
+  "research_totals": {
+    "seeds": 220,
+    "tool_calls": 1151,
+    "tool_chars_recorded": 736891,
+    "zero_hit_calls": 157,
+    "wins": 45,
+    "stored": 42,
+    "distinct_cognitions_from_research": 43
+  },
+  "research_tool_duplicates": {
+    "groups_with_dupes": 20,
+    "redundant_rows": 28,
+    "max_repeat": 6,
+    "cross_seed_groups": 45,
+    "cross_seed_redundant_rows": 108
+  },
+  "cognition_use_research_vs_other": {
+    "research": {
+      "n": 43,
+      "active": 31,
+      "injected_any": 8,
+      "used_any": 0,
+      "avg_injected": 0.465,
+      "avg_used": 0.0
+    },
+    "other": {
+      "n": 1198,
+      "active": 678,
+      "injected_any": 409,
+      "used_any": 366,
+      "avg_injected": 6.478,
+      "avg_used": 8.409
+    }
+  },
+  "cognition_use_recent_cohort": {
+    "research": {
+      "n": 27,
+      "active": 21,
+      "injected_any": 2,
+      "used_any": 0,
+      "avg_injected": 0.222,
+      "avg_used": 0.0
+    },
+    "other": {
+      "n": 89,
+      "active": 13,
+      "injected_any": 4,
+      "used_any": 0,
+      "avg_injected": 0.135,
+      "avg_used": 0.0
+    }
+  },
+  "policy_P1_drop_zero_yield_kinds": {
+    "kinds": [
+      "topic"
+    ],
+    "seeds_removed": 14,
+    "calls_removed": 32,
+    "tool_calls_removed": 93,
+    "wins_lost": 0,
+    "baseline_calls": 558
+  },
+  "policy_P2_stop_after_zero_evidence_round": {
+    "seeds_with_all_zero_round0": 0,
+    "wins_among_them": 0,
+    "wins_after_round1": 0,
+    "calls_saved_if_stop": 0
+  },
+  "evidence_resend_lower_bound": {
+    "tool_note_chars": 736891,
+    "resent_chars": 290171,
+    "resent_share": 0.394,
+    "note": "trail 的 note 被 clip 到 800 字符；真实 transcript 上限 6000，此项是下界"
+  },
+  "cost_per_stored_candidate": {
+    "observe_nightly": {
+      "calls": 611,
+      "inserted": 173,
+      "calls_per_candidate": 3.53
+    },
+    "research": {
+      "calls": 591,
+      "stored": 42,
+      "calls_per_stored": 14.07
+    }
+  }
+}

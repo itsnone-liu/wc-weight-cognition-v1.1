@@ -1,0 +1,92 @@
+{
+  "zero_yield_gate_warmup6": {
+    "warmup": 6,
+    "threshold": 0.001,
+    "kinds": null,
+    "skipped_runs": 19,
+    "skipped_by_kind": {
+      "topic": 19
+    },
+    "skipped_calls": 42,
+    "skipped_findings": 0,
+    "kept_calls": 602,
+    "kept_findings": 50,
+    "call_reduction_of_research": 0.065,
+    "findings_lost_rate": 0.0
+  },
+  "yield_lt_6pct_warmup6": {
+    "warmup": 6,
+    "threshold": 0.06,
+    "kinds": null,
+    "skipped_runs": 19,
+    "skipped_by_kind": {
+      "topic": 19
+    },
+    "skipped_calls": 42,
+    "skipped_findings": 0,
+    "kept_calls": 602,
+    "kept_findings": 50,
+    "call_reduction_of_research": 0.065,
+    "findings_lost_rate": 0.0
+  },
+  "yield_lt_10pct_warmup10": {
+    "warmup": 10,
+    "threshold": 0.1,
+    "kinds": null,
+    "skipped_runs": 39,
+    "skipped_by_kind": {
+      "topic": 15,
+      "unexplained_failure": 24
+    },
+    "skipped_calls": 98,
+    "skipped_findings": 4,
+    "kept_calls": 546,
+    "kept_findings": 46,
+    "call_reduction_of_research": 0.152,
+    "findings_lost_rate": 0.08
+  },
+  "topic_only_gate_warmup3": {
+    "warmup": 3,
+    "threshold": 1.01,
+    "kinds": [
+      "topic"
+    ],
+    "skipped_runs": 22,
+    "skipped_by_kind": {
+      "topic": 22
+    },
+    "skipped_calls": 49,
+    "skipped_findings": 0,
+    "kept_calls": 595,
+    "kept_findings": 50,
+    "call_reduction_of_research": 0.076,
+    "findings_lost_rate": 0.0
+  },
+  "zero_yield_research_types_only_warmup3": {
+    "warmup": 3,
+    "threshold": 1.01,
+    "kinds": [
+      "topic",
+      "cross_project"
+    ],
+    "skipped_runs": 22,
+    "skipped_by_kind": {
+      "topic": 22
+    },
+    "skipped_calls": 49,
+    "skipped_findings": 0,
+    "kept_calls": 595,
+    "kept_findings": 50,
+    "call_reduction_of_research": 0.076,
+    "findings_lost_rate": 0.0
+  },
+  "one_tool_round": {
+    "runs_with_3plus_calls": 138,
+    "calls_saved": 138,
+    "calls_after": 506,
+    "findings_concluded_after_two_tool_rounds": 26,
+    "of_which_round1_had_hits": 26,
+    "calls_per_finding_now": 12.9,
+    "calls_per_finding_after": 21.1
+  }
+}

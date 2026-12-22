@@ -1,0 +1,90 @@
+all [
+  [Object: null prototype] {
+    digest_mode: 'blocked',
+    grp: 0,
+    n: 2,
+    u: 0
+  },
+  [Object: null prototype] {
+    digest_mode: 'chunked',
+    grp: 0,
+    n: 86,
+    u: 39
+  },
+  [Object: null prototype] {
+    digest_mode: 'chunked',
+    grp: 1,
+    n: 1044,
+    u: 686
+  },
+  [Object: null prototype] {
+    digest_mode: 'direct',
+    grp: 0,
+    n: 71,
+    u: 3
+  },
+  [Object: null prototype] {
+    digest_mode: 'direct',
+    grp: 1,
+    n: 343,
+    u: 32
+  }
+]
+learned>=12-13 [
+  [Object: null prototype] {
+    digest_mode: 'blocked',
+    grp: 0,
+    n: 2,
+    u: 0
+  },
+  [Object: null prototype] {
+    digest_mode: 'chunked',
+    grp: 0,
+    n: 47,
+    u: 29
+  },
+  [Object: null prototype] {
+    digest_mode: 'chunked',
+    grp: 1,
+    n: 847,
+    u: 529
+  },
+  [Object: null prototype] {
+    digest_mode: 'direct',
+    grp: 0,
+    n: 26,
+    u: 3
+  },
+  [Object: null prototype] {
+    digest_mode: 'direct',
+    grp: 1,
+    n: 125,
+    u: 32
+  }
+]
+learned>=12-14 [
+  [Object: null prototype] {
+    digest_mode: 'blocked',
+    grp: 0,
+    n: 1,
+    u: 0
+  },
+  [Object: null prototype] {
+    digest_mode: 'chunked',
+    grp: 0,
+    n: 17,
+    u: 17
+  },
+  [Object: null prototype] {
+    digest_mode: 'direct',
+    grp: 0,
+    n: 5,
+    u: 3
+  },
+  [Object: null prototype] {
+    digest_mode: 'direct',
+    grp: 1,
+    n: 7,
+    u: 7
+  }
+]

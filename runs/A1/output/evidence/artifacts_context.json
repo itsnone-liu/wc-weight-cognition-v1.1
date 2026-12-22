@@ -1,0 +1,193 @@
+{
+  "cognition_status_origin": [
+    {
+      "status": "active",
+      "origin": "induction",
+      "n": 672
+    },
+    {
+      "status": "candidate",
+      "origin": "induction",
+      "n": 269
+    },
+    {
+      "status": "candidate",
+      "origin": "external",
+      "n": 229
+    },
+    {
+      "status": "active",
+      "origin": "external",
+      "n": 37
+    },
+    {
+      "status": "retired",
+      "origin": "external",
+      "n": 25
+    },
+    {
+      "status": "retired",
+      "origin": "induction",
+      "n": 9
+    }
+  ],
+  "cognition_kind_status": [
+    {
+      "kind": "insight",
+      "status": "active",
+      "n": 300
+    },
+    {
+      "kind": "env_fact",
+      "status": "active",
+      "n": 213
+    },
+    {
+      "kind": "lesson",
+      "status": "candidate",
+      "n": 169
+    },
+    {
+      "kind": "lesson",
+      "status": "active",
+      "n": 147
+    },
+    {
+      "kind": "env_fact",
+      "status": "candidate",
+      "n": 137
+    },
+    {
+      "kind": "hypothesis",
+      "status": "candidate",
+      "n": 104
+    },
+    {
+      "kind": "procedure",
+      "status": "candidate",
+      "n": 47
+    },
+    {
+      "kind": "insight",
+      "status": "candidate",
+      "n": 32
+    },
+    {
+      "kind": "procedure",
+      "status": "active",
+      "n": 26
+    },
+    {
+      "kind": "hypothesis",
+      "status": "retired",
+      "n": 21
+    },
+    {
+      "kind": "procedure",
+      "status": "retired",
+      "n": 11
+    },
+    {
+      "kind": "hypothesis",
+      "status": "active",
+      "n": 10
+    },
+    {
+      "kind": "preference",
+      "status": "active",
+      "n": 8
+    },
+    {
+      "kind": "preference",
+      "status": "candidate",
+      "n": 5
+    },
+    {
+      "kind": "framework",
+      "status": "active",
+      "n": 4
+    },
+    {
+      "kind": "methodology",
+      "status": "candidate",
+      "n": 3
+    },
+    {
+      "kind": "lesson",
+      "status": "retired",
+      "n": 2
+    },
+    {
+      "kind": "methodology",
+      "status": "active",
+      "n": 1
+    },
+    {
+      "kind": "framework",
+      "status": "candidate",
+      "n": 1
+    }
+  ],
+  "notes": [
+    {
+      "status": "deferred",
+      "n": 15
+    },
+    {
+      "status": "merged",
+      "n": 17
+    },
+    {
+      "status": "pending",
+      "n": 79
+    }
+  ],
+  "stage_saved_signals": [
+    {
+      "signal": "env_fact_unverified",
+      "n": 101
+    },
+    {
+      "signal": "below_threshold",
+      "n": 98
+    },
+    {
+      "signal": "env_fact_verified_later",
+      "n": 64
+    },
+    {
+      "signal": "procedure_needs_corroboration",
+      "n": 56
+    },
+    {
+      "signal": "lesson_confident",
+      "n": 35
+    },
+    {
+      "signal": "procedure_corroborated",
+      "n": 12
+    },
+    {
+      "signal": "insight_two_sessions",
+      "n": 12
+    },
+    {
+      "signal": "preference_confident",
+      "n": 8
+    },
+    {
+      "signal": "methodology_needs_cross_project",
+      "n": 3
+    },
+    {
+      "signal": "low_confidence",
+      "n": 2
+    },
+    {
+      "signal": "insight_needs_two_sessions",
+      "n": 1
+    }
+  ],
+  "episodes_total": 6485,
+  "sessions_learned": 1546
+}

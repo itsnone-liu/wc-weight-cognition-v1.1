@@ -1,0 +1,76 @@
+ecd93098#t79 cog [
+  [Object: null prototype] {
+    id: 'cog_4b2f048a8df4',
+    kind: 'lesson',
+    status: 'candidate',
+    injected_count: 0,
+    content: '在AI-Teaching-Assistant项目的codegen阶段，当模型输出因达到token上限而被截断（产生不完整的HTML/代码）时，首选方案是给模型施加硬性的输出尺寸预算（如30KB），让模型在预算内自行完成完整输出，而不是事后用续写拼装脚本拼接截断片段。实证：7-2段sol-6.2在无预算时连续生成45KB半成品（截断），加上30KB硬预算后一次生成完整27.7KB（finish=stop）；续写拼装脚本（_salvage4_91.cmd/py）虽已编写但备而未用。'
+  }
+]
+same content dup? [
+  [Object: null prototype] {
+    id: 'cog_4b2f048a8df4',
+    status: 'candidate',
+    injected_count: 0,
+    c: '在AI-Teaching-Assistant项目的codegen阶段，当模型输出因达到token上限而被截断（产生不完整'
+  }
+]
+injected research cogs:
+[
+  [Object: null prototype] {
+    id: 'cog_009a6f32ab03',
+    kind: 'lesson',
+    injected_count: 1,
+    used_count: 0,
+    c: '在103项目中，AI生成的教材初稿容易退化为“教材大纲”——即知识点罗列、定义先行、缺乏叙述性。用户明确要求读本应“给人读的，不是干巴巴的知识点”。成功的纠正模式是：设置贯穿全章的案例（如社区咖啡馆“慢半拍”），开篇先讲'
+  },
+  [Object: null prototype] {
+    id: 'cog_0ce2f532be00',
+    kind: 'insight',
+    injected_count: 2,
+    used_count: 0,
+    c: 'dsh 的自动压缩（compaction）是否触发取决于当前实际使用的模型上下文窗口，而非会话创建时的模型。当会话中途通过 /model 切换到一个上下文窗口更大的模型（如从 glm-5.3 的 43K 切换到 glm-'
+  },
+  [Object: null prototype] {
+    id: 'cog_509d56cede2e',
+    kind: 'procedure',
+    injected_count: 2,
+    used_count: 0,
+    c: '在 dsh-feishu 项目中，本地跑通测试后推送代码，按约定不重启生产桥。新增功能（如 voice_in.js）通过复用现有 router.onMessage() 路径接入，与飞书消息走同一条 session 通道，'
+  },
+  [Object: null prototype] {
+    id: 'cog_585e344ae91a',
+    kind: 'lesson',
+    injected_count: 1,
+    used_count: 0,
+    c: '在 dsh-ws 项目中，当用户请求操作包含中文敏感词（如"视频"+"删除"+"新建文件夹"组合，或"R18视频"等）的 Windows 远程文件时，API 的 data_inspection 过滤器会在 turn 层面'
+  },
+  [Object: null prototype] {
+    id: 'cog_7907119e8109',
+    kind: 'procedure',
+    injected_count: 6,
+    used_count: 0,
+    c: '在《流云北去》中插入新章并顺延后续章节后，跨会话防串号的方法：以项目内 PROGRESS.md 为唯一进度事实源（含章号、章题、状态），每次会话开始时先读取该文件获取当前章号映射，而非依赖记忆中的旧编号。插入操作后立即更'
+  },
+  [Object: null prototype] {
+    id: 'cog_7a56329febc5',
+    kind: 'insight',
+    injected_count: 5,
+    used_count: 0,
+    c: '运维层替Agent做判断是一个反复出现的越界模式。当数据源故障时，运维层不应替Alpha安排重试策略、换源策略或补数据——这些是Alpha自己的判断权。运维层只应提供底层连接设施（代理、额度、通道），把故障结果如实反馈给'
+  },
+  [Object: null prototype] {
+    id: 'cog_af843ad18c31',
+    kind: 'insight',
+    injected_count: 2,
+    used_count: 0,
+    c: 'MACHINE-B(IP-REDACTED)的SSH端口不稳定：曾通过tailscale serve映射2222→22，但该映射会消失，导致ssh -p 2222失败而ssh -p 22成功。session-6768a594#t61'
+  },
+  [Object: null prototype] {
+    id: 'cog_d2f16d865411',
+    kind: 'lesson',
+    injected_count: 1,
+    used_count: 0,
+    c: '在《流云北去》项目中，将包含性暴力描写的章节全文（如ch01-风波亭后.md）发送给Grok API会触发上游403内容审核拦截（grok upstream returned 403, permission-denied'
+  }
+]

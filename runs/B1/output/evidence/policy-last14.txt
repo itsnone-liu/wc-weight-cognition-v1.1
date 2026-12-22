@@ -1,0 +1,46 @@
+all {
+  runs: 137,
+  calls: 353,
+  saved: 0,
+  dropped: 0,
+  lostNew: 0,
+  lostInjected: 0,
+  lostList: []
+}
+emptyObj {
+  runs: 131,
+  calls: 336,
+  saved: 17,
+  dropped: 6,
+  lostNew: 1,
+  lostInjected: 0,
+  lostList: [ 'session-ecd93098-94c0-4706-a762-abb931d1' ]
+}
+lowKind {
+  runs: 133,
+  calls: 342,
+  saved: 11,
+  dropped: 4,
+  lostNew: 0,
+  lostInjected: 0,
+  lostList: []
+}
+dup {
+  runs: 125,
+  calls: 337,
+  saved: 16,
+  dropped: 12,
+  lostNew: 0,
+  lostInjected: 0,
+  lostList: []
+}
+combined {
+  runs: 116,
+  calls: 312,
+  saved: 41,
+  dropped: 21,
+  lostNew: 1,
+  lostInjected: 0,
+  lostList: [ 'session-ecd93098-94c0-4706-a762-abb931d1' ]
+}
+since 12-10 runs 137 calls 353 newcog 32

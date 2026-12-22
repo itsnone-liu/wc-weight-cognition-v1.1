@@ -1,0 +1,85 @@
+{
+ "day": "2026-12-22",
+ "selected": 12,
+ "verdicts": [
+  {
+   "ref": "48581b82-5824-4144-bf4e-50d2bd6a7269#t1",
+   "kind": "repeated_failure",
+   "gated": false,
+   "reason": null
+  },
+  {
+   "ref": "session-c498ab90-c4ab-48f9-96e5-4c5ea38d8592#t18",
+   "kind": "repeated_failure",
+   "gated": false,
+   "reason": null
+  },
+  {
+   "ref": "093a0d32-3f06-4456-a24b-d4339ef77911#t1",
+   "kind": "repeated_failure",
+   "gated": false,
+   "reason": null
+  },
+  {
+   "ref": "session-25533126-5c26-45da-ab5c-1377f00f3c8a#t7",
+   "kind": "cross_project",
+   "gated": false,
+   "reason": null
+  },
+  {
+   "ref": "session-506e519d-6b0d-40e7-bdf3-6c51e80a4a74#t14",
+   "kind": "open_sample",
+   "gated": false,
+   "reason": null
+  },
+  {
+   "ref": "session-25533126-5c26-45da-ab5c-1377f00f3c8a#t3",
+   "kind": "open_sample",
+   "gated": true,
+   "reason": "empty_objective"
+  },
+  {
+   "ref": "note_af29ccccb8b4",
+   "kind": "note",
+   "gated": false,
+   "reason": null
+  },
+  {
+   "ref": "note_594adff074ab",
+   "kind": "note",
+   "gated": false,
+   "reason": null
+  },
+  {
+   "ref": "note_f7611ae33955",
+   "kind": "note",
+   "gated": false,
+   "reason": null
+  },
+  {
+   "ref": "note_c8b91d13ce47",
+   "kind": "note",
+   "gated": false,
+   "reason": null
+  },
+  {
+   "ref": "note_7f085ed1842a",
+   "kind": "note",
+   "gated": false,
+   "reason": null
+  },
+  {
+   "ref": "note_f996118ed7d9",
+   "kind": "note",
+   "gated": false,
+   "reason": null
+  }
+ ],
+ "statsTriaged": {
+  "skipped": 1,
+  "reasons": {
+   "empty_objective": 1
+  }
+ },
+ "dryRunCalls": 0
+}

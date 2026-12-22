@@ -1,0 +1,210 @@
+{
+  "nightly_all": {
+    "observe": 611,
+    "research": 591,
+    "plan": 96,
+    "reflect": 12,
+    "calls": 1310,
+    "nights": 38,
+    "observe_candidates": 173,
+    "research_yield": 50,
+    "sessions": 747
+  },
+  "nightly_last10": {
+    "observe": 176,
+    "research": 247,
+    "plan": 40,
+    "reflect": 10,
+    "calls": 473,
+    "nights": 10,
+    "observe_candidates": 83,
+    "research_yield": 29,
+    "sessions": 131
+  },
+  "by_kind": {
+    "cross_project": {
+      "runs": 2,
+      "calls": 4,
+      "calls_per_run": 2.0,
+      "new": 0,
+      "yield": 0.0,
+      "calls_per_new": null,
+      "prompt_tokens_lb": 4149,
+      "tool_calls": 6
+    },
+    "note": {
+      "runs": 32,
+      "calls": 80,
+      "calls_per_run": 2.5,
+      "new": 17,
+      "yield": 0.531,
+      "calls_per_new": 4.7,
+      "prompt_tokens_lb": 111263,
+      "tool_calls": 144
+    },
+    "open_sample": {
+      "runs": 77,
+      "calls": 189,
+      "calls_per_run": 2.45,
+      "new": 18,
+      "yield": 0.234,
+      "calls_per_new": 10.5,
+      "prompt_tokens_lb": 237767,
+      "tool_calls": 333
+    },
+    "repeated_failure": {
+      "runs": 25,
+      "calls": 62,
+      "calls_per_run": 2.48,
+      "new": 4,
+      "yield": 0.16,
+      "calls_per_new": 15.5,
+      "prompt_tokens_lb": 73856,
+      "tool_calls": 111
+    },
+    "topic": {
+      "runs": 25,
+      "calls": 56,
+      "calls_per_run": 2.24,
+      "new": 0,
+      "yield": 0.0,
+      "calls_per_new": null,
+      "prompt_tokens_lb": 65080,
+      "tool_calls": 93
+    },
+    "unexplained_failure": {
+      "runs": 93,
+      "calls": 253,
+      "calls_per_run": 2.72,
+      "new": 11,
+      "yield": 0.118,
+      "calls_per_new": 23.0,
+      "prompt_tokens_lb": 338199,
+      "tool_calls": 464
+    },
+    "TOTAL": {
+      "runs": 254,
+      "calls": 644,
+      "new": 50,
+      "yield": 0.197,
+      "calls_per_new": 12.9,
+      "prompt_tokens_lb": 830316,
+      "tool_calls": 1151
+    }
+  },
+  "reflect": {
+    "runs": 12,
+    "calls": 12,
+    "calls_per_run": 1.0,
+    "new": 1,
+    "yield": 0.083,
+    "calls_per_new": 12.0,
+    "prompt_tokens_lb": 9200,
+    "tool_calls": 0
+  },
+  "finding_rounds": {
+    "2": 26,
+    "1": 24
+  },
+  "policies": {
+    "zero_yield_gate_warmup6": {
+      "warmup": 6,
+      "threshold": 0.001,
+      "kinds": null,
+      "skipped_runs": 19,
+      "skipped_by_kind": {
+        "topic": 19
+      },
+      "skipped_calls": 42,
+      "skipped_findings": 0,
+      "kept_calls": 602,
+      "kept_findings": 50,
+      "call_reduction_of_research": 0.065,
+      "findings_lost_rate": 0.0
+    },
+    "yield_lt_6pct_warmup6": {
+      "warmup": 6,
+      "threshold": 0.06,
+      "kinds": null,
+      "skipped_runs": 19,
+      "skipped_by_kind": {
+        "topic": 19
+      },
+      "skipped_calls": 42,
+      "skipped_findings": 0,
+      "kept_calls": 602,
+      "kept_findings": 50,
+      "call_reduction_of_research": 0.065,
+      "findings_lost_rate": 0.0
+    },
+    "yield_lt_10pct_warmup10": {
+      "warmup": 10,
+      "threshold": 0.1,
+      "kinds": null,
+      "skipped_runs": 39,
+      "skipped_by_kind": {
+        "topic": 15,
+        "unexplained_failure": 24
+      },
+      "skipped_calls": 98,
+      "skipped_findings": 4,
+      "kept_calls": 546,
+      "kept_findings": 46,
+      "call_reduction_of_research": 0.152,
+      "findings_lost_rate": 0.08
+    },
+    "topic_only_gate_warmup3": {
+      "warmup": 3,
+      "threshold": 1.01,
+      "kinds": [
+        "topic"
+      ],
+      "skipped_runs": 22,
+      "skipped_by_kind": {
+        "topic": 22
+      },
+      "skipped_calls": 49,
+      "skipped_findings": 0,
+      "kept_calls": 595,
+      "kept_findings": 50,
+      "call_reduction_of_research": 0.076,
+      "findings_lost_rate": 0.0
+    },
+    "zero_yield_research_types_only_warmup3": {
+      "warmup": 3,
+      "threshold": 1.01,
+      "kinds": [
+        "topic",
+        "cross_project"
+      ],
+      "skipped_runs": 22,
+      "skipped_by_kind": {
+        "topic": 22
+      },
+      "skipped_calls": 49,
+      "skipped_findings": 0,
+      "kept_calls": 595,
+      "kept_findings": 50,
+      "call_reduction_of_research": 0.076,
+      "findings_lost_rate": 0.0
+    },
+    "one_tool_round": {
+      "runs_with_3plus_calls": 138,
+      "calls_saved": 138,
+      "calls_after": 506,
+      "findings_concluded_after_two_tool_rounds": 26,
+      "of_which_round1_had_hits": 26,
+      "calls_per_finding_now": 12.9,
+      "calls_per_finding_after": 21.1
+    }
+  },
+  "findings_status": {
+    "active/procedure": 3,
+    "active/lesson": 17,
+    "candidate/lesson": 7,
+    "active/insight": 10,
+    "candidate/insight": 1,
+    "candidate/methodology": 3,
+    "candidate/env_fact": 1
+  }
+}

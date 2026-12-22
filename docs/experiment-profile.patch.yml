@@ -1,0 +1,21 @@
+# 实验专用 profile overlay（任务一正式运行，模型：gemini-4-neon @ llmapi）
+- id: llm-pi-ai
+  config:
+    providers:
+      exp-llmapi:
+        apiKeyEnv: LLMAPI_API_KEY
+        api: openai-completions
+        baseURL: https://llmapi.pro/v1
+        models:
+          - id: gemini-4-neon
+            contextWindow: 1048576
+- id: agent-default-model
+  config:
+    provider: exp-llmapi
+    model: gemini-4-neon
+- id: a1-recall
+  disabled: true
+- id: cognition-note
+  disabled: true
+- id: reflection-opportunity
+  disabled: true

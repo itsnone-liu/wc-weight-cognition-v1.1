@@ -1,0 +1,30 @@
+last14 {
+  nights: 14,
+  observeCalls: 256,
+  researchCalls: 315,
+  refl: 11,
+  obServe: 293,
+  obInserted: 83,
+  researchNew: 30,
+  researchNothing: 82,
+  researchOther: 3,
+  seeds: 115,
+  ms: 4459371,
+  notes: 77,
+  chunked: 27
+} researchCallShare 0.54
+first24 {
+  nights: 24,
+  observeCalls: 355,
+  researchCalls: 276,
+  refl: 1,
+  obServe: 454,
+  obInserted: 90,
+  researchNew: 20,
+  researchNothing: 97,
+  researchOther: 4,
+  seeds: 121,
+  ms: 3118930,
+  notes: 180,
+  chunked: 53
+} researchCallShare 0.44

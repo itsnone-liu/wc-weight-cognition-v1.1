@@ -1,0 +1,31 @@
+NEW_COGMENT evidence provenance: {
+  total: 50,
+  seedOnly: 7,
+  hasExternal: 30,
+  noEvidenceField: 0,
+  refsTotal: 101,
+  refsFromTools: 69,
+  refsNotInTrail: 0
+}
+[
+  [Object: null prototype] { conclusion: 'NEW_COGMENT', n: 50 },
+  [Object: null prototype] { conclusion: 'NOTHING', n: 192 },
+  [Object: null prototype] { conclusion: 'abstraction', n: 1 },
+  [Object: null prototype] { conclusion: 'budget_exhausted', n: 7 },
+  [Object: null prototype] { conclusion: 'parse_error', n: 2 },
+  [Object: null prototype] { conclusion: 'provider_blocked', n: 5 },
+  [Object: null prototype] { conclusion: 'sufficient', n: 11 }
+]
+file:///root/dsh-ws/weight-cognition-v1.1/runs/B1/ws/[eval1]:34
+ const k=r.seed_kind; const a=byKind[k]??={n:0,ext:n=0,zero:0}; a.n++; if(ext>0)a.ext++; else a.zero++;
+                                                    ^
+
+ReferenceError: n is not defined
+    at file:///root/dsh-ws/weight-cognition-v1.1/runs/B1/ws/[eval1]:34:53
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:272:26)
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:268:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.22.1

@@ -1,0 +1,78 @@
+{
+  "by_kind": {
+    "cross_project": {
+      "runs": 2,
+      "calls": 4,
+      "calls_per_run": 2.0,
+      "new": 0,
+      "yield": 0.0,
+      "calls_per_new": null,
+      "prompt_tokens_lb": 4149,
+      "tool_calls": 6
+    },
+    "note": {
+      "runs": 32,
+      "calls": 80,
+      "calls_per_run": 2.5,
+      "new": 17,
+      "yield": 0.531,
+      "calls_per_new": 4.7,
+      "prompt_tokens_lb": 111263,
+      "tool_calls": 144
+    },
+    "open_sample": {
+      "runs": 77,
+      "calls": 189,
+      "calls_per_run": 2.45,
+      "new": 18,
+      "yield": 0.234,
+      "calls_per_new": 10.5,
+      "prompt_tokens_lb": 237767,
+      "tool_calls": 333
+    },
+    "repeated_failure": {
+      "runs": 25,
+      "calls": 62,
+      "calls_per_run": 2.48,
+      "new": 4,
+      "yield": 0.16,
+      "calls_per_new": 15.5,
+      "prompt_tokens_lb": 73856,
+      "tool_calls": 111
+    },
+    "topic": {
+      "runs": 25,
+      "calls": 56,
+      "calls_per_run": 2.24,
+      "new": 0,
+      "yield": 0.0,
+      "calls_per_new": null,
+      "prompt_tokens_lb": 65080,
+      "tool_calls": 93
+    },
+    "unexplained_failure": {
+      "runs": 93,
+      "calls": 253,
+      "calls_per_run": 2.72,
+      "new": 11,
+      "yield": 0.118,
+      "calls_per_new": 23.0,
+      "prompt_tokens_lb": 338199,
+      "tool_calls": 464
+    },
+    "TOTAL": {
+      "runs": 254,
+      "calls": 644,
+      "new": 50,
+      "yield": 0.197,
+      "calls_per_new": 12.9,
+      "prompt_tokens_lb": 830316,
+      "tool_calls": 1151
+    }
+  },
+  "distinct_seed_refs": 219,
+  "refs_studied_on_more_than_one_day": 4,
+  "run_count": 254,
+  "trail_rows": 1419,
+  "note": "calls are reconstructed as max(round)+1 per contiguous seed run; new = final conclusion in NEW_COGMENT/REFINE/METHODOLOGY; token is a lower bound (chars/3)"
+}

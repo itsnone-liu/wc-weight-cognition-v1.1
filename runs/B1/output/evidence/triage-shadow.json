@@ -1,0 +1,298 @@
+{
+  "generatedAt": "2026-12-22T16:04:38.688Z",
+  "design": "回溯影子实验：6 个 NEW_COGMENT 种子 + 6 个 NOTHING 种子（2026-12-10 后，非空 objective，同一 seed 只取最近一次）",
+  "triageModel": "deepseek-v4.1-flash",
+  "triageCalls": 12,
+  "triageTokens": 12091,
+  "triageTokensAvg": 1008,
+  "confusion": {
+    "truePositive": 4,
+    "falseNegative": 2,
+    "falsePositive": 2,
+    "trueNegative": 4
+  },
+  "agreement": 0.667,
+  "precisionGo": 0.667,
+  "recallGo": 0.667,
+  "fullLoopCallsOnSample": 35,
+  "fullLoopCallsSkippedByGate": 17,
+  "note": "triage 只看 seed；完整循环的结论是 ground truth。样本小（n≈12），只用于判断方向，不作统计显著性结论。",
+  "results": [
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t67",
+      "kind": "open_sample",
+      "actualConclusion": "NEW_COGMENT",
+      "actualCalls": 3,
+      "actualInjected": false,
+      "actualCog": "cog_23bfc9ae494f",
+      "go": true,
+      "confidence": 0.72,
+      "reason": "Seed contains a concrete, checkable finding: questionnaire-type theses lack data-consistency constraints and the auditor cannot detect them; reusable across majors.",
+      "promptChars": 3448,
+      "usage": {
+        "prompt_tokens": 1220,
+        "completion_tokens": 45,
+        "total_tokens": 1265,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 0,
+          "text_tokens": 1220
+        }
+      },
+      "error": null
+    },
+    {
+      "seed": "session-ecd93098-94c0-4706-a762-abb931d1f049#t79",
+      "kind": "open_sample",
+      "actualConclusion": "NEW_COGMENT",
+      "actualCalls": 3,
+      "actualInjected": false,
+      "actualCog": "cog_4b2f048a8df4",
+      "go": false,
+      "confidence": 0.72,
+      "reason": "Status-check turn: progress report on a render batch, mostly transient run state; no durable, checkable claim beyond the text.",
+      "promptChars": 3352,
+      "usage": {
+        "prompt_tokens": 1202,
+        "completion_tokens": 41,
+        "total_tokens": 1243,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 0,
+          "text_tokens": 1202
+        }
+      },
+      "error": null
+    },
+    {
+      "seed": "session-363ecd15-f50d-4262-82b4-faed641f3ef6#t3",
+      "kind": "unexplained_failure",
+      "actualConclusion": "NEW_COGMENT",
+      "actualCalls": 3,
+      "actualInjected": false,
+      "actualCog": "cog_381eb03f3e8c",
+      "go": true,
+      "confidence": 0.62,
+      "reason": "Concrete failure: model alias deepseek-v4.1-flash-1017 missing from dashscope-tokenplan provider config; checkable, likely recurring config-drift pattern.",
+      "promptChars": 3120,
+      "usage": {
+        "prompt_tokens": 933,
+        "completion_tokens": 52,
+        "total_tokens": 985,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 0,
+          "text_tokens": 933
+        }
+      },
+      "error": null
+    },
+    {
+      "seed": "session-a6e1bc76-bac8-4756-92b3-777df26f08ae#t4",
+      "kind": "unexplained_failure",
+      "actualConclusion": "NEW_COGMENT",
+      "actualCalls": 3,
+      "actualInjected": true,
+      "actualCog": "cog_7a56329febc5",
+      "go": true,
+      "confidence": 0.62,
+      "reason": "Concrete failure: agent built ops-layer retry timers for a data-source outage instead of leaving recovery to the Alpha layer; durable boundary lesson.",
+      "promptChars": 3202,
+      "usage": {
+        "prompt_tokens": 1064,
+        "completion_tokens": 45,
+        "total_tokens": 1109,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "image_tokens": 0,
+          "text_tokens": 1064
+        }
+      },
+      "error": null
+    },
+    {
+      "seed": "session-59b302e1-5d5d-405d-a9dd-e53d6fbe21f2#t46",
+      "kind": "unexplained_failure",
+      "actualConclusion": "NEW_COGMENT",
+      "actualCalls": 3,
+      "actualInjected": false,
+      "actualCog": "cog_4c881768d61e",
+      "go": true,
+      "confidence": 0.6,
+      "reason": "Concrete failure with diagnosed root causes (wrong config file, stale Feishu connection) and a restart fix — plausibly reusable ops lesson.",
+      "promptChars": 2964,
+      "usage": {
+        "prompt_tokens": 962,
+        "completion_tokens": 44,
+        "total_tokens": 1006,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "image_tokens": 0,
+          "text_tokens": 962
+        }
+      },
+      "error": null
+    },
+    {
+      "seed": "session-782aab7d-9a01-45de-9d80-9024037661d3#t1",
+      "kind": "unexplained_failure",
+      "actualConclusion": "NEW_COGMENT",
+      "actualCalls": 2,
+      "actualInjected": false,
+      "actualCog": "cog_6329c83d3b78",
+      "go": false,
+      "confidence": 0.85,
+      "reason": "Transient missing-API-key config error; no durable, checkable claim to extract beyond the error text itself.",
+      "promptChars": 1603,
+      "usage": {
+        "prompt_tokens": 435,
+        "completion_tokens": 38,
+        "total_tokens": 473,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "image_tokens": 0,
+          "text_tokens": 435
+        }
+      },
+      "error": null
+    },
+    {
+      "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t70",
+      "kind": "open_sample",
+      "actualConclusion": "NOTHING",
+      "actualCalls": 3,
+      "actualInjected": false,
+      "actualCog": null,
+      "go": false,
+      "confidence": 0.72,
+      "reason": "Routine ops turn: SSH deploy, repo sync, backup/rollback instructions; no durable checkable claim or failure to generalize.",
+      "promptChars": 3505,
+      "usage": {
+        "prompt_tokens": 1199,
+        "completion_tokens": 42,
+        "total_tokens": 1241,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "image_tokens": 0,
+          "text_tokens": 1199
+        }
+      },
+      "error": null
+    },
+    {
+      "seed": "session-aa5d8287-8521-4bc8-abc1-a86fec89033d#t3",
+      "kind": "unexplained_failure",
+      "actualConclusion": "NOTHING",
+      "actualCalls": 3,
+      "actualInjected": false,
+      "actualCog": null,
+      "go": false,
+      "confidence": 0.9,
+      "reason": "Transient 429 rate-limit on a '继续' turn; no durable, checkable claim or reusable lesson beyond obvious throttling.",
+      "promptChars": 1445,
+      "usage": {
+        "prompt_tokens": 397,
+        "completion_tokens": 43,
+        "total_tokens": 440,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "image_tokens": 0,
+          "text_tokens": 397
+        }
+      },
+      "error": null
+    },
+    {
+      "seed": "session-a74f16b7-f580-494c-b494-be701febc259#t2",
+      "kind": "unexplained_failure",
+      "actualConclusion": "NOTHING",
+      "actualCalls": 3,
+      "actualInjected": false,
+      "actualCog": null,
+      "go": true,
+      "confidence": 0.62,
+      "reason": "Concrete root cause found (Tailscale UnattendedModePolicy absent → drops after reboot); durable, checkable ops lesson worth distilling.",
+      "promptChars": 3123,
+      "usage": {
+        "prompt_tokens": 1022,
+        "completion_tokens": 44,
+        "total_tokens": 1066,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "image_tokens": 0,
+          "text_tokens": 1022
+        }
+      },
+      "error": null
+    },
+    {
+      "seed": "session-189048b9-0579-48ab-9926-3f3110303d41#t5",
+      "kind": "unexplained_failure",
+      "actualConclusion": "NOTHING",
+      "actualCalls": 3,
+      "actualInjected": false,
+      "actualCog": null,
+      "go": false,
+      "confidence": 0.85,
+      "reason": "Failure is a transient 429 rate-limit/quota exhaustion, not a durable checkable claim; the task content is routine ops config.",
+      "promptChars": 3254,
+      "usage": {
+        "prompt_tokens": 1049,
+        "completion_tokens": 43,
+        "total_tokens": 1092,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "image_tokens": 0,
+          "text_tokens": 1049
+        }
+      },
+      "error": null
+    },
+    {
+      "seed": "session-118e978a-81ab-4310-8163-21df4543c443#t8",
+      "kind": "open_sample",
+      "actualConclusion": "NOTHING",
+      "actualCalls": 3,
+      "actualInjected": false,
+      "actualCog": null,
+      "go": true,
+      "confidence": 0.62,
+      "reason": "Seed shows a concrete reusable failure: Chinese comments corrupted to '?' over the SSH/transfer chain, plus a config-key mismatch fix; checkable and durable.",
+      "promptChars": 3363,
+      "usage": {
+        "prompt_tokens": 1073,
+        "completion_tokens": 47,
+        "total_tokens": 1120,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "image_tokens": 0,
+          "text_tokens": 1073
+        }
+      },
+      "error": null
+    },
+    {
+      "seed": "session-53334760-88b7-4b99-980b-4c19327f4331#t5",
+      "kind": "unexplained_failure",
+      "actualConclusion": "NOTHING",
+      "actualCalls": 3,
+      "actualInjected": false,
+      "actualCog": null,
+      "go": false,
+      "confidence": 0.72,
+      "reason": "Seed is a routine edit-failure on a test harness (old_string mismatch) plus a completed feature task; no durable, checkable claim to extract.",
+      "promptChars": 3298,
+      "usage": {
+        "prompt_tokens": 1005,
+        "completion_tokens": 46,
+        "total_tokens": 1051,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "image_tokens": 0,
+          "text_tokens": 1005
+        }
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  chunkChars: 6000,
+  calls: 2622,
+  l1: 946,
+  fold: 130,
+  l2: 1546,
+  direct: 1454,
+  chunked: 92,
+  tokens: 7884211,
+  chars: 14334929
+}
+{
+  chunkChars: 8000,
+  calls: 2310,
+  l1: 694,
+  fold: 70,
+  l2: 1546,
+  direct: 1460,
+  chunked: 86,
+  tokens: 7590065,
+  chars: 13800119
+}
+{
+  chunkChars: 9000,
+  calls: 2214,
+  l1: 614,
+  fold: 54,
+  l2: 1546,
+  direct: 1463,
+  chunked: 83,
+  tokens: 7500816,
+  chars: 13637848
+}
+{
+  chunkChars: 12000,
+  calls: 2031,
+  l1: 451,
+  fold: 34,
+  l2: 1546,
+  direct: 1474,
+  chunked: 72,
+  tokens: 7337603,
+  chars: 13341096
+}
+{
+  chunkChars: 16000,
+  calls: 1893,
+  l1: 326,
+  fold: 21,
+  l2: 1546,
+  direct: 1484,
+  chunked: 62,
+  tokens: 7214662,
+  chars: 13117567
+}
+{
+  chunkChars: 20000,
+  calls: 1818,
+  l1: 260,
+  fold: 12,
+  l2: 1546,
+  direct: 1489,
+  chunked: 57,
+  tokens: 7143745,
+  chars: 12988628
+}

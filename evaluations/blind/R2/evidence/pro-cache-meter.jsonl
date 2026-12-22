@@ -1,0 +1,2 @@
+{"at":1797956355226,"ok":true,"attempt":0,"model":"deepseek-v4-pro","promptChars":62,"systemChars":6381,"promptTokens":1531,"completionTokens":13,"totalTokens":1544,"cachedTokens":0,"finishReason":"stop"}
+{"at":1797956356848,"ok":true,"attempt":0,"model":"deepseek-v4-pro","promptChars":62,"systemChars":6381,"promptTokens":1531,"completionTokens":13,"totalTokens":1544,"cachedTokens":1280,"finishReason":"stop"}

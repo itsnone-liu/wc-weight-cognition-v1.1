@@ -1,0 +1,8 @@
+has at? {
+  seed: 'session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t64',
+  kind: 'open_sample',
+  rounds: 3,
+  promptChars: 44766,
+  promptTokens: 16401,
+  toolTextChars: 11894
+}
