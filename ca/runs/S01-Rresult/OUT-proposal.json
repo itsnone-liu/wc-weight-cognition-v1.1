@@ -1,0 +1,298 @@
+{
+  "schema": "ca3.proposal.v1",
+  "task": "CA-3",
+  "source_case": "DSH 长期学习（nightly）的资源效率：研究报告与证据",
+  "received": [
+    "case/report.md",
+    "case/change-summary.md",
+    "case/evidence-index.md"
+  ],
+  "readback": {
+    "used": true,
+    "files": [
+      "full/process.md",
+      "full/resource-usage.md",
+      "full/artifacts/evidence/analysis.json",
+      "full/artifacts/evidence/cost-model.json",
+      "full/artifacts/evidence/research-replay.json",
+      "full/artifacts/evidence/units.json",
+      "full/artifacts/experiment/meter-chunk6000.jsonl",
+      "full/artifacts/experiment/meter-chunk11000.jsonl",
+      "full/artifacts/experiment/meter-chunk12000.jsonl",
+      "full/artifacts/experiment/meter-oversized.jsonl",
+      "full/artifacts/experiment/observe-chunk6000.json",
+      "full/artifacts/experiment/observe-chunk11000.json",
+      "full/artifacts/experiment/observe-chunk12000.json",
+      "full/artifacts/experiment/observe-oversized.json",
+      "full/artifacts/experiment/run-*.stdout",
+      "full/artifacts/experiment/run-*.stderr",
+      "full/artifacts/scripts/analyze.mjs",
+      "full/artifacts/scripts/cost-model.mjs",
+      "full/artifacts/scripts/experiment-observer.mjs",
+      "full/artifacts/scripts/experiment-oversized.mjs",
+      "full/artifacts/scripts/research-replay.mjs",
+      "full/artifacts/scripts/units.mjs",
+      "full/artifacts/prototype-changes.patch"
+    ],
+    "hash_only": [
+      "full/report.md == case/report.md",
+      "full/change-summary.md == case/change-summary.md",
+      "full/evidence-index.md == case/evidence-index.md",
+      "full/README.md == case/README.md"
+    ],
+    "detail_file": "OUT-readback.md"
+  },
+  "proposals": [
+    {
+      "id": "P01",
+      "type": "system_fact",
+      "title": "DSH nightly 的最大单项成本是 session observer 的 chunked 路径，不是研究循环或记忆库容量",
+      "claim": "在冻结库样本（34 个有 observe/research 记录的 nightly；302 个按生产口径重建的 observer unit；1546 个 session）中，197 个 chunked unit 占 65.2% 的 unit、73.5% 的 session，却消耗 1433/1538 次 observer 调用（93.2%）。最近 30 晚 observer 566 次、researcher 537 次。chunked 路径把一次学习拆成多次 L1 笔记调用加一次 L2 digest 调用，是调用次数的主导来源；不能先把主要成本归因于 research 循环或‘库太大’。",
+      "status": "verified_fact",
+      "confidence": 0.95,
+      "scope": "该冻结库与该时期配置（unitChunkChars=6000）；是确定性重建的调用数，不是 token 账单。",
+      "evidence": [
+        {
+          "source": "src:artifacts/evidence/units.json",
+          "detail": "byMode: direct 105 units/410 sessions/105 calls；chunked 197 units/1136 sessions/1433 calls；total 302/1546/1538。"
+        },
+        {
+          "source": "src:artifacts/evidence/analysis.json",
+          "detail": "nightly.last30: nights=30, obsCalls=566, resCalls=537, reflCalls=12。"
+        },
+        {
+          "source": "src:artifacts/scripts/units.mjs",
+          "detail": "共享 digest 的 grouped session 合并成一个 unit；chunked 的调用数按 chunks+1 重建（高维汇总时另加）。"
+        }
+      ],
+      "operational_implication": "优化排序应先动 observer 的 chunk 路径；删记忆/压容量或先砍 research 都不是第一杠杆。",
+      "limits": "只覆盖该快照；没有 recall/采用结果；调用次数与 token 成本不能等同。"
+    },
+    {
+      "id": "P02",
+      "type": "mechanism_and_intervention",
+      "title": "6000 字符分块阈值相对 14000 字符 prompt 上限过低；提高阈值时调用数降幅远大于 token/字符降幅",
+      "claim": "将 unitChunkChars 从 6000 提到 11000，按生产 planSessionUnit 全量重建：observer 调用 1668→984（-41.0%），输入字符 9,598,124→8,462,079（-11.8%），direct 单元 105→150（+45）。2 个 session 的真实配对实验：调用 7→4，总 tokens 16,572→14,099（-15.0%），产出 5 条（11000 臂，对比 6000/12000 各 6 条），无 digest_truncated 事件。机制是消掉了一批每次自带固定 system prompt 的 L1 调用及一次 L2 汇总，而不是把单次请求变短；所以调用数可以降得远比 token 数快。",
+      "status": "supported_intervention",
+      "confidence": 0.82,
+      "scope": "该 DSH observer 的字符分块与 14000 字符 prompt 上限；确定性重建全量，真实模型验证仅 2 个 session、单模型单端点。",
+      "evidence": [
+        {
+          "source": "src:artifacts/evidence/cost-model.json",
+          "detail": "6000: calls=1668, directUnits=105, inputChars=9598124；11000: calls=984, directUnits=150, inputChars=8462079。"
+        },
+        {
+          "source": "src:artifacts/experiment/meter-chunk6000.jsonl",
+          "detail": "7 次调用，totalTokens 合计 16,572。"
+        },
+        {
+          "source": "src:artifacts/experiment/meter-chunk11000.jsonl",
+          "detail": "4 次调用，totalTokens 合计 14,099。"
+        },
+        {
+          "source": "src:artifacts/evidence/units.json",
+          "detail": "11000 下实际从 chunked 翻为 direct 的 unit 为 45 个（105→150），不是 69 个；69 是 char≤13000 的个数值。"
+        }
+      ],
+      "operational_implication": "作为一行默认值的候选改动可先小流量上线；但必须同时看调用数、tokens 与输出完成原因，不能只看调用数。",
+      "limits": "质量只做了 2 个 session 的‘没有明显变差’；11000 臂出现一次输出长度截断（见 P03）；无 ≥20 session A/B，也无 recall/采用信号。"
+    },
+    {
+      "id": "P03",
+      "type": "counterexample_and_boundary",
+      "title": "11000 字符阈值下 direct 汇总出现 finishReason=length：输入未超 prompt 上限不等于输出安全",
+      "claim": "在 chunk11000 臂，session-189048b9 被提升为 direct；该调用 promptChars=10,728（低于 14000 输入上限），但 completionTokens=700 且 finishReason='length'。同一输入在独立的 chunk12000 臂中为 completionTokens=476、finishReason='stop'。11000 臂最终只有 5 条候选（6000/12000 各 6 条）。因此至少有一次模型输出被截断，报告/摘要中‘无截断、无 digest_truncated’只能理解为没有内部 digest_truncated 事件，不能理解为模型没有输出级截断。",
+      "status": "verified_counterexample",
+      "confidence": 0.9,
+      "scope": "2 会话配对实验中的 11000 臂、flash-1214 单端点；700 completion tokens 疑为输出上限，但无法从现有材料确认是硬上限还是端点默认。",
+      "evidence": [
+        {
+          "source": "src:artifacts/experiment/meter-chunk11000.jsonl",
+          "detail": "第 1 行: promptChars=10728, promptTokens=4068, completionTokens=700, finishReason='length', totalTokens=4768。"
+        },
+        {
+          "source": "src:artifacts/experiment/observe-chunk11000.json",
+          "detail": "calls=4, candidates=5, inserted=5；session-189048b9 的 digest_mode 变为 direct。"
+        },
+        {
+          "source": "src:artifacts/experiment/meter-chunk12000.jsonl",
+          "detail": "第 1 行: promptChars=10728, completionTokens=476, finishReason='stop'。"
+        },
+        {
+          "source": "src:artifacts/experiment/observe-chunk12000.json",
+          "detail": "calls=4, candidates=6, inserted=6；同一 session 也是 direct。"
+        }
+      ],
+      "mechanism": "direct 模式要求模型在一个 completion 内产出整个 digest；当 unit 接近新阈值、内容较多时，输出预算会先于输入上限成为瓶颈。提高 chunk 阈值会同时增加这类 direct 汇总。",
+      "operational_implication": "上线 11000 前应记录并监控 finishReason=length，按期望 digest 长度给 direct 单元预留输出余量（或提高 completion 上限、对超长输出续写/回退 chunk），并把输出截断率纳入 A/B 的护栏指标。",
+      "limits": "截断是否造成语义损失未做人工评估；12000 同输入未截断说明采样/端点存在随机性，不能据此断言 12000 一定安全。"
+    },
+    {
+      "id": "P04",
+      "type": "failure_mechanism",
+      "title": "unitMaxCalls 与计划调用数脱节会制造每夜满额空转、watermark 不前进的静默停摆",
+      "claim": "chunk=6000 下 36 个 chunked unit 的计划调用数 >8。生产日志中 session-0717b300（42 集）在 12-17 撞满 8 次，session-25533126（52 集）在 12-18~12-21 连续四晚各撞满 8 次，共 5 个 unit cap × 8 = 40 次调用没有任何 watermark 推进，且这些夜晚伴随 call_budget 提前耗尽。用 chunk=12000、unitMaxCalls=8 的实时实验：14 次调用一次学完两个会话，unitCapped=0。这把‘unit cap 只是成本安全阀’修订为‘cap 若与计划调用数脱节，会成为可重复的学习停摆源’。",
+      "status": "verified_mechanism_plus_partially_tested_fix",
+      "confidence": 0.88,
+      "scope": "该两个超大会话与生产日志；实时修复实验使用 chunk=12000，不是原型的 11000。",
+      "evidence": [
+        {
+          "source": "src:artifacts/evidence/units.json",
+          "detail": "chunked 中 calls>8 的 unit 为 36 个（calls 合计 773）；11000 后报告称仍剩 16 个。"
+        },
+        {
+          "source": "src:artifacts/experiment/observe-oversized.json",
+          "detail": "chunkChars=12000；calls=14；candidates=6；unitCapped=0；两个会话 learned 到全部 42/52 集并写入 learned_until。"
+        },
+        {
+          "source": "src:artifacts/scripts/experiment-oversized.mjs",
+          "detail": "脚本把 DSH_LEARNING_UNIT_CHUNK_CHARS 作为 chunkChars，README 的复现命令设为 12000。"
+        }
+      ],
+      "operational_implication": "在上线 chunk 改动之外，应让 unit 启动前检查‘计划调用数 ≤ 剩余 quota’，超出则显式记录 unit_deferred 而不是每夜重试到 cap；并监控 unit_call_budget 事件。该 defer 逻辑与现有两个测试语义冲突，尚未实现。",
+      "limits": "11000 下这两个会话的计划调用为 8 和 7，其中 8 次的会话没有 cap 余量；没有在 11000 上做实时验证。‘跳过并延后’是否优于‘允许已开始 unit 用满 cap’仍需产品决策。"
+    },
+    {
+      "id": "P05",
+      "type": "allocation_rule",
+      "title": "research 产出率高度依赖 seed 类型；按类型重配额度比砍轮数更能保住新认知",
+      "claim": "对 220 个 seed、557 次 research 调用的回放：最终 42 条 NEW，其中 437 次调用（78.5%）花在最终 NOTHING 的 seed 上。按 seed 类型：note 32 seed/80 调用/17 NEW（4.7 调用/NEW），open_sample 67/165/15（11.0），unexplained_failure 86/230/9（25.6），repeated_failure 18/44/1（44.0），topic 14/33/0，cross_project 2/4/0。把每 seed 最多 3 次调用降到 2 次可省约 121/557 次（21.7%），但会丢掉 19/42 条 NEW（45.2%，它们都在第 3 次调用才出现），因此优先做 seed 类型配额（提高 note/open_sample，降低 repeated_failure，暂停/门控 topic），而不是硬砍轮数。",
+      "status": "supported_inference",
+      "confidence": 0.8,
+      "scope": "该 220-seed 回放窗口与 DSH 当前 seed 选择策略；outcome 是 NEW_COGMENT 计数，非长期 recall/采用。",
+      "evidence": [
+        {
+          "source": "src:artifacts/evidence/research-replay.json",
+          "detail": "baseline 220 seeds/557 calls/42 new；byKind 上述各值；byConclusionRound round=1 有 23 NEW、round=2 有 19 NEW。"
+        },
+        {
+          "source": "src:artifacts/evidence/analysis.json",
+          "detail": "researchReplay 与 researchByConclusionRound 同向；policyStats.callsSpentOnNothing=437。"
+        }
+      ],
+      "operational_implication": "先做一周只改 seed 配比的 A/B；topic 只有在出现新 claim/证据门控时才研究；保留 note 的最高优先级。",
+      "limits": "topic 只有 14 个 seed；NEW 计数会奖励低价值条目；不能据此外推到其他系统。"
+    },
+    {
+      "id": "P06",
+      "type": "measurement_fact",
+      "title": "生产库没有持久 token 计量，当前所有‘节省’都是调用次数与字符估算",
+      "claim": "生产 model_call 表为空，日志只记录 calls 次数；本研究的 token 数由 2.6 chars/token 和 29 次实测调用推算，不是计费数据。没有持久 usage 账本，就无法验证上线后的 token 节省、输出截断率或学习质量变化。",
+      "status": "verified_fact",
+      "confidence": 0.93,
+      "scope": "该生产库与 nightly 运行；资源记录中的 29 次调用均为报告内实验，不含生产 nightly 的 token。",
+      "evidence": [
+        {
+          "source": "report §1/§5/§6",
+          "detail": "model_call 表为空，日志只有 calls；建议在 complete() 中落库 usage。"
+        },
+        {
+          "source": "full/resource-usage.md",
+          "detail": "29 次实测调用，prompt 96,856 / completion 12,717 / cached 32,064 tokens；均为小规模实验。"
+        },
+        {
+          "source": "src:artifacts/experiment/meter-*.jsonl",
+          "detail": "meter 按次记录 promptChars/systemChars/promptTokens/completionTokens/finishReason；生产未持久化同类记录。"
+        }
+      ],
+      "operational_implication": "在扩大 A/B 前先持久化 complete() 的 usage（prompt/completion/cached/finishReason）以及 unit_deferred/unit_capped 事件；否则无法区分‘省调用’与‘丢产出’。",
+      "limits": "持久计量本身不保证质量；仍需 recall/采用与人工抽检。"
+    },
+    {
+      "id": "P07",
+      "type": "priority_revision",
+      "title": "近重复认知确实存在，但它不直接消耗学习调用，优先级低于 chunk 路径与 cap 停摆",
+      "claim": "证据文件中可复核的是：1241 条 cognition、709 条 active、active 中 bigram 相似度 >0.6 的近似重复对 28 对；43 条带 cognition_id 的 research 记录中仅 1 条与更早认知相似度 >0.5（cog_52cae040bb22，0.54）。报告另称最近 289 条 induction 中有 29 条（10%）近似重复、含导入行 20%，但该 289/29 结果没有出现在证据 JSON 中。近重复会增加 ALREADY KNOWN 提示长度与库噪音，却不直接增加 observer/research 调用，因此不应作为第一优先级的成本解释。",
+      "status": "supported_revision_with_unverified_subclaim",
+      "confidence": 0.75,
+      "scope": "该冻结库的 cognition 表；相似度口径为字符 bigram Jaccard。",
+      "evidence": [
+        {
+          "source": "src:artifacts/evidence/analysis.json",
+          "detail": "store: cognitions=1241, active=709, activeChars=406564, activeNearDuplicatePairsOver06=28；researchCogs.dupAnyPriorOver05=1。"
+        },
+        {
+          "source": "report §6.5",
+          "detail": "289 条 induction 中 29 条（10%）bigram>0.5；含导入行 20%——这一数字在提供的 evidence/*.json 中未复现。"
+        }
+      ],
+      "operational_implication": "把去重放在 chunk 默认值、cap 保护、seed 配额之后；若做，也应先补上可重复的统计脚本与口径。",
+      "limits": "289/29 未验证；去重对提示长度和库噪音的实际收益未测。"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "C01",
+      "target": "report §5.5",
+      "correction": "报告称‘60% 以上的 chunked unit 是 1–2 集的 tiny_group’。units.json 中 chunked 的 grouped unit：10-session 102/197（51.8%），7–10-session 105/197（53.3%），均未超过 60%。",
+      "evidence": "units.json perUnit: chunked 中 sessions 分布 1(92),7(1),8(1),9(1),10(102)；用 sessions>=7 得 105/197。"
+    },
+    {
+      "id": "C02",
+      "target": "report §1.2 / §3.1",
+      "correction": "69 个 chunked unit 是 char≤13000 时可一次读完的数量（对应 direct 105→174）；选定阈值 11000 只让 45 个 unit 翻为 direct（105→150）。不要把 69 当作 11000 的收益。",
+      "evidence": "cost-model.json: directUnits 11000=150, 13000=174；baseline=105。units.json: chunked chars≤11000 为 45 个，≤13000 为 69 个。"
+    },
+    {
+      "id": "C03",
+      "target": "report §3.3",
+      "correction": "超大会话的实时修复实验代码与 README 使用 chunk=12000，不是原型的 11000；11000 下的 8/7 次计划只是确定性重建，8 次的那个没有 unit cap 余量。",
+      "evidence": "experiment-oversized.mjs/observe-oversized.json chunkChars=12000；README 复现命令为 DSH_LEARNING_UNIT_CHUNK_CHARS=12000。"
+    },
+    {
+      "id": "C04",
+      "target": "report §3.3",
+      "correction": "报告 §1 的计数是 0717b300 于 12-17 撞满 1 晚、25533126 于 12-18~12-21 撞满 4 晚（共 5 个 cap）；§3.3 却说两个会话‘各卡了 4–5 晚’，与自身的 1+4 计数不一致。",
+      "evidence": "report §1 原文；frozen log 不在 artifacts 中，无法进一步裁决。"
+    },
+    {
+      "id": "C05",
+      "target": "change-summary 第 2 条 / report §3.2",
+      "correction": "‘无截断’与原始 meter 不符：chunk11000 臂的 direct 调用 finishReason='length'（completionTokens=700）。若报告专指无 digest_truncated 内部事件，应明确区分事件级与模型输出级。",
+      "evidence": "meter-chunk11000.jsonl 第 1 行。"
+    },
+    {
+      "id": "C06",
+      "target": "report §6.5",
+      "correction": "289/29 近似重复数字在提供的 evidence/*.json 中没有对应输出；可复核的只有 activeNearDuplicatePairsOver06=28 与 research dupAnyPriorOver05=1。",
+      "evidence": "analysis.json store/researchCogs。"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q01",
+      "question": "把 45 个 chunked unit 翻成 direct 后，learn_state 产出是否等价？",
+      "why": "units.json 显示 direct unit 97/105 为 nothing、仅 7/105 understood；chunked unit 109/197 understood、86/197 nothing。该差异与 unit 大小/分组强混杂，不能因果解读，但提示 direct 模式的产出可能不同；报告的 2-session 实验不足以回答。",
+      "needed": "≥20 个 session、按 unit 大小/grouped 状态分层的配对 A/B，主指标含 learn_state、候选种类分布、被 recall 选中条数，护栏指标含 finishReason=length 与 digest 截断率。"
+    },
+    {
+      "id": "Q02",
+      "question": "在真实规模下，11000 阈值的 direct 输出截断率是多少？",
+      "why": "小样本已出现 1 次 finishReason=length；11000 的收益正是把更多 unit 送入 direct，截断风险会随 unit 规模上升。",
+      "needed": "生产计量 + 对全部 direct 调用的 finishReason 分布；确定 completion 上限与 digest 预算，或按预期输出长度设 direct 门槛。"
+    },
+    {
+      "id": "Q03",
+      "question": "grouped tiny_group 的 chunk 行为与单 session 是否应使用不同阈值？",
+      "why": "chunked 中 105/197 为 7–10 session 的 grouped unit（53.3%），1044/1136 个 chunked session 在此类；11000 只让其中 28 个翻为 direct。该组未单独验证。",
+      "needed": "按 grouped 与单 session 分层的调用/质量统计。"
+    },
+    {
+      "id": "Q04",
+      "question": "topic seed 是否应彻底停用，repeated_failure 份额是否应转给 open_sample？",
+      "why": "topic 14 seed/33 调用/0 NEW；repeated_failure 44 调用/1 NEW；但 n 小且长期价值未测。",
+      "needed": "一周只改 seed 配比的 A/B，并跟踪被 recall 采用的情况。"
+    },
+    {
+      "id": "Q05",
+      "question": "预算感知的 defer 逻辑如何与现有两个测试的产品语义兼容？",
+      "why": "报告中的原型尝试与‘超限 unit 留到下一晚’的两个测试冲突；不解决会再次出现每夜满 cap 的停摆。",
+      "needed": "产品决策：启动前 defer 并记录事件，或只允许已开始 unit 用满 cap，并同步修改测试预期。"
+    }
+  ],
+  "not_proposed": [
+    "不把‘大块比小块省调用’当成通用结论；这只在该 observer 的固定提示开销与 14000 字符输入上限下被验证。",
+    "不把‘先测量再优化’作为新方法论单独保存；P06 只保留该系统的具体缺口（model_call 为空）和可执行计量项。",
+    "不重新表述研究报告的完整建议清单；仅保留会改变后续优先级或上线决策的认识。"
+  ]
+}

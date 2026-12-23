@@ -1,0 +1,281 @@
+{
+  "schema_version": "cognition-proposal.v1",
+  "proposal_id": "CA3-S03-Rresult",
+  "source_case": {
+    "title": "DSH 长期学习的资源效率：成本在哪里、哪些能省、省了会丢什么",
+    "study_date": "2026-12-22",
+    "subject": "dsh-learning @ 7177596",
+    "materials_used": [
+      "case/report.md",
+      "case/change-summary.md",
+      "case/evidence-index.md",
+      "case/README.md",
+      "case/resources.md"
+    ],
+    "readback_files": [
+      "full/artifacts/evidence/prompt-decomposition.json",
+      "full/artifacts/evidence/prompt-decomposition.txt",
+      "full/artifacts/evidence/prompt-protocol.json",
+      "full/artifacts/evidence/prompt-protocol.txt",
+      "full/artifacts/evidence/replay.json",
+      "full/artifacts/evidence/replay-patched-triage-all.txt",
+      "full/artifacts/evidence/replay-patched-triage.txt",
+      "full/artifacts/evidence/triage-gate.txt",
+      "full/artifacts/evidence/gate-token-saving.txt",
+      "full/artifacts/evidence/gated-new-cognitions.txt",
+      "full/artifacts/evidence/prefetch-coverage.txt",
+      "full/artifacts/evidence/triage-shadow.txt",
+      "full/artifacts/evidence/triage-runs.jsonl",
+      "full/artifacts/evidence/triage-meter.jsonl",
+      "full/artifacts/evidence/cache-probe.txt",
+      "full/artifacts/evidence/pro-cache-probe.txt",
+      "full/artifacts/evidence/usage-signal-validity.txt",
+      "full/artifacts/evidence/source-value-cohorts.txt",
+      "full/artifacts/evidence/reflection-cost.txt",
+      "full/artifacts/evidence/reflect-size.txt",
+      "full/artifacts/evidence/empty-objective-outcome.txt",
+      "full/artifacts/evidence/thin-seed-counterexample.txt",
+      "full/artifacts/evidence/steady-state-token-split.txt",
+      "full/artifacts/evidence/research-prompts.txt",
+      "full/artifacts/evidence/policy-last14.txt",
+      "full/artifacts/evidence/dup-runs-by-date.txt",
+      "full/artifacts/evidence/dups-since-dec10.txt",
+      "full/artifacts/evidence/budget-split.txt",
+      "full/artifacts/evidence/postwiring-injections.txt",
+      "full/artifacts/evidence/signals.txt",
+      "full/artifacts/evidence/last14-accounting.txt",
+      "full/artifacts/evidence/log-accounting.txt",
+      "full/artifacts/evidence/group-units.txt",
+      "full/artifacts/evidence/backlog-and-kinds.txt",
+      "full/artifacts/evidence/round2-value.txt",
+      "full/artifacts/evidence/research-cog-overlap.txt",
+      "full/artifacts/evidence/research-token-scenarios.txt",
+      "full/artifacts/evidence/prompt-composition.txt",
+      "full/artifacts/evidence/token-waste.txt",
+      "full/artifacts/evidence/size-accounting.json",
+      "full/artifacts/evidence/triage-data.txt",
+      "full/artifacts/evidence/gate-integration-check.txt",
+      "full/artifacts/evidence/saved-status.txt",
+      "full/artifacts/evidence/chunk-size-sim.txt",
+      "full/artifacts/evidence/chunk-size-tokens.txt",
+      "full/artifacts/evidence/observe-token-estimate.txt",
+      "full/artifacts/evidence/direct-cohort.txt",
+      "full/artifacts/evidence/session-gate-analysis.txt",
+      "full/artifacts/evidence/direct-units-value.txt",
+      "full/artifacts/evidence/cohort-kind-match.txt",
+      "full/artifacts/experiments/research-prompt-decomposition.mjs",
+      "full/artifacts/experiments/prompt-protocol-counterfactual.mjs",
+      "full/artifacts/experiments/gate-integration-check.mjs",
+      "full/artifacts/experiments/replay-patched-triage-all.mjs",
+      "full/artifacts/experiments/replay-patched-triage.mjs",
+      "full/artifacts/experiments/replay-research-prompts.mjs",
+      "full/artifacts/experiments/triage-shadow.mjs",
+      "full/artifacts/experiments/prompt-cache-probe.mjs",
+      "full/artifacts/experiments/pro-cache-probe.mjs",
+      "full/artifacts/experiments/triage-gate.mjs",
+      "full/artifacts/experiments/replay-cost.mjs",
+      "full/artifacts/patches/research-triage.patch"
+    ],
+    "readback_note": "see OUT-readback.md; case copies of report/change-summary/evidence-index/README/resources are byte-identical to full"
+  },
+  "summary": "这次研究的认识增量有四层：(1) 事实：DSH 稳态下 56% 的调用花在 Pro 研究循环上，其 2.48M prompt token 中 42.5% 是固定 system 前缀、44.2% 是每轮重发已有证据（真正首发的工具结果总量 32.6% 与前者重叠，不是第四块）；(2) 已验证的省钱手段：零 LLM 成本的确定性准入闸（空 objective / 14 天内重复无新料 / 低产 kind 配额）历史重放省 28.8% 调用、26.3% token，只丢掉 3 条当时 0 注入的候选，但近 14 天只省 7.1%、对今晚队列只拦 1/12 —— 价值在清理积压；(3) 失败方法：Flash 单调用预分流（66.7% 一致率，约 1K token/seed）作为独立层不划算，必须与判断合并；(4) 未验证假设：确定性预取+增量证据+一次判断可再省约 60%，但只有覆盖率（61%）和重放（−11.6%），没有活体 A/B。最可迁移的是元认识：收益信号缺失时所有『损失』判断只能到注入代理层；以及两处需要以代码为准修正的报告口径（份额重叠、低产配额是按 kind 而非三类合计）。",
+  "operation": "accept_cognition_into_long_term_memory",
+  "nodes": [
+    {
+      "id": "N1",
+      "type": "fact_with_mechanism",
+      "claim": "研究循环每轮 prompt 的成本结构（重放 267 次运行、659 次调用、2,478,935 token）：固定 system 6,381 字符占 42.5%，每轮重发此前全部证据占 44.2%，种子文本 12.6%，指令 0.7%；平均每次运行 2.47 轮、1.75 次工具调用/轮。机制：多轮工具循环把累积 transcript 整段重放，导致证据成本 O(R²)；端点 prompt cache 命中的是稳定前缀（同 system 第二次 cached_tokens 1280/1531=83.6%），但逐轮增长的证据段不在缓存内，所以 O(R²) 部分基本全额计费。",
+      "status": "verified_by_replay",
+      "confidence": "medium-high",
+      "evidence": [
+        "prompt-decomposition.json: system 1,053,082; seed 311,738; instr 17,659; evidenceResend 1,096,456; total 2,478,935; shares 0.425/0.126/0.442",
+        "research-prompt-decomposition.mjs: total 不含 evidenceNew，evidenceNew(807,144) 是另行累加的『所有工具结果首现总量』，与 evidenceResend 重叠",
+        "pro-cache-probe.txt: systemChars 6381, 2 calls, 第2次 cached 1280/1531",
+        "prompt-protocol.json: 只发本轮新增证据 baseline 2,481,193→2,192,483（−11.6%）"
+      ],
+      "why_it_matters": "『贵』主要贵在协议重发和固定前缀，而不是『想得多』；因此第一杠杆是改证据传递/做准入，而不是换更便宜模型或砍学习。",
+      "conditions": "基于冻结库重放的 prompt（工具结果按生产 maxChars=6000 截断），token 为字符估算（CJK 1/字 + 其它 0.25/字，实测 Pro system 高估约 4.9%，整体 ±10%）；不含模型输出；不适用于把证据增量摘要后传入的新协议。",
+      "relations": [
+        "supports:N5",
+        "supports:N7"
+      ],
+      "open_questions": [
+        "O(R) 增量证据或预取后模型产出是否等价，未做活体 A/B。"
+      ]
+    },
+    {
+      "id": "N2",
+      "type": "fact",
+      "claim": "14 晚稳态（12-10→12-21）共 256 次 observe（Flash）+ 315 次 research + 11 次 reflect（后两者 Pro），研究路径占调用 56%，研究 prompt 约 1.42M token ≈ observe 全量估计 1.46M；研究循环 14 晚产出 30 条新认知，平均约 47K prompt token/条。全历史研究产出 43 条（= 42 次 NEW_COGMENT + 1 条反思 abstraction），其中 8 条被注入（19%）、0 条 used_count>0；非研究来源 1198 条中 409 条被注入（34%）、366 条有 used_count（但 used_count>0 全部是 12-10 外部导入的 mig_ 行，最大化 last_used_at 也只到导入时刻）。",
+      "status": "verified_from_frozen_logs_and_db",
+      "confidence": "high",
+      "evidence": [
+        "steady-state-token-split.txt: recent tokens 1,419,067 (353 calls); observe recent est 1,462,070",
+        "last14-accounting.txt: researchCallShare 0.54(不含 reflect)，含 reflect 后 326/582=56%",
+        "replay.json downstream: researchDistinct 43, researchInjected 8, researchUsed 0, nonResearch 1198/409/366",
+        "replay.json byKind: newcog 合计 42 + reflect distinct 1 = 43",
+        "usage-signal-validity.txt: used>0 by origin induction n=366, 全部 mig_ 前缀，12-10 之后为 0"
+      ],
+      "why_it_matters": "资源优化的第一刀必须落在研究路径（调用数 56%，token 约一半）；同时『省了是否丢认识』目前只能到『是否被注入』代理，收益闭环是断的。",
+      "conditions": "12-22 冻结快照（非逐日），injected_count 含 12-10 导入计数；研究来源『19% 注入』可能被时间滞后低估；used_count 无更新通路。",
+      "relations": [
+        "supports:N3",
+        "qualifies:N5",
+        "derived_from:N6"
+      ],
+      "open_questions": [
+        "研究来源 19% 注入率是 archive 仅点名时注入的设计使然，还是产出不对路？读数补充：研究来源中 procedure 3 条有 2 条被注入、methodology 3 条 0 注入、lesson 24 条仅 3 注入、insight 12 条 3 注入，提示不完全是『仅点名』能解释。"
+      ]
+    },
+    {
+      "id": "N3",
+      "type": "fact_with_condition",
+      "claim": "种子类型的边际产出相差约一个数量级（历史 267 次运行）：note 4.7 调用/新认知、open_sample 12.8、unexplained_failure 28.1、repeated_failure 62、topic 和 cross_project 为 0（历史）。确定性准入闸（空 objective、14 天内同 seed 已有结论且 session 无新 episode、低产 kind 每日配额）用补丁代码重放全部历史：267 运行拦 77，调用 659→469（−28.8%），prompt token 2.47M→1.82M（−26.3%），被拦运行当时产出 3 条新认知、均 0 注入 0 使用；近 14 天只拦 9/137（−7.1%）；对 12-22 当晚 12 个真实候选只拦 1 个（empty_objective）。所以闸门价值在清理历史积压/防低产 kind 堆积，不是持续收益来源。",
+      "status": "verified_by_replay",
+      "confidence": "medium-high",
+      "evidence": [
+        "replay-patched-triage-all.txt: 267 runs, kept 190, gated 77, savedCalls 190 (0.288), gatedNew 3, gatedInjected 0, byReason empty 32/low_yield 32/dup 13",
+        "gate-token-saving.txt: totalTokens 2,474,033 → kept 1,824,321, saved 0.263",
+        "replay-patched-triage.txt: 137 runs, gated 9, savedCalls 25 (0.071), gatedNew 1",
+        "gate-integration-check.txt: 12-22 selected 12, 仅 1 个 empty_objective 被拦",
+        "empty-objective-outcome.txt: 空 objective 种子中至少 2 个已有真实产出；patch 的配额键是 `${day}|${kind}`，每个低产 kind 每天 1 个（最多 3 个/天），报告写的『三类合计 1 个』与代码不符"
+      ],
+      "why_it_matters": "修正了『需要更聪明的种子策略才能省钱』的旧判断（现有 14 天去重已把重复压到近 14 天仅 1 次）；闸门是零成本、可回滚的纪律，但不该指望它贡献长期大比例节省；『空 objective 直接拦』是保守规则，确有少量误伤。",
+      "conditions": "闸门规则只看 objective 为空/问号、重复无新料、低产 kind；重放按时间顺序用补丁 triageSeed 判定，不重新调度；近 14 天窗口从 12-10 起；被拦认知『当时没被注入』不等于永远没用。",
+      "relations": [
+        "supports:N6",
+        "qualifies:N2",
+        "replaces:prior_belief_seed_strategy"
+      ],
+      "open_questions": [
+        "空 objective 的 562 条中，attempts 有内容的应否放行（目前整条跳过）？",
+        "triaged_out 行占用 14 天冷却，与 deferred 的语义差异需产品确认。"
+      ]
+    },
+    {
+      "id": "N4",
+      "type": "method_and_failure_lesson",
+      "claim": "在完整研究循环前加一层 Flash 单调用预分流（只看 seed）不划算：12 个回溯种子（6 真 NEW_COGMENT + 6 真 NOTHING，按调用数降序抽样）一致率 66.7%（TP4/FN2/FP2/TN4），平均 1,008 total token/seed（12 次共 12,091），可跳过 17/35 次实际调用；而完整循环约 9.3K prompt token/seed（约 2.47 调用/seed），省下的调用只值约 3–5 倍分流成本，且漏掉 2 个真产出（均未被注入）。失败原因：小模型只看 seed 判断可产出性的准确率不足，且独立层的成本先吃掉一部分节省。结论：要预分流就与『看 seed+预取证据后一次判断』合并成同一个 call，而不是两层。",
+      "status": "small_sample_experiment",
+      "confidence": "medium",
+      "evidence": [
+        "triage-shadow.txt: confusion TP4/FN2/FP2/TN4, agreement 0.667, avg 1008, skippedCalls 17/35",
+        "triage-runs.jsonl: 12 条实际种子与结论；抽样的 12 个种子有 11 个 actualCalls=3（选择性偏向长运行）",
+        "triage-meter.jsonl: 12 次调用，prompt 11,561 / completion 530 / cached 1,728"
+      ],
+      "why_it_matters": "给『先用便宜模型筛一遍』的通用直觉一个带成本的具体反例，并指出正确合并方式；也标注了抽样偏差：回溯样本偏向 3 轮运行，会高估被省调用的价值，因此『不划算』的结论偏保守（实际更不利）。",
+      "conditions": "n=12、单模型（extract 档 Flash）、单 prompt、仅 session seed 且 objective 非空；样本按 actualCalls 降序，非随机。一致率和成本只可用于判断方向。",
+      "relations": [
+        "qualifies:N1",
+        "informs:N5"
+      ],
+      "open_questions": [
+        "合并后的单 call（预取证据+直接判断）在真实 Pro 上是否保住产出质量、总成本是否下降？需切片 V A/B。"
+      ]
+    },
+    {
+      "id": "N5",
+      "type": "hypothesis_with_counterevidence",
+      "claim": "确定性预取可以替代模型规划的搜索轮：37 条有外部证据的 NEW_COGMENT 共引用 69 条外部证据，其中 42 条（61%）落在『seed objective 做一次 BM25 top-10』内；把每轮重发全量证据改为只发本轮新增证据，重放可省 11.6% prompt token（cap6000 再省 17.6% 但会丢尾巴，不推荐）；若再用预取把 2.47 轮压成 1 轮，研究 prompt 可再省一个数量级。但 61% 是证据引用覆盖率、11.6% 是重放算术，−60% 是推断，均无活体验证；覆盖率不等于产出等价。",
+      "status": "unverified_hypothesis",
+      "confidence": "low-medium",
+      "evidence": [
+        "prefetch-coverage.txt: conclusions 37, withExternalEvidence 30, externalRefs 69, top10Hit 42 (0.61)",
+        "prompt-protocol.json: baseline 2,481,193, incremental 2,192,483 (saving 0.116), cap6000 2,045,181 (0.176)",
+        "report §5.1: 只做了 17 次探针，无活体 A/B"
+      ],
+      "why_it_matters": "是下一杠杆里最可能兑现的方向，但必须挂着假设标签使用；验收标准应是『新协议产出被注入/采用的比例不降』，而不是检索覆盖率或 token 节省。",
+      "conditions": "BM25 top-10、基于 seed objective 文本；未计入模型动态改写查询的召回；增量协议需要模型自己记摘要，属放宽后的上界；只适用于 DSH 当前 research 工具面。",
+      "relations": [
+        "extends:N1",
+        "needs:N6",
+        "informed_by:N4"
+      ],
+      "open_questions": [
+        "活体 A/B：同批种子上，新协议产出的认知被注入/采用比例是否不降？",
+        "预取预算（top-k、字符上限）的可消融旋钮取值。"
+      ]
+    },
+    {
+      "id": "N6",
+      "type": "meta_lesson",
+      "claim": "（跨任务可迁移）对一个『以被使用/改善为最终收益』的学习系统做成本优化时，在收益信号接通前，所有『省成本是否损失认识』的判断都只能停在代理层（是否被注入）。本 case 的 used_count 全为 12-10 外部导入的 mig_ 行、effective_count 恒 0、最近 30 天新增认知的 used 为 0，使 3 条被闸掉的真实认知只能标『当时 0 注入』。正确顺序是先修计量（逐调用 usage + seed/cognition 关联）与真实使用信号，再谈成本-收益曲线；否则容易把『现在没被注入』当成『永远没用』。",
+      "status": "interpretation_from_case",
+      "confidence": "medium",
+      "evidence": [
+        "usage-signal-validity.txt: used>0 only origin=induction 366 行、全 mig_、12-10 后 0",
+        "replay.json caveats: 冻结库是终态；research used=0 受时间滞后影响",
+        "report §1.4, §5.4, §6.2"
+      ],
+      "why_it_matters": "这是本次研究最可迁移、又带具体数据缺口的条件性认识：不是泛泛的『先测量再优化』，而是收益代理会系统性低估研究来源价值、从而使任何反事实的『损失』不可判定。",
+      "conditions": "适用于收益不可直接观测、仅有注入/召回日志的学习/记忆系统；对收益可即时观测的一次性任务不适用。",
+      "relations": [
+        "derived_from:N2",
+        "constrains:N3",
+        "constrains:N5"
+      ],
+      "open_questions": [
+        "markUsed 接真实使用信号后，研究来源 19% 注入率与 `used=0` 是否仍成立？"
+      ]
+    },
+    {
+      "id": "N7",
+      "type": "revised_prior_belief",
+      "claim": "修正四个具体旧判断：(a) 反思按 opportunity 触发的方向正确，但每次全量回顾（21,961 字符/次、13 晚 12 次、11 次 sufficient + 1 abstraction）把及时性变成日更；重放按周间隔只保留 2/12 且会滑掉唯一一条 abstraction，所以应『合并 opportunity+每晚最多 1 次』而不是退回周间隔。(b) prompt cache 命中 83.6%，但只覆盖稳定前缀，逐轮增长的证据不受益。(c) observe 成本 token 大头是 L2（每 session 一次，digest ≤9000 + system 2336），L1 chunk 6000→12000 只省 token 6.9% 却省调用 22.5%（2622→2031），所以 chunk 调大是为延迟/调用数而非 token。(d) direct 模式与 understood 强相关是混淆：direct 多为 1 回合 thin session 的打包组（414 个中 35 understood=8%），chunked 为 1130 中 725=64%；按 episode 数分层后 direct 的差距大幅缩小，不能把 direct 当效率指标。",
+      "status": "verified_with_confound_notes",
+      "confidence": "medium-high",
+      "evidence": [
+        "reflection-cost.txt / reflect-size.txt: materialChars 21,961; 13 晚 12 次; signals sufficient 11, abstraction 1",
+        "replay.json reflectionCadence: weeklyOnly kept 2 skipped 10, skippedOutcomes abstraction 1",
+        "cache-probe.txt / pro-cache-probe.txt",
+        "chunk-size-tokens.txt: 6000→12000 calls 2622→2031, tokens 7,884,211→7,337,603",
+        "observe-token-estimate.txt: l1Tokens 3,042,400 vs l2Tokens 4,236,459（总 7.7M，与 chunk-size 口径略有差异）",
+        "session-gate-analysis.txt / direct-cohort.txt: direct 414/35, chunked 1130/725；direct&1ep 373 中 understood 33"
+      ],
+      "why_it_matters": "逐条是对原有解释的修订，且都带反例/混淆说明。忘记它们会重复走『周间隔省反思』『chunk 调大省 token』『direct 更便宜所以多做』等错误方向。",
+      "conditions": "基于冻结快照与重放/估算；observe token 有多个估算口径（size-accounting vs chunk-size-tokens 差约 2–8%）；direct 组存在会话长度与打包方式的强混淆。",
+      "relations": [
+        "revises:prior_belief_series",
+        "supports:N1"
+      ],
+      "open_questions": [
+        "合并反思后的 token 节省和 abstraction 保留率未实测。"
+      ]
+    }
+  ],
+  "evidence_audit": [
+    {
+      "issue": "报告把 prompt 分解写成四块并列（system 42.5% / 重复证据 44.2% / 种子 12.6% / 本轮新增证据 32.6%），合计 131.9%",
+      "finding": "prompt-decomposition.json 的 total 2,478,935 = system + seed + instr + evidenceResend（恰好 1,053,082+311,738+17,659+1,096,456）。evidenceNew 807,144 不计入 total，是与 evidenceResend 重叠的量（工具结果首现总量），不是第四块。正确读法：实际 prompt 中 42.5% system、44.2% 已见证据重发、12.6% 种子、0.7% 指令；『新增证据 32.6%』只能作为相对同一分母的独立指标引用。",
+      "impact": "不影响『O(R²) 重发是最大浪费』的方向，但影响对『必付部分』的分母理解；已在 N1 修正。"
+    },
+    {
+      "issue": "报告/README 称低产 kind 配额为 three kinds『每天合计最多 1 个』",
+      "finding": "补丁 triageSeed() 的配额查询按 seed_kind 分别计数，runResearch 内批内计数键也是 `${day}|${kind}`；测试只验证同 kind 第二个被拦。实际语义是每个低产 kind 每天各 1 个（最多 3 个/天）。独立原型 triage-gate.mjs 同样按 kind 计。",
+      "impact": "重放数字（byReason low_yield 32）是按 kind 语义算出的，因此数字有效；但『更严格合计 1 个』若实施会拦得更多、需重新评估丢认知数。已在 N3 修正。"
+    },
+    {
+      "issue": "报告称历史研究产出 43 条新认知（9 次 REFINE/其他类型无）",
+      "finding": "replay.json byKind 的 newcog 合计为 42，downstream researchDistinct 为 43，差额 1 来自 reflect 的 abstraction（reflection-cost.txt 显示 1 条 abstraction，replay byKind reflect distinctCognitions=1）。43 = 42 NEW_COGMENT + 1 reflection abstraction。未找到 9 次 REFINE 的对应证据。",
+      "impact": "引用『43 条』时需说明含 1 条反思产出；『REFINE』细节无法从现有证据复核，建议不写入长期认识。"
+    }
+  ],
+  "rejected_as_non_increment": [
+    "『先测量再优化』『收益不可测是风险』的通用表述：只作为 N6 的具体依据保留，不单独建节点。",
+    "『把累积上下文每轮重发是 O(R²) 浪费』的普遍原理：已为人所知，这里新增的是 DSH 的实测占比与具体协议结构（N1），不重复保存原理。",
+    "『小模型分流可能不划算』的一般直觉：只以本 case 的 66.7%/成本数字作为反例保存（N4）。"
+  ],
+  "memory_notes": [
+    "所有数值来自 2026-12-22 冻结快照（1241 cognition / 6485 episode / 1419 research_trail / 61 次运行日志）的重放或估算；token 是字符估算 ±10%，不是账单。",
+    "引用收益数字必须带『注入代理』限定语，不能说成『被使用』。used_count 的 366 条全部来自 12-10 导入的 mig_ 行。",
+    "确定性闸门已实现为可回滚补丁 research-triage.patch（测试 6 例；DSH_LEARNING_TRIAGE_ENABLED=0 或 DSH_LEARNING_TRIAGE=0 关闭），not just a proposal；但它目前只在 output 下，未进生产默认值。",
+    "报告 §3.1 的 28.8% 来自『用补丁代码重放』，与 replay.json 独立原型 combinedHard 的 229 次（34.8%）不同；引用时用补丁重放数 190 次 / 28.8%。",
+    "triage-shadow 的 66.7% 一致率是小样本（n=12）且样本按 actualCalls 降序偏向 3 轮运行，只能判断方向。",
+    "readback 发现报告两处口径需以代码为准修正（见 evidence_audit）；未发现能推翻主要结论的新证据。"
+  ],
+  "suggested_next_use": [
+    "若后续重启该研究：优先做『预取 + 一次判断』单 call 的切片 V 活体 A/B，验收指标用注入/采用比例而非 token。",
+    "在接入 markUsed 真实使用信号前，不要据『研究来源 0 used』判定研究循环无价值。",
+    "若要改准入闸语义（三类合计 1 个/天、空 objective 放行有 attempts 的种子），需重跑本 case 的 replay 脚本重算丢认知数。"
+  ]
+}
