@@ -1,0 +1,92 @@
+{
+  "research": {
+    "calls": 555,
+    "prompt_chars_lower": 4185060,
+    "prompt_chars_est": 4185060,
+    "avg_prompt_chars": 7541
+  },
+  "observe": {
+    "calls": 1546,
+    "prompt_chars_lower": 6028050
+  },
+  "note": "research 的字符数是下界（note 被 800 截断，cap 还原为 3000）；observe 用 sessions_learned.notes 前 3800 + 1400 估计，同样是下界。",
+  "evidence_resend_est": {
+    "evidence_chars_est": 2606891,
+    "resent_chars_est": 1029371,
+    "share": 0.395
+  },
+  "policy_frontier": {
+    "baseline": {
+      "calls": 558,
+      "wins": 45
+    },
+    "points": [
+      {
+        "th": 0.0,
+        "kept": 220,
+        "calls": 558,
+        "wins": 45
+      },
+      {
+        "th": 0.01,
+        "kept": 220,
+        "calls": 558,
+        "wins": 45
+      },
+      {
+        "th": 0.02,
+        "kept": 215,
+        "calls": 546,
+        "wins": 45
+      },
+      {
+        "th": 0.03,
+        "kept": 212,
+        "calls": 539,
+        "wins": 45
+      },
+      {
+        "th": 0.04,
+        "kept": 171,
+        "calls": 425,
+        "wins": 39
+      },
+      {
+        "th": 0.06,
+        "kept": 137,
+        "calls": 336,
+        "wins": 37
+      },
+      {
+        "th": 0.08,
+        "kept": 72,
+        "calls": 177,
+        "wins": 23
+      },
+      {
+        "th": 0.1,
+        "kept": 65,
+        "calls": 159,
+        "wins": 23
+      },
+      {
+        "th": 0.15,
+        "kept": 55,
+        "calls": 135,
+        "wins": 22
+      }
+    ]
+  },
+  "hard_drop_dead_kinds": {
+    "calls": 482,
+    "calls_saved": 76,
+    "wins": 44,
+    "wins_lost": 1,
+    "seeds": 32
+  },
+  "notes_by_status": {
+    "deferred": 15,
+    "merged": 17,
+    "pending": 79
+  }
+}

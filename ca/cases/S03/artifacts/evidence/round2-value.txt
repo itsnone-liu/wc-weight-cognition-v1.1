@@ -1,0 +1,16 @@
+[
+  [Object: null prototype] {
+    round: 1,
+    n: 23,
+    inj: 5,
+    used: 0,
+    active: 17
+  },
+  [Object: null prototype] {
+    round: 2,
+    n: 19,
+    inj: 3,
+    used: 0,
+    active: 13
+  }
+]

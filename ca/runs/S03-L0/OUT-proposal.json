@@ -1,0 +1,75 @@
+{
+  "case_id": "S03",
+  "proposals": [
+    {
+      "local_id": "p1",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "dsh-learning 冻结库无可用成本/价值计量：model_call 表为空（meter 仅在设 DSH_LEARNING_METER 时写）；used_count>0 的 366 条全是 12-10 前的 mig_ 导入，研究来源 43 条 8 注入 0 used。校验 sqlite3 data/learning-frozen.db：SELECT count(*) FROM model_call→0；SELECT count(*) FROM cognition WHERE used_count>0 AND id NOT LIKE 'mig_%'→0",
+      "kind": "env_fact",
+      "origin": "experience",
+      "epistemic_status": "observed",
+      "scope_boundary": "2026-12-22 20:37 CST 冻结镜像与快照 7177596；用于确定「省了成本是否损失认识」的度量方式前适用。成本只能用 research_trail 重放 prompt 估算（CJK 1 + 其它 0.25 token/字，±10%），价值只能用注入率代理。",
+      "source_refs": [
+        "src:artifacts/evidence/replay.json",
+        "src:artifacts/evidence/usage-signal-validity.txt",
+        "src:artifacts/evidence/source-value-cohorts.txt",
+        "src:artifacts/evidence/postwiring-injections.txt",
+        "src:artifacts/evidence/triage-meter.jsonl"
+      ],
+      "counterevidence_or_limits": "日志仍有 calls/seed/结论级计数；注入计数在 12-10 后恢复更新（post-wiring 181 distinct），故「0 used」不等于认知无用，只是没有使用回写路径；冻结库是终态而非逐日快照，研究来源注入率会被时间滞后低估。",
+      "related_proposals": [
+        "p2",
+        "p3"
+      ]
+    },
+    {
+      "local_id": "p2",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "dsh-learning 研究循环 659 轮 2.48M prompt token 中 44.2% 是每轮重发全部历史证据（均 2.47 轮/seed，O(R²)），42.5% 是同一 6.4K 字符 system 前缀且 Pro cache 命中 83.6% 只免这段；重放反事实：只发本轮新增证据省 11.6%。",
+      "kind": "insight",
+      "origin": "inference",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "项目 dsh-learning 的研究循环（learner/research.mjs + prompts.mjs），对 2026-12-03→12-21 历史 prompt 重放；token 为字符估算；「只发增量证据」是反事实（需模型自记摘要，属上界），未做活体 A/B。脚本 output/experiments/replay-research-prompts.mjs + research-prompt-decomposition.mjs 零 LLM 可复算。",
+      "source_refs": [
+        "src:artifacts/evidence/prompt-decomposition.json",
+        "src:artifacts/evidence/prompt-decomposition.txt",
+        "src:artifacts/evidence/prompt-protocol.json",
+        "src:artifacts/evidence/research-prompts.json",
+        "src:artifacts/evidence/pro-cache-probe.txt",
+        "src:artifacts/experiments/research-prompt-decomposition.mjs",
+        "src:artifacts/experiments/replay-research-prompts.mjs"
+      ],
+      "counterevidence_or_limits": "cache 只覆盖 system 前缀，重发证据仍全额计费（44.2% 的关键前提）；token ±10%；「预取 + 一次判断」再省量级 60% 只是推断；近 14 天 observe ≈1.46M 与 research ≈1.42M 相当，省研究路径只动一半。",
+      "related_proposals": [
+        "p1",
+        "p3"
+      ]
+    },
+    {
+      "local_id": "p3",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "研究准入闸补丁 artifacts/patches/research-triage.patch（learner/research.mjs 的 triageSeed）：空 objective / 同 seed 14 天重复且无新 episode / 低产 kind 每日 1 个，reflect 豁免；拦下的写 conclusion='triaged_out'；DSH_LEARNING_TRIAGE_ENABLED=0 关闭。全历史重放 659→469 调用（−28.8%）。",
+      "kind": "procedure",
+      "origin": "experience",
+      "epistemic_status": "observed",
+      "scope_boundary": "dsh-learning runResearch() 选完种子、第一次调模型前（快照 7177596）；反思不走去重/配额；补丁尚未合入生产，默认开、可关；新增 tests/research-triage.test.mjs（6 例）。",
+      "source_refs": [
+        "src:artifacts/patches/research-triage.patch",
+        "src:artifacts/evidence/replay-patched-triage-all.txt",
+        "src:artifacts/evidence/replay-patched-triage.txt",
+        "src:artifacts/evidence/gate-token-saving.txt",
+        "src:artifacts/evidence/gate-integration-check.txt",
+        "src:artifacts/evidence/gated-new-cognitions.txt"
+      ],
+      "counterevidence_or_limits": "收益主要在历史积压：近 14 天只省 9/137 运行（7.1% 调用）；267 运行拦 77、token −26.3%，但丢 3 条真实新认知（当时 0 注入 0 使用）；空 objective 562 条中 2 次曾产出新认知；triaged_out 行占 14 天冷却，语义待产品确认。",
+      "related_proposals": [
+        "p1",
+        "p2"
+      ]
+    }
+  ],
+  "notes": "来自 S03「DSH 长期学习的资源效率」研究（2026-12-22 冻结库重放 + 18 次 LLM 探针，零生产改动）。受每会话 3 条上限，未列入但值得记住：seed kind 边际产出差一个数量级（note 4.7 调用/新认知 vs repeated_failure 62、topic/cross_project 0，src:artifacts/evidence/replay.json）；LLM 单调用分流器一致率 66.7%、1,008 token/seed 不划算，应与判断合并（src:artifacts/evidence/triage-shadow.txt）；L1 chunk 6000→12000 省 22.5% observe 调用但仅省 7% token，token 大头是 L2（src:artifacts/evidence/chunk-size-tokens.txt）；反思被 opportunity 触发 13 晚 12 次，应合并而非退回周间隔（src:artifacts/evidence/reflection-cost.txt）；61% 外部证据可由 seed objective 的 BM25 top-10 找回（src:artifacts/evidence/prefetch-coverage.txt）。"
+}

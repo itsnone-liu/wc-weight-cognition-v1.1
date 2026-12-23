@@ -1,0 +1,42 @@
+used>0 by origin: [
+  [Object: null prototype] {
+    origin: 'induction',
+    n: 366,
+    mn: 1796893431144,
+    mx: 1796893432357
+  }
+]
+used>0 created after Dec10: [ [Object: null prototype] { n: 0 } ]
+used>0 by id prefix: [ [Object: null prototype] { p: 'mig_', n: 366 } ]
+injected>0 created after Dec10: [ [Object: null prototype] { n: 22 } ]
+injected>0 by id prefix: [
+  [Object: null prototype] { p: 'cog_', n: 29 },
+  [Object: null prototype] { p: 'mig_', n: 377 },
+  [Object: null prototype] { p: 'nd_0', n: 1 },
+  [Object: null prototype] { p: 'nd_2', n: 1 },
+  [Object: null prototype] { p: 'nd_3', n: 1 },
+  [Object: null prototype] { p: 'nd_5', n: 1 },
+  [Object: null prototype] { p: 'nd_6', n: 1 },
+  [Object: null prototype] { p: 'nd_9', n: 1 },
+  [Object: null prototype] { p: 'nd_a', n: 1 },
+  [Object: null prototype] { p: 'nd_b', n: 2 },
+  [Object: null prototype] { p: 'nd_d', n: 1 },
+  [Object: null prototype] { p: 'nd_f', n: 1 }
+]
+injected>0 created before Dec10 (imported): [ [Object: null prototype] { n: 395 } ]
+max last_used_at by origin: [ [Object: null prototype] { origin: 'induction', mx: 1796862239995 } ]
+max last_injected_at: [ [Object: null prototype] { mx: 1797942715437 } ]
+injected total counters >0 created after Dec10 list: [
+  [ 'nd_655417bc7ffd', 'procedure', 317, 0, '2026-12-12' ],
+  [ 'nd_b096497667', 'framework', 219, 0, '2026-12-12' ],
+  [ 'nd_df90a7333217', 'framework', 219, 0, '2026-12-12' ],
+  [ 'nd_fd98827cb179', 'lesson', 208, 0, '2026-12-12' ],
+  [ 'nd_ae2a71ba55', 'procedure', 17, 0, '2026-12-12' ],
+  [ 'nd_3dc053ccb979', 'lesson', 12, 0, '2026-12-12' ],
+  [ 'nd_5fb74df46e0c', 'lesson', 11, 0, '2026-12-12' ],
+  [ 'cog_f7a73a0ce5ea', 'lesson', 8, 0, '2026-12-15' ],
+  [ 'nd_08b620d5573e', 'lesson', 8, 0, '2026-12-12' ],
+  [ 'nd_29a9001d2e8a', 'insight', 7, 0, '2026-12-12' ],
+  [ 'cog_7907119e8109', 'procedure', 6, 0, '2026-12-10' ],
+  [ 'cog_7a56329febc5', 'insight', 5, 0, '2026-12-14' ]
+]

@@ -1,0 +1,188 @@
+{
+  "events": {
+    "nightly": {
+      "runs": 38,
+      "observeCalls": 611,
+      "researchCalls": 591,
+      "researchSeeds": 236,
+      "reflectionRuns": 12,
+      "inserted": 173,
+      "sessions": 747
+    },
+    "backfill": {
+      "runs": 15,
+      "observeCalls": 1623,
+      "researchCalls": 0,
+      "researchSeeds": 0,
+      "reflectionRuns": 0,
+      "inserted": 230,
+      "sessions": 2346
+    },
+    "research": {
+      "runs": 6,
+      "observeCalls": 59,
+      "researchCalls": 59,
+      "researchSeeds": 23,
+      "reflectionRuns": 0,
+      "inserted": 0,
+      "sessions": 0
+    },
+    "topics": {
+      "runs": 2,
+      "observeCalls": 0,
+      "researchCalls": 0,
+      "researchSeeds": 0,
+      "reflectionRuns": 0,
+      "inserted": 0,
+      "sessions": 0
+    }
+  },
+  "nightlyRecent": {
+    "nights": 14,
+    "window": [
+      "2026-12-10T13:40:05.603Z",
+      "2026-12-21T20:46:08.809Z"
+    ],
+    "observeCalls": 256,
+    "researchCalls": 315,
+    "reflectionRuns": 11,
+    "totalMs": 4459371,
+    "researchShare": 0.541
+  },
+  "downstream": {
+    "researchDistinct": 43,
+    "researchInjected": 8,
+    "researchUsed": 0,
+    "researchBeforeDec15": 20,
+    "researchBeforeDec15Injected": 8,
+    "researchBeforeDec15Used": 0,
+    "nonResearchDistinct": 1198,
+    "nonResearchInjected": 409,
+    "nonResearchUsed": 366
+  },
+  "byKind": {
+    "repeated_failure": {
+      "runs": 25,
+      "calls": 62,
+      "newcog": 1,
+      "injected": 0,
+      "used": 0,
+      "callsPerNewCognition": 62,
+      "callsPerInjected": null
+    },
+    "unexplained_failure": {
+      "runs": 93,
+      "calls": 253,
+      "newcog": 9,
+      "injected": 3,
+      "used": 0,
+      "callsPerNewCognition": 28.1,
+      "callsPerInjected": 84.3
+    },
+    "open_sample": {
+      "runs": 78,
+      "calls": 192,
+      "newcog": 15,
+      "injected": 4,
+      "used": 0,
+      "callsPerNewCognition": 12.8,
+      "callsPerInjected": 48
+    },
+    "topic": {
+      "runs": 25,
+      "calls": 56,
+      "newcog": 0,
+      "injected": 0,
+      "used": 0,
+      "callsPerNewCognition": null,
+      "callsPerInjected": null
+    },
+    "cross_project": {
+      "runs": 2,
+      "calls": 4,
+      "newcog": 0,
+      "injected": 0,
+      "used": 0,
+      "callsPerNewCognition": null,
+      "callsPerInjected": null
+    },
+    "reflect": {
+      "runs": 12,
+      "calls": 12,
+      "newcog": 0,
+      "injected": 0,
+      "used": 0,
+      "callsPerNewCognition": null,
+      "callsPerInjected": null
+    },
+    "note": {
+      "runs": 32,
+      "calls": 80,
+      "newcog": 17,
+      "injected": 1,
+      "used": 0,
+      "callsPerNewCognition": 4.7,
+      "callsPerInjected": 80
+    }
+  },
+  "policyResults": {
+    "baseline": {
+      "runs": 267,
+      "calls": 659,
+      "savedCalls": 0,
+      "droppedRuns": 0,
+      "newcog": 42,
+      "lostNewCognitions": 0,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0
+    },
+    "emptyObjectiveGate": {
+      "runs": 235,
+      "calls": 572,
+      "savedCalls": 87,
+      "droppedRuns": 32,
+      "newcog": 40,
+      "lostNewCognitions": 2,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0
+    },
+    "zeroYieldKindGate": {
+      "runs": 215,
+      "calls": 537,
+      "savedCalls": 122,
+      "droppedRuns": 52,
+      "newcog": 41,
+      "lostNewCognitions": 1,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0
+    },
+    "recentDupGate": {
+      "runs": 221,
+      "calls": 563,
+      "savedCalls": 96,
+      "droppedRuns": 46,
+      "newcog": 40,
+      "lostNewCognitions": 2,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0
+    },
+    "combinedHard": {
+      "runs": 168,
+      "calls": 430,
+      "savedCalls": 229,
+      "droppedRuns": 99,
+      "newcog": 39,
+      "lostNewCognitions": 3,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0
+    },
+    "softQuota": {
+      "runs": 179,
+      "calls": 458,
+      "savedCalls": 229,
+      "droppedRuns": 99,
+      "newcog": 39,
+      "lostNewCognitions": 3,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0
+   

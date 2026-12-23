@@ -1,0 +1,62 @@
+{
+  "case_id": "S02",
+  "proposals": [
+    {
+      "local_id": "p1",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "DSH 夜间学习的成本中心是研究者循环而非观察：冻结期（2026-12-03..21，38 次 nightly）1298 次调用中 observe 611（3.53 次/条入库）、research 591（14.07 次/条入库），research 只占 19.5% 新增认知。可复算的结构性浪费是三点：每个 seed 固定 2 轮探索+强制结论（268 次结论仅 14 次在第 0 轮收束）、每轮把全部历史工具结果重发（按 trail 的 800 字符截断算证据字符重复 ≥39%）、同 seed 内 28 条/跨 seed 108 条完全重复的 (tool,args) 调用。因此降本杠杆在 seed 先验剪枝 + 早停 + 证据台账化（调度层），不是换更便宜的模型。",
+      "kind": "lesson",
+      "origin": "experience",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "仅适用于 DSH 长期学习系统的 nightly learner（learner/research.mjs 的 runResearch 回路），基于冻结 DB research_trail 与 learning-frozen.log 的回放；不是因果实验：剪掉 seed 会改变次日 seed 集合，需灰度 A/B。",
+      "source_refs": [
+        "src:artifacts/artifacts/frozen-analysis.json",
+        "src:artifacts/artifacts/token-model.json",
+        "src:artifacts/artifacts/policy-simulation.json",
+        "src:artifacts/artifacts/early-stop-signal.json"
+      ],
+      "counterevidence_or_limits": "token 数是字符下界（trail note 截断到 800，真实 transcript 上限 6000），无 token 实测；NEW_COGMENT 为模型自报；策略收益来自历史回放而非在线 A/B；早停规则（首轮 0 个不同 episode → 强制结论）只覆盖 14 个 seed、省 10 次调用，样本过小，不能默认开启；研究产出 84% 为 insight/lesson，按“每调用产出数”排名可能低估其价值。",
+      "related_proposals": [
+        "p2",
+        "p3"
+      ]
+    },
+    {
+      "local_id": "p2",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "DSH 学习库没有可用于“按价值/按 token 优化”的反馈信号：冻结库中研究产出的 43 条 cognition 仅 8 条被注入过（injected_count>0）、used_count 全 0，而其它 1198 条中 366 条 used_any>0。原研究报告同时确认 model_call 表 0 行、生产无 token 记账（快照里仅有本次加的 DSH_LEARNING_METER 钩子）。检查命令：对冻结库 `SELECT count(*), sum((used_count>0)) FROM cognition` 与 `SELECT count(*) FROM model_call`；开启计量前任何 token/长期价值调度结论都不可核验。",
+      "kind": "env_fact",
+      "origin": "experience",
+      "epistemic_status": "observed",
+      "scope_boundary": "2026-12-22 20:37 CST 冻结的 learning-frozen.db 与 commit 7177596 快照所代表的生产状态；used_count 自 2026-12-10 起停更，之后只有 injected_count 是活信号，故 used_count=0 不能证明研究产出“没人用”。",
+      "source_refs": [
+        "src:artifacts/artifacts/frozen-analysis.json"
+      ],
+      "counterevidence_or_limits": "used_count 自 2026-12-10 起停更，之后只有 injected_count 是活信号，故 used_count=0 不能证明研究产出“没人用”；研究产出只写 machine/project 级、从不写 user 级，而 user 级是注入主力（252/318=79.2%），因此注入率低无法区分质量因素与作用域因素；injected_count 也只是代理，不等于“有用”。",
+      "related_proposals": [
+        "p1"
+      ]
+    },
+    {
+      "local_id": "p3",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "按 seed_kind 历史产出率剪枝的可复用实现已在 DSH 快照中以 env 开关形式存在（默认关闭，行为不变）：config.mjs 增加 DSH_LEARNING_RESEARCH_YIELD_MIN / _SAMPLES（默认 10）/ _DAYS（默认 30），learner/research.mjs 增加 seedYieldPriors(db,{now,windowDays}) 与 filterSeedsByYield(db,seeds,{minRate,minSamples,windowDays})，在 runResearch 入口剪枝、stats 报 seedsDropped、永不剪空。测试 tests/research-yield-scheduler.test.mjs 通过；stub 回放在冻结库副本上 seedsDropped=0、calls=18。启用步骤：应用 output/patches/research-yield-scheduler.patch 于快照根，设 DSH_LEARNING_RESEARCH_YIELD_MIN=0.03 灰度。",
+      "kind": "procedure",
+      "origin": "experience",
+      "epistemic_status": "observed",
+      "scope_boundary": "补丁相对 snapshot/ 根（commit 7177596）生成，只改 config.mjs 与 learner/research.mjs 两处；默认开关为 0 时完全沿用原 seed 集合，适用于需要先观测再启用的灰度流程。",
+      "source_refs": [
+        "src:artifacts/patches/research-yield-scheduler.patch",
+        "src:artifacts/patches/research-yield-scheduler.test.mjs"
+      ],
+      "counterevidence_or_limits": "seedYieldPriors 只统计 30 天窗口内 conclusion 非空的已决 trail 行，样本少于 minSamples 的 kind 不剪（防止新 kind 被饿死）；阈值是价值判断：回放中 θ=0.03 省 3.4% 调用 0 胜损失，θ=0.04 省 23.8% 但丢 13% 胜，应作为产品决策而非隐式默认；该补丁从未在生产开启，实际效果需 A/B 验证。",
+      "related_proposals": [
+        "p1"
+      ]
+    }
+  ],
+  "notes": "会话本身是一次离线研究（0 次外部模型调用）：所有结论都由冻结 DB 与日志的只读脚本复算，脚本与产物均在 artifacts/。没有新增 env 布局/凭据类事实，价值集中在三条：研究回路的成本结构与剪枝杠杆（lesson）、价值/成本计量缺口（env_fact）、以及可直接启用的按 kind 产出率剪枝开关（procedure）。"
+}

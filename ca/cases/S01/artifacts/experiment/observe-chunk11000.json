@@ -1,0 +1,57 @@
+{
+  "arm": "chunk11000-proto",
+  "chunkChars": 11000,
+  "model": "deepseek-v4.1-flash-1214",
+  "stats": {
+    "sessions": 2,
+    "calls": 4,
+    "none": 0,
+    "candidates": 5,
+    "inserted": 5,
+    "reinforced": 0,
+    "rejected": 0,
+    "parseRejected": 0,
+    "chunkedSessions": 1,
+    "notesUsed": 2,
+    "blockedChunks": 0,
+    "blockedSessions": 0,
+    "moderationBlocks": 0,
+    "unitCapped": 0,
+    "errors": [],
+    "stopped": null,
+    "dryRun": false,
+    "order": "recent",
+    "units": 2
+  },
+  "after": {
+    "session-189048b9-0579-48ab-9926-3f3110303d41": {
+      "learned": {
+        "digest_mode": "direct",
+        "learn_state": "understood",
+        "episodes_learned": 6
+      },
+      "episodes": 6
+    },
+    "session-655caab1-0727-402d-abe3-760155297667": {
+      "learned": {
+        "digest_mode": "chunked",
+        "learn_state": "understood",
+        "episodes_learned": 10
+      },
+      "episodes": 10
+    }
+  },
+  "newCognitionIds": [
+    "cog_567d57c7110e",
+    "cog_0803fa1dc028",
+    "cog_1780a7e276ff",
+    "cog_066aededc088",
+    "cog_60cf8911e36c",
+    "cog_d8d76234e71d",
+    "cog_3b9e9aaae925",
+    "cog_a3e4bffc9c5c",
+    "cog_1d87673535b4",
+    "cog_5d74ed6fbf5c",
+    "cog_babd77b4d572"
+  ]
+}

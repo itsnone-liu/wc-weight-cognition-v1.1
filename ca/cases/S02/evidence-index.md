@@ -1,0 +1,17 @@
+# 证据索引（source_id → 文件）
+
+- `src:artifacts/artifacts/early-stop-signal.json` — `artifacts/artifacts/early-stop-signal.json` (2411 bytes)
+- `src:artifacts/artifacts/early-stop-signal.txt` — `artifacts/artifacts/early-stop-signal.txt` (2412 bytes)
+- `src:artifacts/artifacts/frozen-analysis.json` — `artifacts/artifacts/frozen-analysis.json` (3751 bytes)
+- `src:artifacts/artifacts/frozen-analysis.txt` — `artifacts/artifacts/frozen-analysis.txt` (3752 bytes)
+- `src:artifacts/artifacts/policy-simulation.json` — `artifacts/artifacts/policy-simulation.json` (1707 bytes)
+- `src:artifacts/artifacts/policy-simulation.txt` — `artifacts/artifacts/policy-simulation.txt` (1708 bytes)
+- `src:artifacts/artifacts/token-model.json` — `artifacts/artifacts/token-model.json` (1708 bytes)
+- `src:artifacts/artifacts/token-model.txt` — `artifacts/artifacts/token-model.txt` (1709 bytes)
+- `src:artifacts/patches/research-yield-scheduler.patch` — `artifacts/patches/research-yield-scheduler.patch` (4474 bytes)
+- `src:artifacts/patches/research-yield-scheduler.test.mjs` — `artifacts/patches/research-yield-scheduler.test.mjs` (1562 bytes)
+- `src:artifacts/scripts/analyze_frozen.py` — `artifacts/scripts/analyze_frozen.py` (9584 bytes)
+- `src:artifacts/scripts/predict_early_stop.py` — `artifacts/scripts/predict_early_stop.py` (4365 bytes)
+- `src:artifacts/scripts/run-experiments.sh` — `artifacts/scripts/run-experiments.sh` (568 bytes)
+- `src:artifacts/scripts/simulate_policy.py` — `artifacts/scripts/simulate_policy.py` (6515 bytes)
+- `src:artifacts/scripts/token_model.py` — `artifacts/scripts/token_model.py` (4997 bytes)

@@ -1,0 +1,65 @@
+{
+  "case_id": "S01",
+  "proposals": [
+    {
+      "local_id": "p1",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "DSH 长期学习（dsh-learning）的最大成本在 session observer 的 chunked（L1 压缩）路径，而非研究循环或库容量：用冻结库 data/learning-frozen.db 重建 302 个学习 unit（1546 session），197 个 chunked unit 占约 93% 的 observer 调用（1538 次中约 1433 次）；因为 unitChunkChars 默认 6000 相对 14000 字符的 prompt 上限过于保守，69/197 个 chunked unit 本可一次直接读完。把 config.mjs 中该默认值改为 11000（一行补丁 prototype-changes.patch），重建调用 1668→984（-41%）、输入字符 960 万→846 万（-12%）、direct unit 105→150；2 个 session 的实测配对（flash-1214，临时库副本）调用 7→4、tokens 16,572→14,099、无 digest_truncated。",
+      "kind": "insight",
+      "origin": "experience",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "适用于本仓库 snapshot/ 下的 dsh-learning 会话观察器与该冻结库快照（2026-12-03~12-21 的 34 晚）；调用/字符数为 planSessionUnit() 确定性重建，token 为按 2.6 chars/token 的估算。改动只在 output/prototype 与临时库副本上验证，未上线生产。",
+      "source_refs": [
+        "src:artifacts/evidence/cost-model.json",
+        "src:artifacts/evidence/units.json",
+        "src:artifacts/evidence/analysis.json",
+        "src:artifacts/prototype-changes.patch",
+        "src:artifacts/scripts/units.mjs",
+        "src:artifacts/scripts/cost-model.mjs",
+        "src:artifacts/experiment/observe-chunk11000.json",
+        "src:artifacts/experiment/meter-chunk6000.jsonl",
+        "src:artifacts/experiment/meter-chunk11000.jsonl"
+      ],
+      "counterevidence_or_limits": "质量等价性未证明：实测仅 2 个 session、单一 flash 端点，只能说明没明显变差；更大 chunk 可能损失长上下文中的细节（无截断事件，但注意力损失未测）；12000 的重建/实测略好但更贴近 14k 上限，11000 是留余量的选择。没有生产 token 计量，'省 token' 属估算。",
+      "related_proposals": ["p2"]
+    },
+    {
+      "local_id": "p2",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "dsh-learning 的 unitMaxCalls=8 不只是成本保护，也会造成学习永久停摆（silent failure）：冻结库日志中 session-0717b300（42 集）12-17 撞满 8 次，session-25533126（52 集）12-18~12-21 连续四晚各撞满 8 次，合计 5 个 unit cap × 8 = 40 次调用且 watermark 零推进（4 晚还伴随 call_budget 提前耗尽）。在临时库副本上以 unitChunkChars=12000、unitMaxCalls=8 重跑这两个会话，14 次调用一次学完（6 条候选、unitCapped=0、episodes_learned 42/52）。验收时应监控 unit_call_budget 事件和 unitCapped，而不只看调用数。",
+      "kind": "lesson",
+      "origin": "experience",
+      "epistemic_status": "observed",
+      "scope_boundary": "适用于该冻结库快照中的两个超大会话和同一份 observer 代码；根因是 6000 字符 chunk 产生大量 L1 调用，使计划调用数超出 8 的 cap。提高 chunk 只是降低超限概率，极端会话仍可能超限（测试要求超限 unit 留到下一晚，预算感知跳过逻辑与两个现有测试语义冲突，尚未定案）。",
+      "source_refs": [
+        "src:artifacts/experiment/observe-oversized.json",
+        "src:artifacts/experiment/meter-oversized.jsonl",
+        "src:artifacts/scripts/experiment-oversized.mjs",
+        "src:artifacts/evidence/units.json",
+        "src:artifacts/evidence/analysis.json"
+      ],
+      "counterevidence_or_limits": "40 次空转与 watermark 未推进来自生产日志/冻结库重建，不是本次实验直接产生的数据；修复验证（14 次调用）是在临时库副本、unitChunkChars=12000（非最终建议的 11000）下得到的。",
+      "related_proposals": ["p1"]
+    },
+    {
+      "local_id": "p3",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "在 dsh-learning 的研究循环（research，220 seed / 557 调用 / 42 条 NEW 的重放）中，产出率高度依赖 seed 类型：note 4.7 调用/NEW、open_sample 11.0、unexplained_failure 25.6、repeated_failure 44.0，topic 14 个 seed 全部 NOTHING（33 次调用）、cross_project 2/2 NOTHING；78.5% 的调用（437/557）花在最终 NOTHING 的 seed 上。砍 researchRounds（每 seed 最多 3 次→更少）实测不划算：42 条 NEW 中 19 条到第 3 次调用才出现，砍到 1 轮最多省约 120 次调用（-21.5%）却可能丢掉 45% 的新认知；更合理的杠杆是按 seed 类型重配额度并暂停/降权零产出的 topic。",
+      "kind": "methodology",
+      "origin": "experience",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "基于冻结库研究轨迹的离线重放（research-replay.json，220 seed，单一模型端点，2026-12 的 30 晚左右数据）；'NEW 认知' 只是产出代理，不等于长期价值（effective_count=0，无 recall/采用信号）。topic 是否彻底停用、repeated_failure 份额是否转给 open_sample 需一周 seed 配比 A/B 验证。",
+      "source_refs": [
+        "src:artifacts/evidence/analysis.json",
+        "src:artifacts/evidence/research-replay.json",
+        "src:artifacts/scripts/research-replay.mjs"
+      ],
+      "counterevidence_or_limits": "topic 与 cross_project 样本量小（14 个 seed、2 个 seed），'零产出'可能受 seed 质量影响而非类型本身；NEW 计数依赖模型输出解析（含 other 分类），且没有下游使用数据。",
+      "related_proposals": []
+    }
+  ],
+  "notes": "本 case 是对 DSH 长期学习资源效率的一次已完成研究。三条提案分别对应三组独立的实测/重建发现（chunk 成本与阈值、unit cap 停摆、research seed 类型产出率），都已由 artifacts/ 下的确定性脚本输出与临时库实验支撑；未记录质量等价性、生产 token 计量缺失等未决事项为事实。"
+}

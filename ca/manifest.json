@@ -1,0 +1,30 @@
+{
+  "experiment": "weight-cognition C-A v1.0 / CA-1 (Q1: L0 existing prompt vs L1 incremental-cognition prompt)",
+  "frozen_at": "2026-12-23T00:40:00+08:00",
+  "plan_sha256": "e5c3ba78172c21f54585fcea702fb22c92d68778489805cd3e8e65af2f85852a",
+  "scope": "CA-1 main experiment only (8 runs: 4 cases x L0/L1). CA-2/CA-3 optional, not started.",
+  "model": {
+    "provider_route": "llmapi",
+    "model": "gemini-4-neon",
+    "api": "openai-completions",
+    "note": "沿用 C-B 配置（用户 2026-12-23 指示）；非生产学习器默认模型，属高能力模型提示试验"
+  },
+  "cases": "S01..S04 = 原 C-B 4 次运行的匿名材料包（private/s-map.json）",
+  "prompts": {
+    "L0": "prompts/L0-session-observer.txt (SESSION_OBSERVER_SYSTEM, sha 见 shared/baseline-hashes.txt)",
+    "L1": "prompts/L1-incremental.txt (方案 §3.3)",
+    "common": "prompts/common-task.md"
+  },
+  "budget_per_run": {
+    "wall_minutes": 35,
+    "model_requests": 8,
+    "note": "软预算；实际以墙钟 timeout + DSH usage 记录"
+  },
+  "isolation": {
+    "dsh_home": "runs/<RUN_ID>/dsh-home",
+    "cwd": "runs/<RUN_ID>/case",
+    "profile_patch": "shared/experiment-profile.patch.yml (生产记忆插件 disabled)"
+  },
+  "output_interface": "OUT-proposal.json (统一提案接口) + OUT-raw.md (原始格式，如有) + OUT-resource.md",
+  "budget_amendment_1": "2026-12-23 09:20: CA-1 单次墙钟从 20 分钟调到 35 分钟（统一对 L0/L1）。原因：S01-L1 两次在 1200s 超时（S01 材料=原 A2 报告较大）；L0 也同标准，不因组别临时追加。"
+}

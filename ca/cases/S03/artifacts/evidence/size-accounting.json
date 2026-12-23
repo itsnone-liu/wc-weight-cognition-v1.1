@@ -1,0 +1,20 @@
+{
+  "systemPromptChars": {
+    "observer": 2336,
+    "summarizer": 688,
+    "researcher": 6381,
+    "reflectionTemplate": 2508
+  },
+  "estimateMethod": "session observe prompt = notes(digest, ≤9000) + 头部/已知认知/尾 + system；低界用留存 notes 长度，高界用 digest 上限 9000。token = CJK 1/字 + 其它 0.25/字。",
+  "observe": {
+    "sessions": 1546,
+    "direct": 414,
+    "chunked": 1130,
+    "promptCharsLow": 8563377,
+    "promptCharsHigh": 20926656,
+    "promptTokensLow": 4709857,
+    "promptTokensHigh": 11509661,
+    "l1NoteCalls": 760,
+    "l1TokensApprox": 2795280
+  }
+}

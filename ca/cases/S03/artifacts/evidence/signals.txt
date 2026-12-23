@@ -1,0 +1,15 @@
+backfill { calls: 1623, inserted: 230, sessions: 2346, units: 300, n: 15 }
+2026-12-10 ms 271523 obsCalls 20 sess 48 units 6 inserted 0 resCalls 17 seeds 6 concl {"NOTHING":5,"provider_blocked":1} refl false null topics 0
+2026-12-10 ms 246953 obsCalls 20 sess 48 units 6 inserted 0 resCalls 16 seeds 6 concl {"NOTHING":6} refl false null topics 1
+2026-12-10 ms 271664 obsCalls 20 sess 42 units 6 inserted 0 resCalls 16 seeds 6 concl {"provider_blocked":1,"NOTHING":4,"NEW_COGMENT":1} refl false null topics 1
+2026-12-11 ms 385807 obsCalls 20 sess 24 units 6 inserted 0 resCalls 19 seeds 7 concl {"NOTHING":7} refl true sufficient topics 0
+2026-12-12 ms 533974 obsCalls 20 sess 21 units 6 inserted 0 resCalls 19 seeds 7 concl {"NOTHING":4,"NEW_COGMENT":3} refl true sufficient topics 0
+2026-12-13 ms 310568 obsCalls 19 sess 37 units 6 inserted 16 resCalls 20 seeds 7 concl {"NOTHING":5,"NEW_COGMENT":2} refl true sufficient topics 0
+2026-12-14 ms 217653 obsCalls 14 sess 7 units 5 inserted 11 resCalls 20 seeds 7 concl {"NEW_COGMENT":2,"NOTHING":5} refl true sufficient topics 0
+2026-12-15 ms 205401 obsCalls 12 sess 5 units 5 inserted 9 resCalls 20 seeds 7 concl {"NOTHING":4,"NEW_COGMENT":3} refl true sufficient topics 0
+2026-12-16 ms 224921 obsCalls 15 sess 5 units 5 inserted 12 resCalls 20 seeds 7 concl {"NOTHING":6,"NEW_COGMENT":1} refl true sufficient topics 0
+2026-12-17 ms 252882 obsCalls 16 sess 8 units 4 inserted 6 resCalls 21 seeds 7 concl {"NOTHING":4,"NEW_COGMENT":2,"budget_exhausted":1} refl true sufficient topics 0
+2026-12-18 ms 584015 obsCalls 20 sess 11 units 6 inserted 6 resCalls 33 seeds 12 concl {"NOTHING":6,"NEW_COGMENT":6} refl true abstraction topics 0
+2026-12-19 ms 304852 obsCalls 20 sess 11 units 6 inserted 9 resCalls 32 seeds 12 concl {"NOTHING":10,"NEW_COGMENT":2} refl true sufficient topics 0
+2026-12-20 ms 282212 obsCalls 20 sess 13 units 6 inserted 8 resCalls 30 seeds 12 concl {"NOTHING":7,"NEW_COGMENT":5} refl true sufficient topics 0
+2026-12-21 ms 366946 obsCalls 20 sess 13 units 6 inserted 6 resCalls 32 seeds 12 concl {"NOTHING":9,"NEW_COGMENT":3} refl true sufficient topics 0

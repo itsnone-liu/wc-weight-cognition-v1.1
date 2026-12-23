@@ -1,0 +1,48 @@
+{
+ "window": {
+  "since": "2026-12-10T00:00:00.000Z",
+  "days": 13
+ },
+ "rule": {
+  "emptyObjective": true,
+  "dupWithinDays": 14,
+  "lowYieldKindsPerDay": 1,
+  "lowYieldKinds": [
+   "repeated_failure",
+   "topic",
+   "cross_project"
+  ]
+ },
+ "totalRuns": 137,
+ "keptRuns": 128,
+ "droppedRuns": 9,
+ "totalCalls": 353,
+ "keptCalls": 328,
+ "savedCalls": 25,
+ "savedShare": 0.071,
+ "droppedNewCognitions": 1,
+ "droppedInjectedCognitions": 0,
+ "droppedUsedCognitions": 0,
+ "droppedNewCognitionList": [
+  {
+   "seed": "session-ecd93098-94c0-4706-a762-abb931d1f049#t69",
+   "kind": "open_sample",
+   "cognition": "cog_e29763d13ddc",
+   "injected": false,
+   "used": false
+  }
+ ],
+ "byReason": {
+  "empty_objective": 6,
+  "recent_dup_no_new_material": 2,
+  "low_yield_daily_quota": 2
+ },
+ "byKindKept": {
+  "unexplained_failure": 57,
+  "open_sample": 26,
+  "note": 32,
+  "topic": 1,
+  "reflect": 11,
+  "repeated_failure": 1
+ }
+}

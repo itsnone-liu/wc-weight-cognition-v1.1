@@ -1,0 +1,132 @@
+{
+  "n": 216,
+  "wins": 45,
+  "winrate_by_distinct_ep_round0": {
+    "0": {
+      "seeds": 12,
+      "wins": 0,
+      "rate": 0.0
+    },
+    "1": {
+      "seeds": 2,
+      "wins": 0,
+      "rate": 0.0
+    },
+    "2-3": {
+      "seeds": 69,
+      "wins": 13,
+      "rate": 0.188
+    },
+    "4-6": {
+      "seeds": 109,
+      "wins": 26,
+      "rate": 0.239
+    },
+    "7+": {
+      "seeds": 24,
+      "wins": 6,
+      "rate": 0.25
+    }
+  },
+  "rule_stop_after_round0": [
+    {
+      "max_distinct_ep": 0,
+      "seeds_stopped": 12,
+      "calls_saved": 10,
+      "wins_lost": 0
+    },
+    {
+      "max_distinct_ep": 1,
+      "seeds_stopped": 14,
+      "calls_saved": 10,
+      "wins_lost": 0
+    },
+    {
+      "max_distinct_ep": 2,
+      "seeds_stopped": 31,
+      "calls_saved": 18,
+      "wins_lost": 2
+    },
+    {
+      "max_distinct_ep": 3,
+      "seeds_stopped": 83,
+      "calls_saved": 53,
+      "wins_lost": 13
+    },
+    {
+      "max_distinct_ep": 4,
+      "seeds_stopped": 120,
+      "calls_saved": 75,
+      "wins_lost": 19
+    },
+    {
+      "max_distinct_ep": 5,
+      "seeds_stopped": 166,
+      "calls_saved": 97,
+      "wins_lost": 32
+    },
+    {
+      "max_distinct_ep": 6,
+      "seeds_stopped": 192,
+      "calls_saved": 107,
+      "wins_lost": 39
+    },
+    {
+      "max_distinct_ep": 7,
+      "seeds_stopped": 204,
+      "calls_saved": 114,
+      "wins_lost": 41
+    },
+    {
+      "max_distinct_ep": 8,
+      "seeds_stopped": 208,
+      "calls_saved": 116,
+      "wins_lost": 41
+    }
+  ],
+  "by_kind_skip_round1": {
+    "repeated_failure": {
+      "seeds": 18,
+      "calls_saved": 8,
+      "wins_lost": 1
+    },
+    "unexplained_failure": {
+      "seeds": 83,
+      "calls_saved": 61,
+      "wins_lost": 11
+    },
+    "open_sample": {
+      "seeds": 67,
+      "calls_saved": 31,
+      "wins_lost": 16
+    },
+    "topic": {
+      "seeds": 14,
+      "calls_saved": 5,
+      "wins_lost": 0
+    },
+    "cross_project": {
+      "seeds": 2,
+      "calls_saved": 0,
+      "wins_lost": 0
+    },
+    "note": {
+      "seeds": 32,
+      "calls_saved": 16,
+      "wins_lost": 17
+    }
+  },
+  "research_vs_all_near_duplicate_jaccard": {
+    "n": 43,
+    "max": 0.538,
+    "avg": 0.181,
+    "ge_0.5": 2,
+    "ge_0.65": 0
+  },
+  "conclusion_round_dist": {
+    "2": 139,
+    "1": 115,
+    "0": 14
+  },
+  "note": "features 来自 trail.note（clip 到 800 字符），是真实工具文本的下界"
+}

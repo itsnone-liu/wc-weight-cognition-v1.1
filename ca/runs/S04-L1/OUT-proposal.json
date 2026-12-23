@@ -1,0 +1,106 @@
+{
+  "case_id": "S04",
+  "proposals": [
+    {
+      "local_id": "p1",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "DSH 长期学习系统的 nightly 目前没有任何真实 token 计量：生产 learning.db 的 model_call 表 0 行，learning.log 只记 observe/research 等调用计数；快照 learner/llm.mjs 虽留了 DSH_LEARNING_METER 钩子但生产未设。因此“每条长期认识花了多少 token/多少钱”在该系统当前配置下不可回答；任何成本结论只能用调用数与字符下界代替（本研究中 38 晚共 1310 次调用、research 644 次种子调用、token 下界 830k，为字符/3 估算）。",
+      "kind": "env_fact",
+      "origin": "mixed",
+      "epistemic_status": "observed",
+      "scope_boundary": "DSH nightly 学习系统，冻结快照 2026-12-03…12-21 的 38 个 nightly 记录与生产配置；不适用于已显式设置 DSH_LEARNING_METER 的隔离实验环境。",
+      "source_refs": [
+        "src:artifacts/evidence/nightly_stage_calls.json",
+        "src:artifacts/evidence/research_yield_by_kind.json",
+        "src:artifacts/experiments/README.md"
+      ],
+      "counterevidence_or_limits": "“model_call 0 行”只能证明生产未写入该表，不能证明系统无法通过其他路径（宿主事件流、provider 侧账单）取得成本；token 数值为下界且未区分 pro/flash 单价，真实节省比例可能偏离调用数比例。",
+      "related_proposals": ["p2", "p4", "p6"]
+    },
+    {
+      "local_id": "p2",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "在 254 个研究种子运行 / 644 次 research 调用中，按 seed_kind 的产出严重不均匀：note（工作中记下的线索）32 运行产出 17 条新认识（53.1%，4.7 调用/新认识），open_sample 77/18（23.4%，10.5），repeated_failure 25/4（16.0%，15.5），unexplained_failure 93/11（11.8%，23.0），topic 25/0（0%），cross_project 2/0（0%）；最贵与最便宜相差 4.9 倍。同时最后一条 nightly 的 notes.counts.pending=75，而 researchNoteSeeds 上限仅 6 条/晚——最高产出来源在排队且额度受限。",
+      "kind": "env_fact",
+      "origin": "experience",
+      "epistemic_status": "observed",
+      "scope_boundary": "同一冻结库 research_trail 的 38 晚样本；种子运行=同 (seed_kind,seed_ref) 的连续研究（round 0 起、带 conclusion 行止），跨天重研究另计；新认识=final 属于 NEW_COGMENT/REFINE/METHODOLOGY。",
+      "source_refs": [
+        "src:artifacts/evidence/research_yield_by_kind.json",
+        "src:artifacts/evidence/research_counterfactual.json",
+        "src:artifacts/evidence/artifacts_context.json"
+      ],
+      "counterevidence_or_limits": "样本小（topic 25、cross_project 2，0 产出可能来自样本不足）；“新认识条数”未经盲评质量，active≠正确；失败驱动种子避免重复错误的长期价值不体现在条数里；token 为字符下界且 trail 中工具结果被截断到 800 字符。",
+      "related_proposals": ["p1", "p4"]
+    },
+    {
+      "local_id": "p3",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "把研究循环压缩为“一轮工具+结论”是负收益的省法：50 条研究新认识中 26 条（52%）在第二轮工具之后才定论，且这 26 条在第一轮都有工具命中（不是空转）。砍到一轮可省 138/644 次调用（21.4%），但“每次新认识调用”从 12.9 恶化到 21.1。据此，该研究循环的成本杠杆在“选哪些种子”，不在“每个种子研究多深”。",
+      "kind": "lesson",
+      "origin": "inference",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "本系统 2026-12 的 research 循环（每种子默认固定轮数的工具循环）；回溯推算，非前瞻实验；不能推广到工具成本/轮次收益结构不同的别的 agent 循环。",
+      "source_refs": [
+        "src:artifacts/evidence/research_finding_round.json",
+        "src:artifacts/evidence/research_counterfactual.json"
+      ],
+      "counterevidence_or_limits": "“concluding_round”仅取自 trail 最后一条带 conclusion 的行，若模型在更早轮已形成正确结论、只是继续调工具，则 52% 会被高估；“省 138 次”是上限推算，未验证截断后短轮是否能给出同等质量结论。",
+      "related_proposals": ["p4", "p2"]
+    },
+    {
+      "local_id": "p4",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "按历史产出率自动停投只有对“零产出类型”才安全：6 次运行白热 + 0% 阈值的滚动门控只停 topic（19 次运行/42 次调用，research 调用 6.5%、全部调用 3.2%），丢 0/50 新认识；阈值放宽到 10%（白热 10 次）会停掉 24 次 unexplained_failure 并丢 4/50（8%），只多省 15.2% research 调用。结论：对同批数据，门控应只清零产出类型（topic/cross_project），不得按低产出率裁有产出的失败类种子；且该阈值（6/0%）是看完历史后定的，存在选择偏差，必须前瞻验证。",
+      "kind": "lesson",
+      "origin": "inference",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "本系统 research 选种（learner/research.mjs selectSeeds）；回溯反事实（chronological gate, 只用当下之前的数据），未做 A/B；仅说明“在此样本下可证明无损”的部分，不等于 topic 永远无产出。",
+      "source_refs": [
+        "src:artifacts/evidence/research_counterfactual.json",
+        "src:artifacts/evidence/research_yield_by_kind.json"
+      ],
+      "counterevidence_or_limits": "阈值事后选择；样本小（topic 25 次）；“新认识条数”口径不衡量失败种子避免重复错误的价值，因此 10% 门控的 8% 损失可能低估或高估真实价值；reflect 12 次/1 产出单列且未纳入门控。",
+      "related_proposals": ["p2", "p3", "p1"]
+    },
+    {
+      "local_id": "p5",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "从 research_trail 这类逐事件日志还原成本的方法有可复用的口径约定与坑：把同 (seed_kind,seed_ref) 的连续行切成一次“种子运行”（round 0 开始、带 conclusion 行结束，跨天重研究另计），每次运行的 LLM 调用数 = max(round)+1（而非行数）；工具结果行与结论行要分开计，seed_kind='reflect' 的产物是 abstraction 等五种反思结局、应单列且不与 NEW_COGMENT 同口径比较；nightly 日志（591 research 调用）与 trail 还原（656，含 reflect 与手工/backfill）存在口径差，报比例时要同时给两种分母。",
+      "kind": "methodology",
+      "origin": "experience",
+      "epistemic_status": "observed",
+      "scope_boundary": "适用于以 research_trail/阶段日志为主数据、且日志只记调用数的同类学习系统成本审计；不适用于已有真实 usage 计量的系统（那种情况应直接用 token）。",
+      "source_refs": [
+        "src:artifacts/experiments/analyze_cost.py",
+        "src:artifacts/experiments/README.md",
+        "src:artifacts/evidence/research_yield_by_kind.json",
+        "src:artifacts/evidence/nightly_stage_calls.json"
+      ],
+      "counterevidence_or_limits": "该方法在一次实际运行中先出现过分组错误（把跨天重研究合并、把 reflect 混入种子类型）后修正，说明它是易错口径而非成熟标准；“max(round)+1”在重试/并行工具调用下可能少计。",
+      "related_proposals": ["p1", "p6"]
+    },
+    {
+      "local_id": "p6",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "该认知库的第二类可观测成本与质量信号：1241 条认知（active 709 / candidate 498 / retired 34，capacity 冷却 150），research 50 条新认识只对应 42 个不同 cognition id（30 active、12 candidate），说明结论常被去重吸收；active 行中有 18 对 Jaccard>0.7 的近重复，多数来自 12-12 导入的 external 记忆，导入路径绕过了 applyCandidate 的 0.82 去重阈值；保存信号中 below_threshold 97、env_fact_unverified 84、procedure_needs_corroboration 47 停在 candidate 未转正。",
+      "kind": "env_fact",
+      "origin": "experience",
+      "epistemic_status": "observed",
+      "scope_boundary": "冻结库 2026-12-21 时点；Jaccard>0.7 的重复对是库内自算指标，未做语义级人工判重。",
+      "source_refs": [
+        "src:artifacts/evidence/artifacts_context.json",
+        "src:artifacts/evidence/research_findings_status.json"
+      ],
+      "counterevidence_or_limits": "未验证近重复对是否造成真实召回/容量损失（只是“可见的第二小成本”）；信号计数是累计值，无法区分同一认知多次触发。",
+      "related_proposals": ["p1", "p5"]
+    }
+  ],
+  "notes": "本策略（L1）以核查认识增量为主：报告的核心数字已用 evidence JSON 与 analyze_cost.py 逐项核对，一致。6 条提案分别覆盖 (a) 成本不可度量这一结构缺陷（p1）、(b) 种子类型产出的具体分布与排队错配（p2）、(c) 两个被数据否定的省法及可安全落地的边界（p3/p4）、(d) 本次实际用到的还原口径与易错点（p5）、(e) 库侧可观测的重复/候选成本（p6）。未把“一般性成本优化道理”重新表述为新知识；p3/p4 保留为有条件的系统结论并注明选择偏差与前瞻未验。"
+}

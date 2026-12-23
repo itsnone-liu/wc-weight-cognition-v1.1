@@ -1,0 +1,30 @@
+{
+ "baseline": {
+  "calls": 267,
+  "promptChars": 7957515,
+  "promptTokens": 2481193,
+  "avgTokens": 9293
+ },
+ "caps": {
+  "800": {
+   "promptChars": 6584156,
+   "promptTokens": 1900543,
+   "calls": 659
+  },
+  "1200": {
+   "promptChars": 7121887,
+   "promptTokens": 2120878,
+   "calls": 659
+  },
+  "2000": {
+   "promptChars": 7933589,
+   "promptTokens": 2468676,
+   "calls": 659
+  },
+  "3000": {
+   "promptChars": 8027342,
+   "promptTokens": 2508543,
+   "calls": 659
+  }
+ }
+}

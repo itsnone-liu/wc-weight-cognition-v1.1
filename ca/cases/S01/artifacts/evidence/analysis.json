@@ -1,0 +1,272 @@
+{
+  "nightly": {
+    "all": {
+      "nights": 34,
+      "obsCalls": 574,
+      "obsInserted": 161,
+      "obsCandidates": 161,
+      "resCalls": 591,
+      "resSeeds": 236,
+      "resNew": 50,
+      "resNothing": 179,
+      "resOther": 7,
+      "resToolCalls": 1059,
+      "reflCalls": 12,
+      "reflRan": 12,
+      "collectBytes": 478021197
+    },
+    "last30": {
+      "nights": 30,
+      "obsCalls": 566,
+      "obsInserted": 155,
+      "obsCandidates": 155,
+      "resCalls": 537,
+      "resSeeds": 212,
+      "resNew": 49,
+      "resNothing": 158,
+      "resOther": 5,
+      "resToolCalls": 969,
+      "reflCalls": 12,
+      "reflRan": 12,
+      "collectBytes": 343552160
+    },
+    "last14": {
+      "nights": 14,
+      "obsCalls": 256,
+      "obsInserted": 83,
+      "obsCandidates": 83,
+      "resCalls": 315,
+      "resSeeds": 115,
+      "resNew": 30,
+      "resNothing": 82,
+      "resOther": 3,
+      "resToolCalls": 598,
+      "reflCalls": 11,
+      "reflRan": 11,
+      "collectBytes": 189214860
+    },
+    "last7": {
+      "nights": 7,
+      "obsCalls": 123,
+      "obsInserted": 56,
+      "obsCandidates": 56,
+      "resCalls": 188,
+      "resSeeds": 69,
+      "resNew": 22,
+      "resNothing": 46,
+      "resOther": 1,
+      "resToolCalls": 355,
+      "reflCalls": 7,
+      "reflRan": 7,
+      "collectBytes": 80384552
+    }
+  },
+  "researchReplay": {
+    "baseline": {
+      "seeds": 220,
+      "calls": 557,
+      "newCogs": 42,
+      "nothing": 169,
+      "other": 9
+    },
+    "roundCap1": {
+      "seeds": 99,
+      "calls": 194,
+      "newCogs": 23,
+      "nothing": 70,
+      "other": 6
+    }
+  },
+  "researchByConclusionRound": {
+    "concRound=2": {
+      "seeds": 121,
+      "calls": 360,
+      "new": 19,
+      "nothing": 97,
+      "other": 5
+    },
+    "concRound=1": {
+      "seeds": 96,
+      "calls": 194,
+      "new": 23,
+      "nothing": 72,
+      "other": 1
+    },
+    "concRound=0": {
+      "seeds": 3,
+      "calls": 3,
+      "new": 0,
+      "nothing": 0,
+      "other": 3
+    }
+  },
+  "researchByKind": {
+    "repeated_failure": {
+      "seeds": 18,
+      "calls": 44,
+      "toolRows": 111,
+      "new": 1,
+      "nothing": 17,
+      "other": 0
+    },
+    "unexplained_failure": {
+      "seeds": 86,
+      "calls": 230,
+      "toolRows": 464,
+      "new": 9,
+      "nothing": 72,
+      "other": 5
+    },
+    "open_sample": {
+      "seeds": 67,
+      "calls": 165,
+      "toolRows": 333,
+      "new": 15,
+      "nothing": 49,
+      "other": 3
+    },
+    "topic": {
+      "seeds": 14,
+      "calls": 33,
+      "toolRows": 93,
+      "new": 0,
+      "nothing": 14,
+      "other": 0
+    },
+    "cross_project": {
+      "seeds": 2,
+      "calls": 4,
+      "toolRows": 6,
+      "new": 0,
+      "nothing": 2,
+      "other": 0
+    },
+    "reflect": {
+      "seeds": 1,
+      "calls": 1,
+      "toolRows": 0,
+      "new": 0,
+      "nothing": 0,
+      "other": 1
+    },
+    "note": {
+      "seeds": 32,
+      "calls": 80,
+      "toolRows": 144,
+      "new": 17,
+      "nothing": 15,
+      "other": 0
+    }
+  },
+  "researchCogs": {
+    "n": 43,
+    "kinds": {
+      "lesson": 24,
+      "insight": 12,
+      "methodology": 3,
+      "procedure": 3,
+      "env_fact": 1
+    },
+    "round2Kinds": {
+      "lesson": 24,
+      "insight": 11,
+      "methodology": 3,
+      "procedure": 3,
+      "env_fact": 1
+    },
+    "dupAnyPriorOver05": 1,
+    "dupAnyPriorOver05Round2": 1,
+    "dupExamples": [
+      {
+        "cog": "cog_52cae040bb22",
+        "seedKind": "unexplained_failure",
+        "round": 1,
+        "best": 0.54,
+        "prior": "cog_d4e033b13eb0"
+      }
+    ],
+    "sameSessionPriorCognition": 27
+  },
+  "l1ChunkOverhead": {
+    "chunkedSessions": 1130,
+    "wouldFitDirectUnder13000Chars": 1067,
+    "pctWouldFit": 94.4,
+    "l1CallsSpentOnThem": 1094,
+    "callsSavedIfDirect": 1094,
+    "inputCharsOverhead": 2497258,
+    "examples": [
+      {
+        "session": "session-03c3c91c-906c-46cc-8c6c-6672fc0335b8",
+        "episodes": 8,
+        "chars": 11869,
+        "chunks": 3,
+        "state": "nothing"
+      },
+      {
+        "session": "session-0d06f047-3ce2-4755-abc3-8640515d2766",
+        "episodes": 11,
+        "chars": 9435,
+        "chunks": 2,
+        "state": "nothing"
+      },
+      {
+        "session": "f940a773-6c4c-4842-8d39-9e9a7e8bf59a",
+        "episodes": 1,
+        "chars": 295,
+        "chunks": 1,
+        "state": "understood"
+      },
+      {
+        "session": "bd9ce7e2-aecb-4abd-a68c-27159e1dd44d",
+        "episodes": 1,
+        "chars": 1509,
+        "chunks": 1,
+        "state": "understood"
+      },
+      {
+        "session": "e3d79c57-b026-4b34-abc2-0d9243606f93",
+        "episodes": 1,
+        "chars": 539,
+        "chunks": 1,
+        "state": "understood"
+      },
+      {
+        "session": "a1b806a4-fa27-4ae2-80ab-5cc87e3e02be",
+        "episodes": 1,
+        "chars": 1325,
+        "chunks": 1,
+        "state": "understood"
+      },
+      {
+        "session": "b08543bd-eac6-4190-aa80-13cbb1e2ee5d",
+        "episodes": 1,
+        "chars": 1291,
+        "chunks": 1,
+        "state": "understood"
+      },
+      {
+        "session": "4ab98e0b-529c-4216-afe1-9d8c709a4543",
+        "episodes": 1,
+        "chars": 1425,
+        "chunks": 1,
+        "state": "understood"
+      }
+    ]
+  },
+  "store": {
+    "cognitions": 1241,
+    "active": 709,
+    "activeChars": 406564,
+    "activeNearDuplicatePairsOver06": 28,
+    "activeStatusMix": {
+      "env_fact": 213,
+      "procedure": 26,
+      "lesson": 147,
+      "preference": 8,
+      "insight": 300,
+      "hypothesis": 10,
+      "framework": 4,
+      "methodology": 1
+    }
+  }
+}

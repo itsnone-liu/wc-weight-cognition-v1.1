@@ -1,0 +1,25 @@
+{"seed":"session-6768a594-ae1a-43d9-8638-0a8cff86bbbe","actual":"NEW_COGMENT","calls":3,"go":true,"conf":0.72,"tokens":1265,"reason":"Seed contains a concrete, checkable finding: questionnaire-type theses lack data-consistency constraints and the auditor cannot detect them; reusable across majors."}
+{"seed":"session-ecd93098-94c0-4706-a762-abb931d1f049","actual":"NEW_COGMENT","calls":3,"go":false,"conf":0.72,"tokens":1243,"reason":"Status-check turn: progress report on a render batch, mostly transient run state; no durable, checkable claim beyond the text."}
+{"seed":"session-363ecd15-f50d-4262-82b4-faed641f3ef6","actual":"NEW_COGMENT","calls":3,"go":true,"conf":0.62,"tokens":985,"reason":"Concrete failure: model alias deepseek-v4.1-flash-1017 missing from dashscope-tokenplan provider config; checkable, likely recurring config-drift pattern."}
+{"seed":"session-a6e1bc76-bac8-4756-92b3-777df26f08ae","actual":"NEW_COGMENT","calls":3,"go":true,"conf":0.62,"tokens":1109,"reason":"Concrete failure: agent built ops-layer retry timers for a data-source outage instead of leaving recovery to the Alpha layer; durable boundary lesson."}
+{"seed":"session-59b302e1-5d5d-405d-a9dd-e53d6fbe21f2","actual":"NEW_COGMENT","calls":3,"go":true,"conf":0.6,"tokens":1006,"reason":"Concrete failure with diagnosed root causes (wrong config file, stale Feishu connection) and a restart fix — plausibly reusable ops lesson."}
+{"seed":"session-782aab7d-9a01-45de-9d80-9024037661d3","actual":"NEW_COGMENT","calls":2,"go":false,"conf":0.85,"tokens":473,"reason":"Transient missing-API-key config error; no durable, checkable claim to extract beyond the error text itself."}
+{"seed":"session-6768a594-ae1a-43d9-8638-0a8cff86bbbe","actual":"NOTHING","calls":3,"go":false,"conf":0.72,"tokens":1241,"reason":"Routine ops turn: SSH deploy, repo sync, backup/rollback instructions; no durable checkable claim or failure to generalize."}
+{"seed":"session-aa5d8287-8521-4bc8-abc1-a86fec89033d","actual":"NOTHING","calls":3,"go":false,"conf":0.9,"tokens":440,"reason":"Transient 429 rate-limit on a '继续' turn; no durable, checkable claim or reusable lesson beyond obvious throttling."}
+{"seed":"session-a74f16b7-f580-494c-b494-be701febc259","actual":"NOTHING","calls":3,"go":true,"conf":0.62,"tokens":1066,"reason":"Concrete root cause found (Tailscale UnattendedModePolicy absent → drops after reboot); durable, checkable ops lesson worth distilling."}
+{"seed":"session-189048b9-0579-48ab-9926-3f3110303d41","actual":"NOTHING","calls":3,"go":false,"conf":0.85,"tokens":1092,"reason":"Failure is a transient 429 rate-limit/quota exhaustion, not a durable checkable claim; the task content is routine ops config."}
+{"seed":"session-118e978a-81ab-4310-8163-21df4543c443","actual":"NOTHING","calls":3,"go":true,"conf":0.62,"tokens":1120,"reason":"Seed shows a concrete reusable failure: Chinese comments corrupted to '?' over the SSH/transfer chain, plus a config-key mismatch fix; checkable and durable."}
+{"seed":"session-53334760-88b7-4b99-980b-4c19327f4331","actual":"NOTHING","calls":3,"go":false,"conf":0.72,"tokens":1051,"reason":"Seed is a routine edit-failure on a test harness (old_string mismatch) plus a completed feature task; no durable, checkable claim to extract."}
+{
+ "triageTokens": 12091,
+ "avg": 1008,
+ "confusion": {
+  "truePositive": 4,
+  "falseNegative": 2,
+  "falsePositive": 2,
+  "trueNegative": 4
+ },
+ "agreement": 0.667,
+ "skippedCalls": 17,
+ "totalCalls": 35
+}

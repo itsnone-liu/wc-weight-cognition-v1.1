@@ -1,0 +1,9 @@
+{
+ "runs": 267,
+ "llmRounds": 659,
+ "toolCalls": 1151,
+ "toolTextCharsLower": 736915,
+ "seedBlockAvgChars": 1716,
+ "seedBlockSamples": 80,
+ "approxPromptCharsFirstRound": 3616
+}

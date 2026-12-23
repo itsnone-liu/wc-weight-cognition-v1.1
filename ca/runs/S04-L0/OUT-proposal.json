@@ -1,0 +1,58 @@
+{
+  "case_id": "S04",
+  "proposals": [
+    {
+      "local_id": "p1",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "DSH 学习系统的生产 nightly 没有真实 token 计量：生产 learning.db 的 model_call 表 0 行，learning.log 只记 observe.calls/research.calls 等调用计数；快照 learner/llm.mjs 只有在设置环境变量 DSH_LEARNING_METER 时才写 usage，而生产未设置。因此目前无法回答“每条长期认识花了多少 token”，只能从日志还原调用数。",
+      "kind": "env_fact",
+      "origin": "mixed",
+      "epistemic_status": "observed",
+      "scope_boundary": "DSH learning 生产实例（快照冻结于 12-03…12-21 的 38 个 nightly；正文字里 /root/.dsh-learning、/root/.dsh、/root/dsh-ws/dsh-learning）。只描述计量现状，不代表未来版本；检查方式：sqlite 查 model_call 行数、日志 grep 是否含 token、代码 grep DSH_LEARNING_METER。",
+      "source_refs": [
+        "src:artifacts/experiments/analyze_cost.py",
+        "src:artifacts/evidence/nightly_stage_calls.json",
+        "src:artifacts/experiments/README.md"
+      ],
+      "counterevidence_or_limits": "快照 llm.mjs 已内置 DSH_LEARNING_METER 钩子，说明计量能力存在但未启用；本结论来自对冻结库/日志与静态代码的读取，未在本会话重新查询实时生产库。",
+      "related_proposals": ["p2", "p3"]
+    },
+    {
+      "local_id": "p2",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "research 种子按来源的产出率相差 4.9 倍：note 32 次运行/17 新认识(53.1%、4.7 次调用每新认识)，open_sample 23.4%，repeated_failure 16.0%，unexplained_failure 11.8%(23.0 次)，topic 25 次运行 0 产出、cross_project 2 次 0 产出；总 254 运行/644 调用/50 新认识(12.9 次/条)。且 50 条新认识中 26 条在第二轮工具之后才定论，把所有种子砍成一轮工具会把成本/新认识从 12.9 恶化到 21.1；按 10 次白热/<10% 产出率门控会停掉 24 次 unexplained_failure 并丢 4/50 条新认识。",
+      "kind": "insight",
+      "origin": "inference",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "仅限于 38 个 nightly、254 个研究种子运行的冻结快照，按 research_trail 的 conclusion 计“新认识”，未做质量盲评；只支持“停投零产出类型(topic/cross_project)”，不支持按产出率砍失败类种子，也不支持砍研究轮次。",
+      "source_refs": [
+        "src:artifacts/evidence/research_yield_by_kind.json",
+        "src:artifacts/evidence/research_counterfactual.json",
+        "src:artifacts/evidence/research_finding_round.json",
+        "src:artifacts/evidence/research_findings_status.json"
+      ],
+      "counterevidence_or_limits": "样本小（topic 25 次、cross_project 2 次），门控阈值是看完历史后定的，有选择偏差；失败驱动种子的“避免重复错误”长期价值不在条数口径内；token 只是字符下界，未测真实费用；全部为回溯、无前瞻 A/B。",
+      "related_proposals": ["p1", "p3"]
+    },
+    {
+      "local_id": "p3",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "从 research_trail 统计种子成本/产出时必须按“连续种子运行”分组：一个运行从 round 0 起、到带 conclusion 的行为止，调用数取 max(round)+1；不能按 seed_ref 跨天合并（同一 seed_ref 可跨天重研究，须另计），也不能把 seed_kind='reflect' 混入（reflect 的产出词汇是 abstraction/correction/gap/reconstruct，仅 12 次调用/1 产出，单列且不受门控）。先用简单分组算出的产出率有误，需按此改口径重算。",
+      "kind": "procedure",
+      "origin": "experience",
+      "epistemic_status": "observed",
+      "scope_boundary": "适用于 DSH learning 的 research_trail 表与 output/experiments/analyze_cost.py 口径；若表结构或轮次语义变更需重校。",
+      "source_refs": [
+        "src:artifacts/experiments/analyze_cost.py",
+        "src:artifacts/experiments/README.md",
+        "src:artifacts/evidence/reflect_stage.json"
+      ],
+      "counterevidence_or_limits": "research_trail 一行不总对应一次 LLM 调用；工具调用行(tool 非空)与结论行(tool 空且 conclusion 非空)混存，按 max(round)+1 还原仍是近似，不反映失败重试或补快。",
+      "related_proposals": ["p1", "p2"]
+    }
+  ],
+  "notes": "从 S04 冻结材料提炼 3 条：一条关于“生产无 token 计量”的环境事实，一条种子产出率与两个被数据否掉的省法，一条 research_trail 的归属/分运行统计口径。所有数字与产物已对照 artifacts/evidence 下 JSON 核过；未新增前瞻实验结论。"
+}

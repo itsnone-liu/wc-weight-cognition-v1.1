@@ -1,0 +1,208 @@
+diff --git a/config.mjs b/config.mjs
+--- a/config.mjs
++++ b/config.mjs
+@@ -198,6 +198,15 @@
+   researchSeedsPerRun: int('DSH_LEARNING_RESEARCH_SEEDS', 6),
+   researchRounds: int('DSH_LEARNING_RESEARCH_ROUNDS', 2),
+   researchCallsPerSeed: int('DSH_LEARNING_RESEARCH_CALLS', 6),
++  // 研究循环准入闸（实验补丁，2026-12-22）：零成本规则挡在昂贵循环之前。
++  // DSH_LEARNING_TRIAGE=0 可整体关闭。
++  researchTriage: {
++    enabled: int('DSH_LEARNING_TRIAGE_ENABLED', 1) > 0,
++    windowDays: int('DSH_LEARNING_TRIAGE_WINDOW_DAYS', 14),
++    lowYieldPerDay: int('DSH_LEARNING_TRIAGE_LOW_YIELD_PER_DAY', 1),
++    lowYieldKinds: ['repeated_failure', 'topic', 'cross_project'],
++  },
++
+   researchEvidenceChars: int('DSH_LEARNING_RESEARCH_EVIDENCE', 6000),
+   researchOpenSampleRatio: int('DSH_LEARNING_RESEARCH_OPEN_PCT', 40),
+   // At least this many seeds per night must come from a project that is NOT the
+diff --git a/learner/research.mjs b/learner/research.mjs
+--- a/learner/research.mjs
++++ b/learner/research.mjs
+@@ -682,6 +682,54 @@
+ }
+ 
+ /**
++ * 研究循环的确定性准入闸（实验性补丁，默认开启）。
++ *
++ * 只花零成本、只依赖库里已有事实的三条规则，挡在昂贵的研究循环之前：
++ *   1. empty_objective —— seed 的 episode objective 为空/"?"，没有可研究的问题；
++ *   2. recent_duplicate —— 同一 seed 最近 N 天已有「得出结论」的记录，且其 session
++ *      没有更新的 episode（没有新证据，重跑只会得到同一个 NOTHING）；
++ *   3. low_yield_kind_quota —— 历史上零产出的 kind 每天最多放行 1 个，
++ *      保留探索，不做硬删。
++ * 反思（reflect）是日历调度的一等结果，不走 2/3。
++ *
++ * 被拦截的 seed 写一条 conclusion='triaged_out' 的 trail 行（不调模型），
++ * 这样 selectSeeds 的 14 天去重会自然跳过它，不会每晚重复占名额。
++ * @returns {{skip:boolean, reason?:string}}
++ */
++export function triageSeed(db, seed, {
++  now = Date.now(), windowDays = 14,
++  lowYieldKinds = ['repeated_failure', 'topic', 'cross_project'],
++  lowYieldPerDay = 1, extraUsedToday = 0,
++} = {}) {
++  if (seed.kind === 'reflect') return { skip: false };
++  if (seed.episode) {
++    const obj = String(seed.episode.objective ?? '').trim();
++    if (!obj || obj === '?') return { skip: true, reason: 'empty_objective' };
++    const prev = db.prepare(
++      `SELECT MAX(at) AS at FROM research_trail
++        WHERE seed_ref = ? AND conclusion IS NOT NULL AND conclusion != 'triaged_out'
++          AND at >= ? AND at <= ?`,
++    ).get(seed.ref, now - windowDays * 86_400_000, now);
++    if (prev?.at) {
++      const newer = db.prepare(
++        'SELECT COUNT(*) AS n FROM episode WHERE session_id = ? AND COALESCE(ended_at, started_at) > ?',
++      ).get(seed.episode.session_id, prev.at).n;
++      if (newer === 0) return { skip: true, reason: 'recent_duplicate_no_new_material' };
++    }
++  }
++  if (lowYieldKinds.includes(seed.kind)) {
++    const day = new Date(now).toISOString().slice(0, 10);
++    const used = db.prepare(
++      `SELECT COUNT(*) AS n FROM research_trail
++        WHERE seed_kind = ? AND date(at / 1000, 'unixepoch', 'start of day') = ?
++          AND conclusion IS NOT NULL AND conclusion != 'triaged_out' AND at <= ?`,
++    ).get(seed.kind, day, now).n;
++    if (used + extraUsedToday >= lowYieldPerDay) return { skip: true, reason: 'low_yield_kind_daily_quota' };
++  }
++  return { skip: false };
++}
++
++/**
+  * One studying session: pick seeds, research them, report.
+  * Nightly calls this with a small seed count; `cli/research.mjs` can run it on demand.
+  */
+@@ -699,6 +747,45 @@
+     seeds: seeds.length, openSamples: 0, noteSeeds: 0, calls: 0, toolCalls: 0,
+     conclusions: {}, errors: [], dryRun,
+   };
++  const triageConfig = config.researchTriage ?? {};
++  const triageOn = triageConfig.enabled !== false && process.env.DSH_LEARNING_TRIAGE !== '0';
++  if (triageOn) {
++    stats.triaged = { skipped: 0, reasons: {} };
++    const kept = [];
++    // 同一批 seed 里低产 kind 的额度要一起算：闸在整批选完之后统一跑，
++    // 不能只看库里截至上一晚的结论，否则一批 4 个 repeated_failure 会全部放行。
++    const pickedToday = new Map();
++    for (const seed of seeds) {
++      const lowYield = (triageConfig.lowYieldKinds ?? ['repeated_failure', 'topic', 'cross_project']).includes(seed.kind);
++      const dayKey = `${new Date().toISOString().slice(0, 10)}|${seed.kind}`;
++      const verdict = triageSeed(db, seed, {
++        windowDays: triageConfig.windowDays ?? 14,
++        lowYieldKinds: triageConfig.lowYieldKinds,
++        lowYieldPerDay: triageConfig.lowYieldPerDay ?? 1,
++        extraUsedToday: lowYield ? (pickedToday.get(dayKey) ?? 0) : 0,
++      });
++      if (!verdict.skip) {
++        kept.push(seed);
++        if (lowYield) pickedToday.set(dayKey, (pickedToday.get(dayKey) ?? 0) + 1);
++        continue;
++      }
++      stats.triaged.skipped += 1;
++      stats.triaged.reasons[verdict.reason] = (stats.triaged.reasons[verdict.reason] ?? 0) + 1;
++      log({ seed: seed.ref, kind: seed.kind, triaged: verdict.reason });
++      // 让 14 天去重认识它：写一条 triaged_out（不是结论，不调模型，不产生认知）
++      if (!dryRun) {
++        try {
++          recordTrail(db, {
++            seed_kind: seed.kind, seed_ref: seed.ref, round: 0,
++            conclusion: 'triaged_out', note: verdict.reason,
++          });
++        } catch { /* 记录失败不影响主流程 */ }
++      }
++    }
++    seeds.length = 0;
++    seeds.push(...kept);
++    stats.seeds = seeds.length;
++  }
+   for (const seed of seeds) {
+     if (seed.kind === 'open_sample') stats.openSamples += 1;
+     if (seed.kind === 'note') stats.noteSeeds += 1;
+diff --git a/tests/research-triage.test.mjs b/tests/research-triage.test.mjs
+--- a/tests/research-triage.test.mjs
++++ b/tests/research-triage.test.mjs
+@@ -0,0 +1,81 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { mkdtempSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import { openStore, upsertEpisode, recordTrail } from '../store/db.mjs';
++import { triageSeed, selectSeeds, runResearch } from '../learner/research.mjs';
++
++const mk = () => openStore(join(mkdtempSync(join(tmpdir(), 'dshl-triage-')), 'learning.db'));
++const ep = (n, { session = 'sA', outcome = 'ok', project = 'proj', objective = `objective ${n}`, digest = 'bash:aaa' } = {}) => ({
++  episode_id: `${session}#t${n}`, session_id: session, machine_id: 'm1', project,
++  started_at: Date.now() - 3_600_000 + n * 60_000,
++  ended_at: Date.now() - 3_600_000 + n * 60_000 + 1000,
++  objective, result: `result ${n}`,
++  attempts: JSON.stringify([{ seq: 1, name: 'bash', digest, args: 'ls', isError: outcome === 'failed' }]),
++  outcome, evidence_refs: JSON.stringify([{ session_id: session, seq: n }]), raw_bytes: 10,
++});
++
++test('triage: empty objective is skipped without a model call', () => {
++  const db = mk();
++  const d = ep(1, { objective: '?' });
++  upsertEpisode(db, d);
++  const seed = { kind: 'unexplained_failure', ref: d.episode_id, episode: d, weight: 1 };
++  assert.deepEqual(triageSeed(db, seed), { skip: true, reason: 'empty_objective' });
++});
++
++test('triage: a seed with a recent conclusion and no new episodes is skipped', () => {
++  const db = mk();
++  const d = ep(1);
++  upsertEpisode(db, d);
++  recordTrail(db, { seed_kind: 'unexplained_failure', seed_ref: d.episode_id, round: 2, conclusion: 'NOTHING' });
++  const seed = { kind: 'unexplained_failure', ref: d.episode_id, episode: d, weight: 1 };
++  assert.equal(triageSeed(db, seed).reason, 'recent_duplicate_no_new_material');
++});
++
++test('triage: a new episode in the same session re-opens the seed', () => {
++  const db = mk();
++  const d = ep(1);
++  upsertEpisode(db, d);
++  recordTrail(db, { seed_kind: 'unexplained_failure', seed_ref: d.episode_id, round: 2, conclusion: 'NOTHING' });
++  const later = ep(2);
++  later.started_at = Date.now();
++  later.ended_at = Date.now() + 1000;
++  upsertEpisode(db, later);
++  const seed = { kind: 'unexplained_failure', ref: d.episode_id, episode: d, weight: 1 };
++  assert.equal(triageSeed(db, seed).skip, false);
++});
++
++test('triage: low-yield kinds get one slot per day, first one passes', () => {
++  const db = mk();
++  const d1 = ep(1), d2 = ep(2);
++  upsertEpisode(db, d1); upsertEpisode(db, d2);
++  const s1 = { kind: 'topic', ref: 'topic-1', weight: 1 };
++  const s2 = { kind: 'topic', ref: 'topic-2', weight: 1 };
++  assert.equal(triageSeed(db, s1).skip, false);
++  recordTrail(db, { seed_kind: 'topic', seed_ref: 'topic-1', round: 2, conclusion: 'NOTHING' });
++  assert.equal(triageSeed(db, s2).reason, 'low_yield_kind_daily_quota');
++});
++
++test('triage: reflection seeds are never gated', () => {
++  const db = mk();
++  assert.equal(triageSeed(db, { kind: 'reflect', ref: 'periodic', weight: 1 }).skip, false);
++});
++
++test('runResearch: gated seeds are recorded as triaged_out and non-gated seeds are still researched', async () => {
++  const db = mk();
++  for (let i = 0; i < 3; i += 1) upsertEpisode(db, ep(i, { session: 'sA', objective: '?' }));
++  upsertEpisode(db, ep(9, { session: 'sB', objective: 'real question' }));
++  const cfg = {
++    llm: { maxPromptChars: 14_000, models: { research: 'strong-model' }, model: 'flash' },
++    researchRounds: 2, researchCallsPerSeed: 6, researchEvidenceChars: 6000,
++    researchSeedsPerRun: 4, researchOpenSampleRatio: 100, researchNoteSeeds: 0,
++    researchTriage: { enabled: true, windowDays: 14, lowYieldPerDay: 1, lowYieldKinds: [] },
++  };
++  let calls = 0;
++  const completeFn = async () => { calls += 1; return '{"conclude":{"type":"NOTHING"}}'; };
++  const stats = await runResearch(db, cfg, { seeds: 4, completeFn, openPercent: 100, noteSeeds: 0, foreignSeeds: 0, day: '2026-12-22' });
++  assert.ok(stats.triaged.skipped >= 1, 'empty-objective seeds must be gated');
++  assert.ok(calls > 0, 'the seed with a real question still reaches the model');
++  assert.ok(stats.triaged.skipped === 3, `expected 3 gated, got ${stats.triaged.skipped}`);
++});

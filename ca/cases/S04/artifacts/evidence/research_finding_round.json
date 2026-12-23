@@ -1,0 +1,7 @@
+{
+  "concluding_round_histogram": {
+    "1": 24,
+    "2": 26
+  },
+  "legend": "0 = concluded without any tool round (1 call); 1 = after one tool round (2 calls); 2 = after two tool rounds (3 calls)"
+}

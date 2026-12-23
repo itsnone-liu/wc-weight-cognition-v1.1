@@ -1,0 +1,40 @@
+[Object: null prototype] {
+  id: 'cog_c8ea131a22ed',
+  kind: 'lesson',
+  status: 'candidate',
+  confidence: 0.78,
+  injected_count: 0,
+  used_count: 0,
+  lifecycle: null,
+  c: 'In thesis-reviser2, MG_WORD_LIMITS in prompts did not enforce output length: the investigation found no corresponding va'
+}
+[Object: null prototype] {
+  id: 'cog_30ff47403a4d',
+  kind: 'insight',
+  status: 'active',
+  confidence: 0.78,
+  injected_count: 0,
+  used_count: 0,
+  lifecycle: null,
+  c: 'For child-memory-mcp, local protocol correctness, cloud tool registration, and device-to-memory operation are separate a'
+}
+[Object: null prototype] {
+  id: 'cog_e29763d13ddc',
+  kind: 'lesson',
+  status: 'active',
+  confidence: 0.8,
+  injected_count: 0,
+  used_count: 0,
+  lifecycle: null,
+  c: '在project 103的字幕重影修复产线中，静态门禁（static check）存在漏检：5-1段在门禁通过后被band像素复检揪出`footer`漏网函数，说明门禁的函数名/位置判别规则未能覆盖所有自绘字幕函数。band复检（像素级扫描'
+}
+[Object: null prototype] {
+  id: 'cog_4b2f048a8df4',
+  kind: 'lesson',
+  status: 'candidate',
+  confidence: 0.75,
+  injected_count: 0,
+  used_count: 0,
+  lifecycle: null,
+  c: '在AI-Teaching-Assistant项目的codegen阶段，当模型输出因达到token上限而被截断（产生不完整的HTML/代码）时，首选方案是给模型施加硬性的输出尺寸预算（如30KB），让模型在预算内自行完成完整输出，而不是事后用'
+}

@@ -1,0 +1,75 @@
+sessions 1546
+{
+  chunkChars: 6000,
+  totalCalls: 2492,
+  folds: 130,
+  totalWithFolds: 2622,
+  direct: 1454,
+  chunked: 92,
+  oversize: 0
+}
+{
+  chunkChars: 8000,
+  totalCalls: 2240,
+  folds: 70,
+  totalWithFolds: 2310,
+  direct: 1460,
+  chunked: 86,
+  oversize: 0
+}
+{
+  chunkChars: 10000,
+  totalCalls: 2091,
+  folds: 45,
+  totalWithFolds: 2136,
+  direct: 1469,
+  chunked: 77,
+  oversize: 0
+}
+{
+  chunkChars: 12000,
+  totalCalls: 1997,
+  folds: 34,
+  totalWithFolds: 2031,
+  direct: 1474,
+  chunked: 72,
+  oversize: 0
+}
+{
+  chunkChars: 16000,
+  totalCalls: 1872,
+  folds: 21,
+  totalWithFolds: 1893,
+  direct: 1484,
+  chunked: 62,
+  oversize: 0
+}
+chunk distribution @6000 {
+  direct: 1454,
+  c9: 3,
+  c13: 5,
+  c11: 3,
+  c29: 1,
+  c19: 1,
+  c5: 6,
+  c24: 1,
+  c3: 15,
+  c10: 3,
+  c6: 7,
+  c25: 1,
+  c20: 1,
+  c4: 3,
+  c7: 6,
+  c2: 19,
+  c16: 3,
+  c14: 3,
+  c12: 3,
+  c15: 1,
+  c41: 1,
+  c37: 1,
+  c44: 1,
+  c17: 1,
+  c34: 1,
+  c54: 1,
+  c97: 1
+}

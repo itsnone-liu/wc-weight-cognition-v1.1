@@ -1,0 +1,18 @@
+{
+  'research|methodology': { n: 3, inj: 0 },
+  'research|procedure': { n: 3, inj: 2 },
+  'research|lesson': { n: 18, inj: 1 },
+  'observe|env_fact': { n: 179, inj: 3 },
+  'observe|procedure': { n: 49, inj: 2 },
+  'observe|lesson': { n: 178, inj: 9 },
+  'observe|preference': { n: 4, inj: 0 },
+  'research|insight': { n: 8, inj: 1 },
+  'observe|insight': { n: 38, inj: 1 },
+  'observe|hypothesis': { n: 135, inj: 0 },
+  'observe|framework': { n: 5, inj: 2 },
+  'observe|methodology': { n: 1, inj: 1 },
+  'research|env_fact': { n: 1, inj: 0 }
+}
+recent research ids: 33 recent observe: 589
+injected>0 & last_injected_at null: 237
+injected>0 & last_injected_at not null: 180

@@ -1,0 +1,4 @@
+post-wiring injected distinct: 181 { observe: { n: 173, has: 3853 }, research: { n: 8, has: 20 } }
+injection events counted post-wiring (sum, upper bound}: { research: 20, observe: 3853 }
+legacy injected rows (last_injected null): 237 of which research: 0
+post-wiring rows created after Dec10 by source: { research: 4, observe: 159 }

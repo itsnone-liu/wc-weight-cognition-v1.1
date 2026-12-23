@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-22T16:36:39.657Z",
+  "method": "真实 research_trail × makeTools 重放；baseline = 现协议每轮重发全部证据；incremental = 每轮只发本轮新增证据（需模型自己记摘要，属上界）；cap6000 = prompt 硬截断到 6K 字符（会丢尾巴，不推荐）；token 估计 CJK 1/字+其它 0.25/字。",
+  "calls": 659,
+  "tokens": {
+    "baseline": 2481193,
+    "incremental": 2192483,
+    "cap6000": 2045181,
+    "incrAndCap": 2016632,
+    "calls": 659
+  },
+  "savingPct": {
+    "incremental": 0.116,
+    "cap6000": 0.176
+  },
+  "byKind": {
+    "repeated_failure": {
+      "baseline": 239685,
+      "incremental": 211763,
+      "calls": 62
+    },
+    "unexplained_failure": {
+      "baseline": 935106,
+      "incremental": 811918,
+      "calls": 253
+    },
+    "open_sample": {
+      "baseline": 781400,
+      "incremental": 699914,
+      "calls": 192
+    },
+    "topic": {
+      "baseline": 167661,
+      "incremental": 154713,
+      "calls": 56
+    },
+    "cross_project": {
+      "baseline": 13990,
+      "incremental": 13994,
+      "calls": 4
+    },
+    "reflect": {
+      "baseline": 19524,
+      "incremental": 19524,
+      "calls": 12
+    },
+    "note": {
+      "baseline": 323827,
+      "incremental": 280657,
+      "calls": 80
+    }
+  }
+}

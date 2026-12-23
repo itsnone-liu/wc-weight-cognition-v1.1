@@ -114,3 +114,11 @@ A 组均值：墙钟 2041s，步 77，入 155.5k，出 170.7k；B 组均值：27
 - 真实 API key 已打码（仅出现在一处作废 run 的事件日志里，已替换为 `sk-REDACTED`）；
 - 机器名/主机名 → `MACHINE-A/B/C`，内网 IP → `IP-REDACTED`，飞书 chat id → `oc_REDACTED`；
 - 冻结库/原始会话/临时 DB 不随仓（见上）。
+
+
+---
+
+## C-A 实验（CA-1）
+
+`ca/` 目录保存 C-A 实验的 CA-1 主实验结果（L0 现有学习提示 vs L1 增量认识提示，4 份材料 × 2 = 8 次），
+见 `ca/readout.md`。CA-2 / CA-3 未做。

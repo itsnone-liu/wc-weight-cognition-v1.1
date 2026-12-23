@@ -1,0 +1,29 @@
+{
+  "arm": "chunk6000-type0",
+  "chunkChars": 6000,
+  "calls": 7,
+  "sessions": 2,
+  "candidates": 6,
+  "inserted": 6,
+  "chunked": 2,
+  "notesUsed": 5,
+  "errors": [],
+  "after": {
+    "session-189048b9-0579-48ab-9926-3f3110303d41": {
+      "learned": {
+        "digest_mode": "chunked",
+        "learn_state": "understood",
+        "episodes_learned": 6
+      },
+      "episodes": 6
+    },
+    "session-655caab1-0727-402d-abe3-760155297667": {
+      "learned": {
+        "digest_mode": "chunked",
+        "learn_state": "understood",
+        "episodes_learned": 10
+      },
+      "episodes": 10
+    }
+  }
+}

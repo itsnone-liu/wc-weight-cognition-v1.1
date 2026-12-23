@@ -1,0 +1,493 @@
+{
+  "generatedAt": "2026-12-22T16:13:48.829Z",
+  "source": {
+    "db": "data/learning-frozen.db (2026-12-22 20:37 CST mirror)",
+    "log": "data/learning-frozen.log"
+  },
+  "events": {
+    "nightly": {
+      "runs": 38,
+      "ms": 7578301,
+      "observeCalls": 611,
+      "researchCalls": 591,
+      "researchSeeds": 236,
+      "inserted": 173,
+      "sessions": 747,
+      "reflectionRuns": 12,
+      "topics": 18,
+      "l1Notes": 257
+    },
+    "backfill": {
+      "runs": 15,
+      "ms": 4197655,
+      "observeCalls": 1623,
+      "researchCalls": 0,
+      "researchSeeds": 0,
+      "inserted": 230,
+      "sessions": 2346,
+      "reflectionRuns": 0,
+      "topics": 0,
+      "l1Notes": 503
+    },
+    "research": {
+      "runs": 6,
+      "ms": 325274,
+      "observeCalls": 59,
+      "researchCalls": 59,
+      "researchSeeds": 23,
+      "inserted": 0,
+      "sessions": 0,
+      "reflectionRuns": 0,
+      "topics": 0,
+      "l1Notes": 0
+    },
+    "topics": {
+      "runs": 2,
+      "ms": 130926,
+      "observeCalls": 0,
+      "researchCalls": 0,
+      "researchSeeds": 0,
+      "inserted": 0,
+      "sessions": 0,
+      "reflectionRuns": 0,
+      "topics": 0,
+      "l1Notes": 0
+    }
+  },
+  "nightlyRecent": {
+    "nights": 14,
+    "window": [
+      "2026-12-10T13:40:05.603Z",
+      "2026-12-21T20:46:08.809Z"
+    ],
+    "observeCalls": 256,
+    "researchCalls": 315,
+    "reflectionRuns": 11,
+    "totalMs": 4459371,
+    "researchShare": 0.541
+  },
+  "byKind": {
+    "repeated_failure": {
+      "runs": 25,
+      "calls": 62,
+      "toolCalls": 111,
+      "newcog": 1,
+      "concluded": 25,
+      "nothing": 20,
+      "emptyObjectiveRuns": 9,
+      "distinctCognitions": 1,
+      "injected": 0,
+      "used": 0,
+      "callsPerNewCognition": 62,
+      "callsPerInjected": null
+    },
+    "unexplained_failure": {
+      "runs": 93,
+      "calls": 253,
+      "toolCalls": 464,
+      "newcog": 9,
+      "concluded": 93,
+      "nothing": 76,
+      "emptyObjectiveRuns": 16,
+      "distinctCognitions": 9,
+      "injected": 3,
+      "used": 0,
+      "callsPerNewCognition": 28.1,
+      "callsPerInjected": 84.3
+    },
+    "open_sample": {
+      "runs": 78,
+      "calls": 192,
+      "toolCalls": 333,
+      "newcog": 15,
+      "concluded": 78,
+      "nothing": 55,
+      "emptyObjectiveRuns": 7,
+      "distinctCognitions": 15,
+      "injected": 4,
+      "used": 0,
+      "callsPerNewCognition": 12.8,
+      "callsPerInjected": 48
+    },
+    "topic": {
+      "runs": 25,
+      "calls": 56,
+      "toolCalls": 93,
+      "newcog": 0,
+      "concluded": 25,
+      "nothing": 24,
+      "emptyObjectiveRuns": 0,
+      "distinctCognitions": 0,
+      "injected": 0,
+      "used": 0,
+      "callsPerNewCognition": null,
+      "callsPerInjected": null
+    },
+    "cross_project": {
+      "runs": 2,
+      "calls": 4,
+      "toolCalls": 6,
+      "newcog": 0,
+      "concluded": 2,
+      "nothing": 2,
+      "emptyObjectiveRuns": 0,
+      "distinctCognitions": 0,
+      "injected": 0,
+      "used": 0,
+      "callsPerNewCognition": null,
+      "callsPerInjected": null
+    },
+    "reflect": {
+      "runs": 12,
+      "calls": 12,
+      "toolCalls": 0,
+      "newcog": 0,
+      "concluded": 12,
+      "nothing": 0,
+      "emptyObjectiveRuns": 0,
+      "distinctCognitions": 1,
+      "injected": 0,
+      "used": 0,
+      "callsPerNewCognition": null,
+      "callsPerInjected": null
+    },
+    "note": {
+      "runs": 32,
+      "calls": 80,
+      "toolCalls": 144,
+      "newcog": 17,
+      "concluded": 32,
+      "nothing": 15,
+      "emptyObjectiveRuns": 0,
+      "distinctCognitions": 17,
+      "injected": 1,
+      "used": 0,
+      "callsPerNewCognition": 4.7,
+      "callsPerInjected": 80
+    }
+  },
+  "downstream": {
+    "researchDistinct": 43,
+    "researchInjected": 8,
+    "researchUsed": 0,
+    "researchBeforeDec15": 20,
+    "researchBeforeDec15Injected": 8,
+    "researchBeforeDec15Used": 0,
+    "nonResearchDistinct": 1198,
+    "nonResearchInjected": 409,
+    "nonResearchUsed": 366
+  },
+  "policyResults": {
+    "baseline": {
+      "runs": 267,
+      "calls": 659,
+      "toolCalls": 1151,
+      "newcog": 42,
+      "concluded": 267,
+      "nothing": 192,
+      "emptyObjectiveRuns": 32,
+      "savedCalls": 0,
+      "droppedRuns": 0,
+      "lostNewCognitions": 0,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0,
+      "lost": []
+    },
+    "emptyObjectiveGate": {
+      "runs": 235,
+      "calls": 572,
+      "toolCalls": 991,
+      "newcog": 40,
+      "concluded": 235,
+      "nothing": 168,
+      "emptyObjectiveRuns": 0,
+      "savedCalls": 87,
+      "droppedRuns": 32,
+      "lostNewCognitions": 2,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0,
+      "lost": [
+        {
+          "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+          "kind": "repeated_failure",
+          "cognition": "cog_c8ea131a22ed",
+          "injected": false,
+          "used": false
+        },
+        {
+          "seed": "session-ecd93098-94c0-4706-a762-abb931d1f049#t69",
+          "kind": "open_sample",
+          "cognition": "cog_e29763d13ddc",
+          "injected": false,
+          "used": false
+        }
+      ]
+    },
+    "zeroYieldKindGate": {
+      "runs": 215,
+      "calls": 537,
+      "toolCalls": 941,
+      "newcog": 41,
+      "concluded": 215,
+      "nothing": 146,
+      "emptyObjectiveRuns": 23,
+      "savedCalls": 122,
+      "droppedRuns": 52,
+      "lostNewCognitions": 1,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0,
+      "lost": [
+        {
+          "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+          "kind": "repeated_failure",
+          "cognition": "cog_c8ea131a22ed",
+          "injected": false,
+          "used": false
+        }
+      ]
+    },
+    "recentDupGate": {
+      "runs": 221,
+      "calls": 563,
+      "toolCalls": 1011,
+      "newcog": 40,
+      "concluded": 221,
+      "nothing": 166,
+      "emptyObjectiveRuns": 21,
+      "savedCalls": 96,
+      "droppedRuns": 46,
+      "lostNewCognitions": 2,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0,
+      "lost": [
+        {
+          "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+          "kind": "repeated_failure",
+          "cognition": "cog_c8ea131a22ed",
+          "injected": false,
+          "used": false
+        },
+        {
+          "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t143",
+          "kind": "open_sample",
+          "cognition": "cog_30ff47403a4d",
+          "injected": false,
+          "used": false
+        }
+      ]
+    },
+    "combinedHard": {
+      "runs": 168,
+      "calls": 430,
+      "toolCalls": 775,
+      "newcog": 39,
+      "concluded": 168,
+      "nothing": 118,
+      "emptyObjectiveRuns": 0,
+      "savedCalls": 229,
+      "droppedRuns": 99,
+      "lostNewCognitions": 3,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0,
+      "lost": [
+        {
+          "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+          "kind": "repeated_failure",
+          "cognition": "cog_c8ea131a22ed",
+          "injected": false,
+          "used": false
+        },
+        {
+          "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t143",
+          "kind": "open_sample",
+          "cognition": "cog_30ff47403a4d",
+          "injected": false,
+          "used": false
+        },
+        {
+          "seed": "session-ecd93098-94c0-4706-a762-abb931d1f049#t69",
+          "kind": "open_sample",
+          "cognition": "cog_e29763d13ddc",
+          "injected": false,
+          "used": false
+        }
+      ]
+    },
+    "softQuota": {
+      "runs": 179,
+      "calls": 458,
+      "toolCalls": 826,
+      "newcog": 39,
+      "concluded": 179,
+      "nothing": 129,
+      "emptyObjectiveRuns": 0,
+      "savedCalls": 229,
+      "droppedRuns": 99,
+      "lostNewCognitions": 3,
+      "lostInjectedCognitions": 0,
+      "lostUsedCognitions": 0,
+      "lost": [
+        {
+          "seed": "session-6768a594-ae1a-43d9-8638-0a8cff86bbbe#t74",
+          "kind": "repeated_failure",
+          "cognition": "cog_c8ea131a22ed",
+          "injected": false,
+          "used": false
+        },
+        {
+          "seed": "session-cca1d4be-d536-4d05-bae7-21b2522306c9#t143",
+          "kind": "open_sample",
+          "cognition": "cog_30ff47403a4d",
+          "injected": false,
+          "used": false
+        },
+        {
+          "seed": "session-ecd93098-94c0-4706-a762-abb931d1f049#t69",
+          "kind": "open_sample",
+          "cognition": "cog_e29763d13ddc",
+          "injected": false,
+          "used": false
+        }
+      ]
+    }
+  },
+  "reflectionCadence": {
+    "actualRuns": 12,
+    "weeklyOnly": {
+      "minIntervalDays": 7,
+      "maxIntervalDays": 7,
+      "kept": 2,
+      "skipped": 10,
+      "keptOutcomes": {
+        "sufficient": 2
+      },
+      "skippedOutcomes": {
+        "sufficient": 9,
+        "abstraction": 1
+      },
+      "keptDates": [
+        "2026-12-09",
+        "2026-12-16"
+      ]
+    },
+    "min3max7": {
+      "minIntervalDays": 3,
+      "maxIntervalDays": 7,
+      "kept": 4,
+      "skipped": 8,
+      "keptOutcomes": {
+        "sufficient": 4
+      },
+      "skippedOutcomes": {
+        "sufficient": 7,
+        "abstraction": 1
+      },
+      "keptDates": [
+        "2026-12-09",
+        "2026-12-12",
+        "2026-12-16",
+        "2026-12-19"
+      ]
+    },
+    "min2max7": {
+      "minIntervalDays": 2,
+      "maxIntervalDays": 7,
+      "kept": 6,
+      "skipped": 6,
+      "keptOutcomes": {
+        "sufficient": 5,
+        "abstraction": 1
+      },
+      "skippedOutcomes": {
+        "sufficient": 6
+      },
+      "keptDates": [
+        "2026-12-09",
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-18",
+        "2026-12-21"
+      ]
+    },
+    "min4max7": {
+      "minIntervalDays": 4,
+      "maxIntervalDays": 7,
+      "kept": 3,
+      "skipped": 9,
+      "keptOutcomes": {
+        "sufficient": 2,
+        "abstraction": 1
+      },
+      "skippedOutcomes": {
+        "sufficient": 9
+      },
+      "keptDates": [
+        "2026-12-09",
+        "2026-12-13",
+        "2026-12-18"
+      ]
+    },
+    "actualOutcomes": {
+      "sufficient": 11,
+      "abstraction": 1
+    }
+  },
+  "observe": {
+    "sessions": 1546,
+    "byState": {
+      "nothing": 783,
+      "understood": 760,
+      "blocked": 3
+    },
+    "byMode": {
+      "direct": 414,
+      "chunked": 1130,
+      "blocked": 2
+    },
+    "understoodRate": 0.492,
+    "directSessions": 414,
+    "directUnderstood": 35,
+    "chunkedSessions": 1130,
+    "chunkedUnderstood": 725,
+    "noteCharsAvg": 2503,
+    "noteCharsMax": 4000,
+    "nightlyObserveCalls": 2234,
+    "nightlySessionsLearnedFromLog": 747,
+    "l1NoteCalls": 760,
+    "l1Share": 0.34,
+    "callsPerSession": 1.45,
+    "callsPerUnderstood": 2.94
+  },
+  "researchInput": {
+    "floorChars": 1618015,
+    "ceilingChars": 7787100,
+    "floorTokens": 889888,
+    "ceilingTokens": 4282905,
+    "perRunToolCallP95": 6,
+    "runsWithMoreThan3ToolCalls": 135
+  },
+  "waste": {
+    "runs": 267,
+    "ownSeedEpGet": 95,
+    "selfSessionDigest": 12,
+    "duplicateToolCalls": 7,
+    "emptyObjectiveRuns": 32,
+    "emptyObjectiveCalls": 87,
+    "emptyObjectiveNewCog": 2,
+    "runsRound2": 139,
+    "newcogAtRound2": 19
+  },
+  "models": {
+    "observe": "deepseek-v4.1-flash(-1214)",
+    "research": "deepseek-v4-pro",
+    "reflect": "deepseek-v4-pro"
+  },
+  "caveats": [
+    "research 的 calls 由 trail 的 round 重置切分估计（每轮一次模型调用），可能与日志 calls 有 ±5% 偏差。",
+    "输入字符下界 = 系统/种子固定 3300 + trail 中留存的工具结果（≤800 字/条）；上界 = 每个工具结果按 6000 字符上限。token 估算 = CJK 1/字 + 非 CJK 0.25/字。",
+    "冻结库是最终状态，不是历史快照；「当时没被注入」不等于「未来不会被注入」。下游 used=0 对研究来源尤其受时间滞后影响。",
+    "反事实过滤是「对这个运行集合做消融」，不是重新运行调度器；被省下的调用若拿去观察新 session，还会产生额外收益（未计入）。",
+    "日志没有逐次 token 记账（model_call 表为空；冻结快照里 llm.mjs 有 meter 但生产日志未启用）。"
+  ]
+}

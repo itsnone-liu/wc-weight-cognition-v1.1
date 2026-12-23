@@ -1,0 +1,67 @@
+{
+ "nightly": {
+  "n": 38,
+  "ms": 7578301,
+  "observe": 611,
+  "research": 591,
+  "seeds": 236,
+  "inserted": 173,
+  "reinforced": 0,
+  "sessions": 747,
+  "refl": 12,
+  "topics": 18,
+  "collectEps": 7283
+ },
+ "backfill": {
+  "n": 15,
+  "ms": 4197655,
+  "observe": 0,
+  "research": 0,
+  "seeds": 0,
+  "inserted": 0,
+  "reinforced": 0,
+  "sessions": 0,
+  "refl": 0,
+  "topics": 0,
+  "collectEps": 0
+ },
+ "research": {
+  "n": 6,
+  "ms": 325274,
+  "observe": 0,
+  "research": 0,
+  "seeds": 0,
+  "inserted": 4,
+  "reinforced": 0,
+  "sessions": 0,
+  "refl": 0,
+  "topics": 0,
+  "collectEps": 0
+ },
+ "topics": {
+  "n": 2,
+  "ms": 130926,
+  "observe": 0,
+  "research": 0,
+  "seeds": 0,
+  "inserted": 0,
+  "reinforced": 0,
+  "sessions": 0,
+  "refl": 0,
+  "topics": 0,
+  "collectEps": 0
+ }
+}
+TOTAL {
+  n: 61,
+  ms: 12232156,
+  observe: 611,
+  research: 591,
+  seeds: 236,
+  inserted: 177,
+  reinforced: 0,
+  sessions: 747,
+  refl: 12,
+  topics: 18,
+  collectEps: 7283
+}
