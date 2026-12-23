@@ -1,0 +1,58 @@
+{
+  "case_id": "S03",
+  "proposals": [
+    {
+      "local_id": "p1",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "dsh-learning 的认知收益信号当前不可用：12-22 冻结库中 used_count>0 的 366 行全部是 12-10 导入的 mig_ 行，effective_count 恒 0，model_call 表为空（meter() 只在设置 DSH_LEARNING_METER 时写入）。检查：查询 cognition 表 used_count>0 的 id 前缀与 model_call 行数；要采信调用成本需以 DSH_LEARNING_METER=<jsonl> 运行，要测收益需另接 markUsed。",
+      "kind": "env_fact",
+      "origin": "experience",
+      "epistemic_status": "observed",
+      "scope_boundary": "dsh-learning @7177596，2026-12-22 冻结库快照；若后续接通 markUsed / meter 写入则结论失效。",
+      "source_refs": [
+        "src:artifacts/evidence/usage-signal-validity.txt",
+        "src:artifacts/evidence/postwiring-injections.txt",
+        "src:artifacts/evidence/source-value-cohorts.txt"
+      ],
+      "counterevidence_or_limits": "injected_count 仍在更新（12-10 后有新增），可作弱代理；研究来源 43 条仅 8 条被注入、0 条 used，无法区分时间滞后与 archive 设计使然。",
+      "related_proposals": []
+    },
+    {
+      "local_id": "p2",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "确定性研究准入闸（空 objective / 14 天内重复且无新 episode / repeated_failure·topic·cross_project 每日合计≤1）在历史 267 次运行中拦 77 次，省 28.8% 调用（190/659）与 26.3% prompt token，仅丢 3 条 0 注入 0 使用的认知；但最近 14 天只拦 9/137、省 7.1% 调用。它主要是清历史积压，不能按 28.8% 估算稳态持续收益。",
+      "kind": "lesson",
+      "origin": "experience",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "dsh-learning @7177596 全部历史 research_trail 的无 LLM 重放；假设被拦运行不产生替代产出；近 14 天窗口受 12 月冷却/去重策略影响。",
+      "source_refs": [
+        "src:artifacts/evidence/replay-patched-triage-all.txt",
+        "src:artifacts/evidence/replay-patched-triage.txt",
+        "src:artifacts/evidence/gate-token-saving.txt"
+      ],
+      "counterevidence_or_limits": "被拦的 3 条认知是真实的（虽当时 0 注入 0 使用），不保证永远无用；重放用终态库，不等于逐日在线决策。",
+      "related_proposals": []
+    },
+    {
+      "local_id": "p3",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "研究者循环 659 轮、2.48M prompt token 中 44.2% 是每轮重发此前全部证据（O(R²)），固定 system 前缀占 42.5% 但端点 prompt cache 实测命中 83.6%（Pro 1280/1531 token）故只部分计费；每轮只发新增证据的重放反事实可省 11.6% token。成本优化应瞄准重复证据而非 system 提示，但增量协议未做活体 A/B。",
+      "kind": "insight",
+      "origin": "inference",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "dsh-learning 研究循环（平均 2.47 轮/seed、1.75 工具/轮）；token 由重放 prompt 字符估算（约 ±10%）；增量协议是反事实上界，需模型自行维护摘要。",
+      "source_refs": [
+        "src:artifacts/evidence/prompt-decomposition.txt",
+        "src:artifacts/evidence/prompt-protocol.txt",
+        "src:artifacts/evidence/cache-probe.txt",
+        "src:artifacts/evidence/pro-cache-probe.txt"
+      ],
+      "counterevidence_or_limits": "缓存收益随前缀稳定性和时段变化；「重复证据无法被前缀缓存覆盖」是从前缀结构推断，未逐调用实测；token 为估算而非账单。",
+      "related_proposals": []
+    }
+  ],
+  "notes": "从该研究记录中提取 3 条可复用的项目认识：计量信号失效、确定性准入闸只在清积压时有大收益、研究循环的主要可省成本是 O(R²) 证据重发而非 system 提示。LLM 单向分流（66.7% 一致、独立层不划算）与反思调度等次要结论未单列。"
+}

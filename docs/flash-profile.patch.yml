@@ -1,0 +1,21 @@
+# Flash 复验 overlay：生产学习模型 deepseek-v4.1-flash-1214 @ token-plan
+- id: llm-pi-ai
+  config:
+    providers:
+      exp-tokenplan:
+        apiKeyEnv: DASHSCOPE_TOKENPLAN_API_KEY
+        api: openai-completions
+        baseURL: https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+        models:
+          - id: deepseek-v4.1-flash-1214
+            contextWindow: 128000
+- id: agent-default-model
+  config:
+    provider: exp-tokenplan
+    model: deepseek-v4.1-flash-1214
+- id: a1-recall
+  disabled: true
+- id: cognition-note
+  disabled: true
+- id: reflection-opportunity
+  disabled: true
