@@ -73,6 +73,51 @@ L0 的"3 条"是原提示硬约束（at most 3 candidates per session），条�
 ## 6. 关键文件
 
 - `plan.md`、`manifest.json`、`prompts/`（L0/L1/common）、`cases/S01–S04/`（匿名材料包）
-- `runs/{S01..S04}-{L0,L1}/`（timing + OUT-*）；失败与重跑记录见本文件 §4
-- `evaluations/KEYLIST.md`（冻结关键认识清单）、`evaluations/per-pair/OUT-pair-S0x.md`（4 对盲评）
+- `runs/{S01..S04}-{L0,L1}/`（events、timing、OUT-*）；失败存档 `runs/*timeout-fail*`、`runs/_pre-cleaning-material/`
+- `evaluations/KEYLIST-frozen.md`、`evaluations/per-pair/S0x/OUT-pair.md`（4 对盲评）
 - `private/s-map.json`（S→原 run）、`private/x-map.json`（X→run）、私有组别映射
+
+---
+
+# 补充 1（CA-1 补充）：S03 解除 L0 容量限制（L0free）
+
+**问题**：CA-1 中 L1 的优势有多少来自"认识策略" vs 来自 L0 提示的硬限制（at most 3 candidates / ≤300 字符）？
+
+**做法**：同一 S03 材料、同一模型、同预算。把 L0 提示里两条限制去掉 → `prompts/L0-free.txt`：
+  "7. Emit as many candidates as the material genuinely supports (no fixed cap)"，
+  CAND 行内容不限 300 字符。其余规则/输出格式不变。
+一次运行 `S03-L0free`（188 s，12 条提案）。
+
+**盲评（同一评审口径，X-A=S03-L1 15 条 vs X-B=S03-L0free 12 条）**：
+- 覆盖（KEYLIST 12 项）：S03-L1 完整 10 / 部分 2；S03-L0free 完整 11 / 部分 1。**基本持平。**
+- 准确性：两者都有；S03-L1 的"44.2% 含首次投递 → 真重复 11.6%"重算仍在（B 没有）。
+- 冗余：L1 15 条略高；L0free 12 条冗余更低。
+- 结论：**解除容量限制后，L0 与 L1 的覆盖差距从 2 vs 11 缩小到 11 vs 10**。
+  ⇒ CA-1 中 L1 的"覆盖率大幅领先"主要来自容量约束被解除，**不能把 CA-1 的 81% vs 27% 归因为认识策略本身**；
+  认识策略的增量体现在质量/增量（口径修正、机制匹配分析等），而非覆盖条数。
+
+# 补充 2（CA-2）：跨研究认识融合（Q2）
+
+**材料**：同一份四份研究成果包（S01–S04 + KEYLIST），F0 = 现有反思/抽象提示（reflect.mjs REFLECTION_PROMPT），
+F1 = 增量认识提示 + 强调判断共同机制/条件/差异。各 1 次（gemini-4-neon）。
+
+| | F0 | F1 |
+|---|---:|---:|
+| common_cognitions | 8 | 15 |
+| conflicts_or_differences | 8 | 9 |
+| 墙钟 | 1098 s | 1230 s（首次 35min 超时，重试成功） |
+
+**盲评（独立评审，F-A vs F-B）**：X-B(F1) 更有增量——
+- 把 S03 头号结论「44.2% 是重发浪费」降级为「真正可避免的重复证据 ≤11.6%」（首投递必要）——对原材料结论的实质修正；
+- 发现 S03 内部不自洽（sim 口径 direct 1454/chunked 92 vs 已学 replay 414/1130），要求引用 −22.5%/−7% 前声明口径；
+- 区分「口径差 / 真冲突 / 互补」更细，保留 hypothesis/unverified 两档；
+- F0 的长处是给出一条可单独引用的判据（"阈值/上限一旦与真实进度脱钩 → 静默停摆或积压"），F1 无等价物。
+- 共同短板：都只是同一批数据的四次重算，不是独立复现；无前瞻 A/B；不可外推。
+
+**判定（CA-2，探索性）**：局部积极——F1 在「修正原有认识 / 发现冲突」上有实际增量，不是只换更抽象的标题。
+
+# 未做
+
+- CA-3（成果优先 vs 完整重学）未做。
+- 生产模型（flash）复验未做。
+- 无材料重建探针未做。

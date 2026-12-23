@@ -1,0 +1,362 @@
+{
+  "fusion_id": "F",
+  "common_cognitions": [
+    {
+      "local_id": "c1",
+      "claim": "研究回路的成本首先由协议形状决定，而不是由 seed 内容或模型能力决定：每个 seed 固定约 2.4–2.7 次模型调用（2 轮探索 + 强制结论），各 seed kind 的平均调用数几乎相同；因此研究总成本近似随 seed 数线性增长，真正可调的是 seed 选择、准入与协议形状，而不是在单个 seed 内简单少跑一轮。",
+      "kind": "insight",
+      "scope_boundary": "2026-12-03..21 冻结 nightly/research_trail；调用次数口径，不含真实 token 计量；不同研究的 run 切分不同（220/254/267），均值和分布只作结构性描述，不作精确合并。",
+      "source_refs": [
+        "S01:artifacts/evidence/research-replay.json → baseline/byConclusionRound",
+        "S01:report.md §4 表",
+        "S02:artifacts/artifacts/early-stop-signal.json → conclusion_round_dist",
+        "S03:report.md §1.3；S03:artifacts/evidence/research-prompts.json → runs/calls",
+        "S04:artifacts/evidence/research_yield_by_kind.json → by_kind.*.calls_per_run",
+        "S04:artifacts/evidence/research_finding_round.json → concluding_round_histogram"
+      ],
+      "evidence": "S01 220 seed/557 calls（2.53/seed）；S03 267 run/659 calls（2.47/run）；S04 254 run/644 calls（2.54/run），各 kind calls_per_run 2.00–2.72；S02 268 条结论中第 0 轮仅 14 条、第 1 轮 115、第 2 轮 139；S01 42 条 NEW 中 19 条在 round=2 才出现；S04 50 条 findings 中 26 条在第二轮工具后才定论。",
+      "counterevidence_or_limits": "『固定成本是纯浪费』不成立：S01 的 19/42 与 S04 的 26/50 新认识确实产生于后续轮次。S02 的『首轮 0 命中就停』只有 12–14 个 seed、0 胜，且 early-stop-signal 与 policy-simulation 的『0 命中』定义不一致（见 notes）。",
+      "epistemic_status": "supported_inference"
+    },
+    {
+      "local_id": "c2",
+      "claim": "『每轮把全部历史证据重发一遍』的机制真实存在，但 S02/S03 报出的 39%/44.2% 不是可避免的浪费份额。工具结果在某轮模型调用之后才产生，下一轮 prompt 第一次带上它；把『后续轮出现的所有上一轮证据』都算作 resent，会把必要的首次携带也算入。按 S03 自己的增量协议反事实，只有删除『早于上一轮』的旧证据才省 2,481,193→2,192,483 prompt token（11.6%），且该协议要求模型自己保留摘要；S02 的 39.4% 分母是全部已记录工具字符（含最后一轮从不进入 prompt 的证据），不是 prompt 占比。",
+      "kind": "insight",
+      "scope_boundary": "对 S02/S03 已有重放产物的重新解释，不是新实验；仍是 research_trail 重放、工具结果按 6000 字符截断；11.6% 只对 ≥3 轮运行有效（2 轮运行没有更早的可删证据），未做活体 A/B。",
+      "source_refs": [
+        "S02:artifacts/artifacts/frozen-analysis.json → evidence_resend_lower_bound",
+        "S02:artifacts/scripts/analyze_frozen.py（evidence resend 计算段）",
+        "S03:artifacts/evidence/prompt-decomposition.json → system/seed/instr/evidenceResend/total",
+        "S03:artifacts/evidence/prompt-protocol.json → savingPct.incremental",
+        "S03:artifacts/experiments/prompt-protocol-counterfactual.mjs"
+      ],
+      "evidence": "S03 prompt-decomposition 中 system 1,053,082 + seed 311,738 + instr 17,659 + evidenceResend 1,096,456 = total 2,478,935，已占 100%；evidenceNew 807,144 在 total 之外，是调用后产生、下一轮才进入 prompt 的证据。增量协议只对 round=2 的运行删除 round=0 的旧证据，节省 11.6%。S02 的 resent=Σ L×后续轮数（含首次出现），分母为全部工具字符。",
+      "counterevidence_or_limits": "没有活体证据证明 11.6% 可无损兑现；只发新证据可能丢上下文。S03 的缓存探针只测同一 system 前缀，未测长前缀下旧证据是否被缓存。该修正只否定『39–44% 全是纯浪费』，不否定 transcript 累积会使后轮 prompt 变长。",
+      "epistemic_status": "supported_inference"
+    },
+    {
+      "local_id": "c3",
+      "claim": "seed kind 是可观测的最强产出预测因子，且只有部分排序稳健：note 始终最好（32 个 seed 或运行 → 17 条新认识，约 4.7 次调用/条）；open_sample 稳定第二（约 10.5–12.8 次/条）；unexplained_failure 与 repeated_failure 都远低于前者；topic 与 cross_project 在全部材料中 0 产出。repeated_failure 与 unexplained_failure 谁更差并不稳定：S01/S02/S03 为 repeated 1 胜、unexplained 9–11 胜，S04 则为 repeated 4/25（16%）高于 unexplained 11/93（11.8%）。",
+      "kind": "insight",
+      "scope_boundary": "历史 38 晚冻结库；『new』是 NEW_COGMENT/REFINE/METHODOLOGY 或入库/去重后的计数，不等于长期价值；topic 仅 14–25 次、cross_project 仅 2 次，样本小；各研究 run 切分不同。",
+      "source_refs": [
+        "S01:artifacts/evidence/research-replay.json → byKind",
+        "S02:artifacts/artifacts/frozen-analysis.json → research_by_seed_kind",
+        "S03:artifacts/evidence/replay.json → byKind",
+        "S04:artifacts/evidence/research_yield_by_kind.json → by_kind"
+      ],
+      "evidence": "note：四份材料均为 32 个 seed/运行、17 条新认识、4.7 次/条；open_sample：15–18 条、10.5–12.8 次/条；unexplained：9–11 条、23.0–28.1 次/条；repeated：S01/S02/S03 为 1 条，S04 为 4 条；topic：25 次运行 0 条（S01 为 14 个 seed、0 条）；cross_project：2 次 0 条。",
+      "counterevidence_or_limits": "精确排序受 run 切分与 finding 定义影响（见 conflicts 第 3/4 条），不能用某一版的 repeated/unexplained 顺序做剪枝；『new』条数不是长期价值；尚未做前瞻或盲评。",
+      "epistemic_status": "observed"
+    },
+    {
+      "local_id": "c4",
+      "claim": "三类看似自然的省调用方案被历史数据否掉或大幅打折：(a) 把研究压成一轮工具+结论——S04 显示 26/50 条新认识在第二轮工具后才定论，砍掉可省 138/644 调用（21.4%），但每次新认识调用从 12.9 升到 21.1；S01 的 42 条 NEW 中 19 条在 round=2 才出现。(b) 独立加一层便宜模型预筛——S03 的 12-seed 影子实验一致率仅 66.7%（TP4/FN2/FP2/TN4），约 1008 token/seed，完整循环约 9.3K prompt token/seed；省下的 17/35 调用只换回约 3 倍分流成本。(c) 按历史产出率收紧非零产出 kind——S04 的 10% 阈值停 24 次 unexplained_failure、丢 4/50（8%）；S02 的 θ=0.04 省 23.8% 但丢 6/45（13%）。",
+      "kind": "insight",
+      "scope_boundary": "S01/S02/S04 的数字来自历史回放，S03 的 66.7% 来自 12 个种子的活体 Flash 影子实验（6 个真实 NEW + 6 个真实 NOTHING，有选择偏差）；『净恶化』是按 calls/new 或 findings 计数，不是按长期价值。",
+      "source_refs": [
+        "S01:artifacts/evidence/analysis.json → researchReplay.roundCap1；S01:report.md §4",
+        "S03:artifacts/evidence/triage-shadow.txt；S03:artifacts/evidence/triage-meter.jsonl",
+        "S04:artifacts/evidence/research_counterfactual.json → one_tool_round / yield_lt_10pct_warmup10",
+        "S02:artifacts/artifacts/token-model.json → policy_frontier"
+      ],
+      "evidence": "S04 one_tool_round：calls 644→506，findings 50→24，calls/finding 12.9→21.1；S01 roundCap1：42 NEW→23；S03 shadow：agreement 0.667，triageTokens 12,091，avg 1,008，skippedCalls 17/35；S04 10% 阈值：skipped_calls 98（research 的 15.2%）、skipped_findings 4（8%）；S02 θ=0.04：calls_saved 133（23.8%）、wins_lost 6（13%）。",
+      "counterevidence_or_limits": "若产品愿意用 8–13% 的新认识换取 15–24% 的研究调用，阈值裁剪可以是显式价值判断，不能一概称错；长期价值维度未测；S03 的 12-seed 样本小且按 6 NEW/6 NOTHING 选取。",
+      "epistemic_status": "supported_inference"
+    },
+    {
+      "local_id": "c5",
+      "claim": "价值闭环断裂是四份材料共同确认的系统事实：生产 model_call 表 0 行、DSH_LEARNING_METER 未启用；used_count 自 2026-12-10 停更且 366 行全为 12-10 导入的 mig_ 行；effective_count 恒 0。研究来源 43 条认知只有 8 条被注入（18.6%）、0 条 used，非研究来源 409/1198（34%）有注入。但注入信号受作用域构成与时间滞后混淆：research 从未产 user 级，而 user 级占注入 252/318=79.2%。因此『未注入/未使用』不能证明认知无用，也不能证明省下的调用无价值。",
+      "kind": "insight",
+      "scope_boundary": "2026-12-22 冻结终态，非逐日快照；research 43 条与 S04 的 50 条 finding/42 distinct 是不同口径；injected_count 含 12-10 前导入的 395 行；used_count 停更是写入路径问题，不等于无人使用。",
+      "source_refs": [
+        "S01:report.md §1 注、§5 第 3 条",
+        "S02:report.md §3.2 第 3 小点、§1 第 5 条",
+        "S03:artifacts/evidence/usage-signal-validity.txt；S03:artifacts/evidence/source-value-cohorts.txt",
+        "S04:report.md §1、§2.1"
+      ],
+      "evidence": "四份报告均记录 model_call 0 行；S03 usage-signal-validity：used_count>0 共 366 条、全部 mig_、创建于 12-10 之前；injected>0 创建于 12-10 后有 22 条；S02：research 8/43 注入，other 409/1198，research used 0；S02：research 从未产 user 级，user 级 252/318=79.2% 的注入；S03：research 43 条 active 31/injected 8，candidate 12/injected 0。",
+      "counterevidence_or_limits": "12-10 后仍有 22 条 injected>0，说明时间滞后；研究产出按设计多为 insight/methodology，只在模型点名时注入；作用域构成与质量的相对贡献未做分离实验。",
+      "epistemic_status": "observed"
+    },
+    {
+      "local_id": "c6",
+      "claim": "零成本确定性闸门在历史上能拿到两位数节省，但其收益主要是清历史积压，不是长期稳态收益；只有『零产出类型』被所有材料一致认为安全。S03 全历史闸门 77/267 运行被拦、调用 659→469（−28.8%）、token 2.47M→1.82M（−26.3%），只丢 3 条 0 注入 0 使用的新认知；同一闸门近 13 天只 9/137 拦下、−7.1% 调用（丢 1 条）。S04 只停 topic：19 运行/42 调用、−6.5% research 调用/−3.2% 总调用、0/50 损失；S02 零产出剪枝 topic：14 seed/32 调用/0 胜；S01 也建议暂停 topic。",
+      "kind": "insight",
+      "scope_boundary": "S03 的闸门是 empty_objective + 14 天重复且无新料 + 低产 kind 每日 1 个配额的组合，不是单纯的按 kind 剪枝；S04/S02 是另一套零产出滚动门控；都是历史回放，未跑 nightly。",
+      "source_refs": [
+        "S03:artifacts/evidence/replay-patched-triage-all.txt；S03:artifacts/evidence/triage-gate.txt",
+        "S04:artifacts/evidence/research_counterfactual.json → zero_yield_gate_warmup6",
+        "S02:artifacts/artifacts/frozen-analysis.json → policy_P1_drop_zero_yield_kinds",
+        "S01:report.md §4 第 3 条"
+      ],
+      "evidence": "S03 全历史：totalRuns 267、kept 190、gated 77、savedCalls 190、savedShare 0.288、gatedNewCognitions 3、gatedInjected 0；近窗：totalRuns 137、dropped 9、savedShare 0.071、droppedNew 1；S04 zero_yield_gate_warmup6：skipped_calls 42、skipped_findings 0、call_reduction_of_research 0.065；S02 policy_P1：seeds_removed 14、calls_removed 32、wins_lost 0。",
+      "counterevidence_or_limits": "被 S03 拦掉的 3 条是真实认知，只是当时未注入；topic 的 0/14–25 可能是样本不足；S03 近窗已降到 7.1%，说明上游冷却期修掉了大部分；闸门写 triaged_out 对 14 天冷却和『未来有新证据』语义的影响未完全产品确认。",
+      "epistemic_status": "supported_inference"
+    },
+    {
+      "local_id": "c7",
+      "claim": "observer 的 chunk 阈值与调用上限存在组合故障：`unitChunkChars=6000` 相对 prompt 上限过保守，chunked unit 占 65% 的 unit、73% 的 session，却占重建 observer 调用的约 93%（1538 中的 1433）；提高到 11000/12000 能显著减少 L1 调用并修掉部分 unit cap 卡死，但对 token 的节省远小于调用节省（L2 摘要才是 observer token 主力）。`unitMaxCalls=8` 在 42/52 集大 unit 上撞满后连续多晚 8 次调用零 watermark 推进，是从『安全阀』变成『学习停摆』的静默失败源；chunk=12000 时两个会话 14 次调用一次学完、unitCapped=0。",
+      "kind": "insight",
+      "scope_boundary": "S01 的 93% 是 observer 内部、302 个重建 unit（1546 sessions）的调用份额，不是全部 nightly 调用份额；阈值 6000→11000 的 −41% 调用 / −11.8% 字符是确定性重建，n=2 实测只验证了方向与无截断；S03 的 6000→12000 为 −22.5% 调用 / −7% token，且其 chunk-size-sim 的 6000 下 direct=1454/chunked=92 是『按当前配置重新规划所有 session』，而 replay.json/units.json 用的是已学 digest_mode（414/1130、410/1136），两套口径不同（见 conflicts 第 2 条）。",
+      "source_refs": [
+        "S01:artifacts/evidence/units.json → byMode/total",
+        "S01:artifacts/evidence/cost-model.json → chunkResults",
+        "S01:artifacts/experiment/observe-oversized.json；S01:resource-usage.md",
+        "S03:artifacts/evidence/chunk-size-tokens.txt；S03:artifacts/evidence/chunk-size-sim.txt",
+        "S03:artifacts/evidence/session-gate-analysis.txt；S03:artifacts/evidence/replay.json → observe"
+      ],
+      "evidence": "S01：chunked 197/302 units、1136/1546 sessions、1433/1538 calls；cost-model 6000→11000：calls 1668→984、chars 9,598,124→8,462,079、direct 105→150；n=2：calls 7→4、tokens 16,572→14,099、candidates 6→5，无 digest_truncated；oversized：14 calls、candidates 6、unitCapped 0、两个会话 understood。S03：6000→12000 calls 2622→2031、tokens 7,884,211→7,337,603；L1 占 observe 调用约 34%；direct understood 35/414（8.5%）vs chunked 725/1130（64.2%）。",
+      "counterevidence_or_limits": "S01 实测仅 2 个 session、单模型单端点，质量只能支撑『未明显变差』；S03 的 direct/chunked understood 差异被会话长度/信息量混淆，不能反推 chunk 化更好；chunk 变大可能丢细节；S03 的 chunk-size-sim 计数与 replay 不一致，引用 −22.5%/−7% 前需复核。",
+      "epistemic_status": "supported_inference"
+    },
+    {
+      "local_id": "c8",
+      "claim": "nightly 各阶段预算由固定 seed 数与独立上限决定，而不是由边际产出决定；这使成本在稳态从 observe 向 research 迁移：全期 observe 611 vs research 591，近 14 晚 256 vs 315，近 10 晚 176 vs 247（research 52%）。同时最高产 note 在排队：最后一条 nightly notes.pending=75（库中 79），而 researchNoteSeeds 上限仅 6 条/晚；note 历史产出率为 53%（4.7 次/条）。",
+      "kind": "insight",
+      "scope_boundary": "S01 的 30 晚是 observe 566 vs research 537（接近），S02 的 38 晚是 611 vs 591；『迁移』是窗口效应，不是同一晚的因果对比。pending 75（nightly 计数）与 79（库聚合）两种口径不可合并；note 的历史 53% 包含已选中的种子，不代表队列头部 pending 同样高。",
+      "source_refs": [
+        "S01:artifacts/evidence/analysis.json → nightly.last30",
+        "S02:report.md §1.1、§2",
+        "S03:artifacts/evidence/last14-accounting.txt；S03:artifacts/evidence/budget-split.txt",
+        "S04:artifacts/evidence/nightly_stage_calls.json；S04:artifacts/evidence/artifacts_context.json → notes"
+      ],
+      "evidence": "S01 last30：observe 566、research 537、plan 96、reflect 12；S02 all：observe 611、research 591、plan 96、reflect 12；S03 last14：observe 256、research 315、reflect 11，research share 0.541；S04 all：611/591/96/12，last10：176/247/40/10；S04 notes pending 79、nightly 75；S01 note 4.7 calls/new、backlog 79；S04 note 4.7 calls/new。",
+      "counterevidence_or_limits": "S01/S02 都反对在固定种子预算内扩大 note 额度（会挤掉其它 kind）；S03 的 budget-split 显示 38 晚中 18 晚 observe 撞到 20 次上限，budget 分配是历史配置事实，非因果证据；pending 数量不等于可行质量。",
+      "epistemic_status": "observed"
+    },
+    {
+      "local_id": "c9",
+      "claim": "在这段冻结窗口内，系统的产出分布和成本份额非平稳：12-10 外部记忆导入、12-13 单 unit 调用上限、12-18 note 额度自适应，以及 seed 构成变化，都在改变阶段的成本份额和 kind 产出；研究份额从 first24 的约 44% 升到 last14 的 54.1%，last10 为 52%。因此按整段 30 天数据算出的先验/阈值不足以直接用于默认调度，方案应使用在线先验（只用更早结束的 seed）、探索下限和样本不足不剪。",
+      "kind": "insight",
+      "scope_boundary": "非平稳性由 trail/日志中的配置变更日期和分段份额推断，不是受控对比；窗口内还可能有未记录的配置变化/外部负载变化；不能从分段差异直接估计因果。",
+      "source_refs": [
+        "S02:report.md §6 第 4 条、§4 P1",
+        "S03:artifacts/evidence/last14-accounting.txt → researchCallShare 0.541 vs first24 0.44",
+        "S04:artifacts/evidence/nightly_stage_calls.json → all/last10",
+        "S01:artifacts/evidence/analysis.json → nightly.last30"
+      ],
+      "evidence": "S02 报告记录 12-10/12-13/12-18 三个变更；S03 first24 research share 0.44→last14 0.541；S04 all research 45%→last10 52%；S02 30 天近窗里 repeated 4/25、topic 0/25 与全量 1/18、0/14 不同；S01 last30 与 all 34 晚的 observe/research 也不同。",
+      "counterevidence_or_limits": "分段差异可能包含季节性或外部负载；S03 的 first24/last14 窗口重叠；『在线先验』是设计结论，不是已证明的最优估计器；样本不足时仍可能误剪。",
+      "epistemic_status": "supported_inference"
+    },
+    {
+      "local_id": "c10",
+      "claim": "固定 system 前缀的成本被 prompt cache 大幅压低，而可变证据重发是否被缓存尚未被直接测量；因此 prompt token 份额不等于账单份额。S03 实测同一 6,381 字符 system 的第二次调用缓存命中 1,280/1,531（83.6%，Pro），flash 为 1,472/1,531；S01 的 observer meter 也显示大量 cachedTokens（如 2,304/2,312）。但 S03 的探针只测同一 system 连续调用，没有测长前缀下旧证据的缓存边界；所以『重发证据不在缓存、全额计费』仍是推断。",
+      "kind": "insight",
+      "scope_boundary": "单端点、单模型（deepseek-v4-pro / v4.1-flash）的探针；缓存命中要求前缀相同，且受 TTL/提供方策略影响；S01 的 chars/token=2.6、S03 的 CJK 估算、S02/S04 的 chars 下界都不是账单。",
+      "source_refs": [
+        "S03:artifacts/evidence/cache-probe.txt；S03:artifacts/evidence/pro-cache-probe.txt",
+        "S03:report.md §3.3",
+        "S01:artifacts/experiment/meter-chunk6000.jsonl；S01:resource-usage.md（cached tokens）",
+        "S02:artifacts/artifacts/token-model.json；S04:report.md §5 第 3 条"
+      ],
+      "evidence": "S03 pro 第二次 prompt_tokens 1,531、cached_tokens 1,280；flash 1,531/1,472；S03 报告称 42.5% 的 system token 份额在账单上约打两折；S01 meter 第一条 promptTokens 2,312、cachedTokens 2,304；S01 chars/token 2.6 只在 flash 端点测得。",
+      "counterevidence_or_limits": "缓存可能只覆盖固定前缀，不覆盖增长中的证据段；长上下文、不同端点/模型需重测；缓存命中不改变 output token 或 API 调用数的成本；不能据此把 token 份额直接当账单比例。",
+      "epistemic_status": "supported_inference"
+    },
+    {
+      "local_id": "c11",
+      "claim": "反思阶段必须与研究 seed 分开统计，并且『opportunity 触发』本身不应退回周间隔：冻结期内 reflect 有 12 次运行/12 次调用，11 次 sufficient、仅 1 次 abstraction（8.3%，12 次调用/条），每次材料约 21,961 字符；按 7 天间隔重放只保留 2/12，且会丢掉唯一的 abstraction。更合理的方向是把多个 opportunity 合并、每晚至多 1 次，保留触发及时性但去掉重复全量材料。",
+      "kind": "insight",
+      "scope_boundary": "S03 的 13 晚/12 次 reflect 与 S04 的 12 次运行一致；只有 1 次 abstraction，『周间隔会丢它』是结构性重放结论，不是统计显著；reflect 的 outcome 类型（abstraction/correction/gap/reconstruct）与 NEW_COGMENT 不同义。",
+      "source_refs": [
+        "S03:artifacts/evidence/reflection-cost.txt；S03:artifacts/evidence/reflect-size.txt",
+        "S03:artifacts/evidence/replay.json → reflectionCadence",
+        "S04:artifacts/evidence/reflect_stage.json；S04:report.md §2.1 注、§5",
+        "S01:artifacts/evidence/analysis.json → nightly.reflCalls"
+      ],
+      "evidence": "S03 reflection-cost：12 次 reflect、11 sufficient + 1 abstraction、opportunity→review delay avg 48.5h；reflect-size materialChars 21,961；weeklyOnly kept 2/skipped 10，skippedOutcomes 含 abstraction 1；S04 reflect_stage：runs 12、calls 12、new 1、yield 0.083；S01/S02 也记录 reflect 12 次/1 abstraction。",
+      "counterevidence_or_limits": "只有 1 个 abstraction 样本；没有活体 A/B 验证『合并 opportunity』的效果；反思的长期价值（是否改善后续行为）未测；简单退回周间隔在结构上会漏掉窗口内唯一产出，但是否值得为此维持高频仍未定。",
+      "epistemic_status": "supported_inference"
+    },
+    {
+      "local_id": "c12",
+      "claim": "研究回路是最大的单项调用（45–54%），但在库存中只占很小一部分：1241 条认知中 research 贡献 50 条 finding（对应 42 个 distinct cognition id），induction 950 条；因此只优化 research 的调用天花板约 45–54%，observe/其他阶段仍是另一半。按类型构成，研究产出 84% 是 insight/lesson（其它来源 51%），所以用『每调用产出数』跨通道排名可能系统性低估研究；其单位价值尚未测。",
+      "kind": "insight",
+      "scope_boundary": "『50 条 finding』与『42 个 distinct id』不可混用，也不是 50 条库存认知；active 只表示过闸，不等于正确或长期有用；84% vs 51% 是类型构成，不是价值比较；research/observe 的阶段占比随窗口变化（S01 30 晚接近 50/50，S03 last14 research 54%）。",
+      "source_refs": [
+        "S04:report.md §5 第 4 条；S04:artifacts/evidence/research_yield_by_kind.json → TOTAL",
+        "S02:report.md §6 第 3 条",
+        "S03:artifacts/evidence/source-value-cohorts.txt；S03:report.md §1.4"
+      ],
+      "evidence": "S04：research 50 findings/42 distinct、1241 库存中 research 50、induction 950；S04 报告称 45–52% 调用天花板；S02：43 条研究产出中 36 条（84%）为 insight/lesson vs 其它 51%；S03 source-value-cohorts：research 43 条中 active 31、injected 8；observe 1198 条中 injected 409。",
+      "counterevidence_or_limits": "研究的外溢价值（避免重复错误、跨项目抽象）可能不体现在库存条数和注入率；S02/S03 的注入率受作用域构成（research 不产 user 级）与时间滞后混淆；S04 的 50 与 S03 的 42—43 是不同计数口径。",
+      "epistemic_status": "supported_inference"
+    },
+    {
+      "local_id": "c13",
+      "claim": "认知库存在可见的第二类容量成本：1241 条（induction 950/external 291）中 active 709、candidate 498、retired 34；active 中 18 对 Jaccard>0.7 近重复，多来自 12-12 导入的 external 行，导入路径绕过 applyCandidate 的 0.82 去重阈值。它主要占容量和 ALREADY KNOWN 提示长度，不直接减少 LLM 调用。S01 另称近 289 条 induction cog 中 10% 与更早一条 bigram 相似度>0.5（含导入 20%），但该数字在本切片无落盘产物支持。",
+      "kind": "insight",
+      "scope_boundary": "S04 的 18 对来自报告 §2.3（不同相似度指标；Jaccard>0.7 与去重阈值 0.82 不是同一指标，未逐一验证）；S01 的 10% 为 unverified；两者不可互相印证或合并。容量成本是次要的，不应与调用成本相加。",
+      "source_refs": [
+        "S04:report.md §2.3；S04:artifacts/evidence/artifacts_context.json → cognition_status_origin/stage_saved_signals",
+        "S01:report.md §6 第 5 条；S01:change-summary.md「原判断变化」第 1 条"
+      ],
+      "evidence": "S04 artifacts_context：active 709、candidate 498、retired 34；origin 中 induction 950、external 291；报告 §2.3 给出 18 对 Jaccard>0.7、多数来自 12-12 external 导入、导入绕过 0.82 阈值；S01 报告 §6.5 给出 289 条/29 条/10%（无对应 artifact），并称合并重复不直接省 LLM 调用，只缩短 ALREADY KNOWN 和减少噪音。",
+      "counterevidence_or_limits": "S04 的 18 对未在 JSON 中逐对列出，阈值关系未逐一验证；S01 的 10% 无落盘产物；Jaccard 与 bigram 是不同指标；导入路径可能是有意保留外部记忆，不一定是 bug；容量成本未被量化成 token/调用。",
+      "epistemic_status": "supported_inference"
+    },
+    {
+      "local_id": "c14",
+      "claim": "对 seed 类型差异的一个候选机制是：note 是 Agent 在工作过程中自己标记的线索，注意力和材料已经先匹配过一次；repeated_failure 是按显著性回扫历史失败，本质是低信噪比的重搜。这解释了为什么『听起来最有深度』的失败种子反而不是好投资，但它是解释性假设，不是已验证因果。",
+      "kind": "hypothesis",
+      "scope_boundary": "DSH 的 seed 生成机制；没有独立实验；note 的一致性优势跨四份材料成立，但候选机制只来自 S02 报告 §2 末段；note 可能是 Agent 只记录显著/成功事件的选择偏差，不能排除反向因果。",
+      "source_refs": [
+        "S02:report.md §2 末段",
+        "S01:artifacts/evidence/research-replay.json → byKind.note",
+        "S03:artifacts/evidence/replay.json → byKind.note",
+        "S04:artifacts/evidence/research_yield_by_kind.json → by_kind.note"
+      ],
+      "evidence": "note 在四份材料中均为 32 个 seed/运行、17 条新认识、4.7 次/条，稳定高于 open_sample 与失败类；S02 报告以『注意力已匹配/先筛选过一次』解释 note 的优势，以『显著性回扫历史失败=低信噪比重搜』解释 repeated_failure；没有控制实验或内容标注来验证。",
+      "counterevidence_or_limits": "无独立实验；repeated/unexplained 的排序在 S04 反转；note 的选择机制可能只是 Agent 只对值得记录的线索写 note；不能把该机制直接迁移到其它系统的『自标记线索』而不测试。",
+      "epistemic_status": "hypothesis"
+    },
+    {
+      "local_id": "c15",
+      "claim": "『把搜索从模型循环里拿出来』有一个可量化的系统特有依据：用 seed objective 做一次 BM25 top-10 确定性检索，覆盖了历史 NEW_COGMENT 结论所引用的外部证据的 61%（69 条外部引用中 42 条命中；30 条有外部证据的结论中 21 条至少命中 1 条；0 条结论无 query 证据）。这支持把『多轮模型规划搜索』压成『一次预取 + 一次判断』；但它是回溯覆盖率，不证明新协议下模型仍会产出等价结论，且 39% 外部引用不在 top-10 内。",
+      "kind": "insight",
+      "scope_boundary": "S03 的 659 轮/267 run 重放，工具结果按 6000 字符截断；『外部证据』只统计结论实际引用的 episode/cognition 引用；top-10 是按 seed objective 检索的结果，不是可检索全集；无活体 A/B。",
+      "source_refs": [
+        "S03:artifacts/evidence/prefetch-coverage.txt",
+        "S03:report.md §二 杠杆2、§六 第 6 条",
+        "S03:artifacts/evidence/prompt-protocol.json → savingPct.incremental"
+      ],
+      "evidence": "prefetch-coverage.txt：conclusions 37、withExternalEvidence 30、externalRefs 69、top10Hit 42、top10HitAnyConclusion 21、noQueryEvidence 0，coverage 0.61。S03 建议把 seed 检索到的 top-10 episode + 相关 cognition + digest 一次拼进 prompt，让模型一次判断；与『每轮只发新增证据』（11.6% token 节省）可叠加，但后者要求模型自带摘要，属上界。",
+      "counterevidence_or_limits": "覆盖是回溯性『结论引用的证据是否出现在 top-10 中』，不是『top-10 是否足以让模型得出同一结论』；S03 明确未做活体验证（预算只够探针）；61% 意味着 39% 的外部引用无法由该检索覆盖，可能对需要跨会话语境/多跳搜索的种子失效；排序仅依据 BM25 可能偏表面关键词。",
+      "epistemic_status": "supported_inference"
+    }
+  ],
+  "conflicts_or_differences": [
+    {
+      "topic": "整体成本的第一来源：observer chunk 路径还是 research 回路",
+      "s01_view": "S01 以 302 个重建 unit（1546 sessions）为单位，197 个 chunked unit 占 65% unit/73% session、1538 次 observer 调用中的 1433 次（约 93%），因此把 observer chunk 路径称为第一成本源；其近 30 天日志表本身是 observe 566 vs research 537，二者接近。",
+      "s02_view": "按 38 次 nightly 日志：observe 611、research 591、plan 96、reflect 12；research 占 45.5%，认为研究回路是最大单项、是钱花错的地方。",
+      "s03_view": "最近 14 晚：research 315（54%）+ reflect 11（2%）> observe 256（44%），研究循环是最大项；同时明确 observer 的 token 大头是 L2，不是 L1。",
+      "s04_view": "38 晚 research 591（45%）与 observe 611（47%）接近；最近 10 晚 research 247（52%）已超过 observe 176（37%）。",
+      "resolution": "不是同一分母。S01 的 93% 是 observer 内部调用份额，且 1538 次是重放所有已学 unit 的估计（不是 30 晚日志的 566 次）；S02/S03/S04 是全部 nightly 调用的阶段份额。两者可同时成立：整体稳态先砍 research（Pro、45–54%），observer 内部先改 chunk 阈值（call 份额 93%）。不能把 93% 与 54% 并排比较，也不能用 S01 的重建数替换日志数。",
+      "source_refs": [
+        "S01:artifacts/evidence/units.json → total/byMode",
+        "S01:artifacts/evidence/analysis.json → nightly.last30",
+        "S02:artifacts/artifacts/frozen-analysis.json → log_accounting",
+        "S03:artifacts/evidence/last14-accounting.txt",
+        "S04:artifacts/evidence/nightly_stage_calls.json"
+      ]
+    },
+    {
+      "topic": "observer chunk 阈值的收益幅度与重建口径",
+      "s01_view": "6000→11000：重建 calls 1668→984（−41.0%）、输入字符 9.60M→8.46M（−11.8%）、direct unit 105→150；n=2 实测调用 7→4、token −15%、候选 6→5；chunk=12000 时两个卡死会话 14 次调用学完（unitCapped=0）。",
+      "s02_view": "S02 未独立测算 chunk 阈值；它把 observer 视为最便宜通道（3.53 次/条），研究才是重点。",
+      "s03_view": "6000→12000：observe calls 2622→2031（−22.5%），token 7.884M→7.338M（−7%）；L1 只占 observe 调用约 34%，token 主力是 L2；direct 组 understood 8.5% vs chunked 64.2% 被会话长度/信息量混淆，不能据此说 chunk 化更好。",
+      "s04_view": "S04 只把 observe 内部 chunk 成本列为未测项，未给阈值收益；其总量口径下 observe 最近 10 晚 176 次。",
+      "resolution": "方向和机制一致（提高阈值会减少 L1 调用、token 节省远小于调用节省、可消除部分 unit cap 卡死），但绝对数不可比较：阈值 11000 vs 12000、重建单位（grouped unit vs session sim）、是否含 L1 深度归约不同。S03 的 chunk-size-sim 在 6000 下 direct=1454/chunked=92，而同材料 replay.json 观测为 direct=414/chunked=1130、S01 为 410/1136；前者是『按当前配置重新规划所有 session』，后者是『已学 digest_mode』，两种口径不能互换（也可能是按 6000 重规划与历史配置/分组不同所致），因此 S03 的 −22.5%/−7% 是同一 sim 内 6000→12000 的差值、不能与 S01 的已学口径混用；引用前应说明口径。S01 的 −41% 是阈值 11000、已学 unit 重建的确定性上界估计，实测只有 2 个 session。",
+      "source_refs": [
+        "S01:artifacts/evidence/cost-model.json → chunkResults",
+        "S01:artifacts/experiment/observe-oversized.json；S01:resource-usage.md",
+        "S01:artifacts/evidence/units.json → byMode",
+        "S03:artifacts/evidence/chunk-size-tokens.txt；S03:artifacts/evidence/chunk-size-sim.txt",
+        "S03:artifacts/evidence/replay.json → observe/byMode；S03:artifacts/evidence/session-gate-analysis.txt"
+      ]
+    },
+    {
+      "topic": "repeated_failure 与 unexplained_failure 的产出排序",
+      "s01_view": "220 seeds：repeated_failure 18 seed/44 call/1 NEW（44 次/条），unexplained 86/230/9（25.6）；open 67/165/15，note 32/80/17。",
+      "s02_view": "220 seeds：repeated 18/1 胜、unexplained 86/11 胜（stored 9）；note 32/17、open 67/16、topic 14/0。",
+      "s03_view": "267 runs：repeated 25/62/1（62 次/条），unexplained 93/253/9（28.1）；note 32/80/17、open 78/192/15、topic 25/56/0、cross 2/4/0。",
+      "s04_view": "254 runs：repeated 25/62/4（16.0%、15.5 次/条）反而高于 unexplained 93/253/11（11.8%、23.0 次/条）；open 77/189/18、note 32/80/17、topic 25/56/0。",
+      "resolution": "同一冻结库，但 run 切分与 finding 定义不同：S04 按同一 seed_ref 的连续研究（round 0 起、带 conclusion 止）拆 run，且 new 统计 NEW_COGMENT/REFINE/METHODOLOGY 的 conclusion 行（50 条 findings 对应 42 个 distinct cognition）；S01/S02/S03 多为按 seed_ref 聚合、new 只计 NEW_COGMENT/去重后的认知（42–43 个）。因此 S04 得到 4 个 repeated 新认识、50 条 findings，S03 得到 1、42。不能合并，也不能用某一版的 repeated/unexplained 排序做剪枝；稳健结论只有 note 最好、open 第二、topic/cross 为 0。",
+      "source_refs": [
+        "S01:artifacts/evidence/research-replay.json → byKind",
+        "S02:artifacts/artifacts/frozen-analysis.json → research_by_seed_kind",
+        "S03:artifacts/evidence/replay.json → byKind",
+        "S04:artifacts/evidence/research_yield_by_kind.json → by_kind"
+      ]
+    },
+    {
+      "topic": "同一系统四套研究 seed 运行与 finding 计数口径",
+      "s01_view": "220 seeds / 557 calls / 42 new；按 seed_ref 聚合，byKind 中 reflect 1 个。",
+      "s02_view": "220 seeds / 558 calls / 45 wins / 42 stored（3 条 NEW 被证据闸门拦下）；按 seed_ref 聚合，reflect 1 个。",
+      "s03_view": "267 runs / 659 calls / 42 newcog / 43 distinct；按 round 重置切 run（splitRuns），12 个 reflect 也计入。",
+      "s04_view": "254 runs / 644 calls / 50 findings / 42 distinct；按连续 run（round 0 起、conclusion 止）拆分，12 个 reflect 单列。",
+      "resolution": "四套定义不同且都来自同一冻结库：S01/S02 用 seed_ref 聚合；S03 用 round 重置；S04 用连续 run 并单列 reflect。『new』也有区别：S04 统计 finding conclusion 行，S03 统计 newcog/distinct，S02 统计 win vs stored。后果是所有绝对计数和 kind 产出率都不可直接合并；跨研究只能使用方向性和各自分母内的比较。报告引用时应带上 run/窗口/分母。",
+      "source_refs": [
+        "S01:artifacts/evidence/research-replay.json → baseline",
+        "S02:artifacts/artifacts/frozen-analysis.json → research_totals；S02:artifacts/artifacts/policy-simulation.json → baseline",
+        "S03:artifacts/evidence/replay.json → policyResults.baseline",
+        "S04:report.md §2.1 注；S04:artifacts/evidence/research_yield_by_kind.json → run_count/trail_rows"
+      ]
+    },
+    {
+      "topic": "证据重发比例是否等于可避免浪费",
+      "s01_view": "S01 主要讨论 observer chunk，未直接给 research 证据重发比例；token 由 chars/2.6 估算。",
+      "s02_view": "以 trail 的 800 字符截断 note 为下界，算 tool_note_chars 736,891、出现在后续轮次的 resent 290,171（39.4%），称证据字符重复率至少 39%，是 O(k²) 机制浪费。",
+      "s03_view": "重放 659 轮得 evidenceResend=1,096,456/2,478,935=44.2%，称每轮重发历史证据是纯机制浪费；同时 incremental 协议只省 11.6%，decomposition 的 components 合计已 100%。",
+      "s04_view": "S04 未直接测证据重发；其 token 为字符下界（chars/3），没有 evidenceResend 项。",
+      "resolution": "这是本批最需要修订的一处计算口径。工具结果在调用之后产生，下一轮 prompt 的第一次携带是必要的；S02 的公式对每条证据乘『后续轮数』（含首次），分母又是全部已记录工具字符；S03 的 44.2% 是当前 prompt 中所有之前轮产生的证据（也含首次），而 total 已由 system+seed+instr+resend 构成 100%（evidenceNew 是调用后产生、尚未进入当前 prompt 的量）。S03 自己的增量反事实只删『早于上一轮』的证据，省 11.6%（且要求模型自带摘要），所以真正可避免的重复证据约 11.6% 以内，而不是 39–44%。这不是说 transcript 不累积、后轮不会变长，而是说『39–44% 纯浪费』应降级为『39–44% 的 prompt 是之前轮产生的证据，其中超过首次携带的冗余在该反事实下最多约 11.6%』。",
+      "source_refs": [
+        "S02:artifacts/artifacts/frozen-analysis.json → evidence_resend_lower_bound",
+        "S02:artifacts/scripts/analyze_frozen.py（resent 计算段）",
+        "S03:artifacts/evidence/prompt-decomposition.json",
+        "S03:artifacts/evidence/prompt-protocol.json → savingPct.incremental",
+        "S03:artifacts/experiments/prompt-protocol-counterfactual.mjs"
+      ]
+    },
+    {
+      "topic": "最高产 note 已积压：不应扩额还是应按边际产出重排预算",
+      "s01_view": "note 最高产（4.7 次/条），已按积压自适应到 6 条/晚，backlog 79 条；但『不必再扩』（§4 末），建议保留 note 最高优先级。",
+      "s02_view": "note 是产出最高通道，但『不要在夜间把 note 额度调大，那会挤掉其它』（§7.3）。",
+      "s03_view": "note 32 runs/17 new/4.7 次；未明确建议扩额；triage gate 只给低产 kind 每日 1 个配额，保留 note。",
+      "s04_view": "最后 nightly notes.pending=75（DB pending 79），researchNoteSeeds 上限仅 6 条/晚；这是『预算与边际产出最直接错配』，按边际产出重排种子额度是下一步最有潜力的两位数节省方向（需 A/B）。",
+      "resolution": "共享事实（note 最高产、积压、6/晚上限），分歧是『该不该扩额』。S01/S02 担心在固定种子预算内扩 note 会挤掉 open_sample/unexplained_failure，且 53% 是历史选择后的结果；S04 看的是总量预算的边际收益，认为应优先消费 pending note。缺一个关键证据：队首 pending note 的预期产出（积压不等于下一条同产），以及扩额是否真的从其它 kind 拿预算。需要前瞻 A/B 或影子排序；在取得之前，不能把『扩 note』当作已证实的省钱手段。",
+      "source_refs": [
+        "S01:report.md §4 第 3 条、§6 第 3 条",
+        "S02:report.md §7 第 3 条",
+        "S03:artifacts/evidence/backlog-and-kinds.txt",
+        "S04:report.md §2.1 末段、§6 第 3 条；S04:artifacts/evidence/artifacts_context.json → notes"
+      ]
+    },
+    {
+      "topic": "低产 kind 剪枝的安全边界与各闸门效果是否可比较",
+      "s01_view": "建议暂停/降权 topic（14 seed/33 call/0 NEW），repeated_failure 份额可让给 open_sample，但承认需一周 seed 配比 A/B。",
+      "s02_view": "在线收益调度 θ=0.03 省 3.4%、0 胜损失；θ=0.04 省 23.8%、丢 6/45（13%）；θ=0.08 省 68% 只留 51% 胜；硬停 topic+repeated 省 13.6%、丢 1/45（2.2%）。门槛是产品取舍，不是隐式默认。",
+      "s03_view": "组合闸门（空 objective/14 天重复无新料/低产 kind 每天 1 个）全历史省 28.8% 调用、26.3% token，丢 3 条 0 注入新认知；近 13 天只省 7.1%、丢 1 条；不能把历史清理当长期收益。",
+      "s04_view": "6 次白热/零产出只停 topic：19 运行/42 调用，省 research 6.5%、总调用 3.2%，0/50 损失；10% 阈值会停 24 次 unexplained_failure、丢 4/50（8%）；只适合清零产出类型。",
+      "resolution": "四种『剪枝』不是同一个策略：S02 的在线调度、S03 的组合闸门、S04 的零产出滚动门控、S01 的 topic 暂停，规则和分母不同，不能把 28.8%/13.6%/6.5%/3.4% 相加或排序。一致的部分只有：只停历史零产出类型风险低；一旦纳入有产出的 kind（即使只是 unexplained_failure）或提高阈值，就会丢真实新认知。S03 的全历史 28.8% 主要来自 empty_objective/重复/低产三类历史积压，近 14 天已衰减到 7.1%，所以它更适合当『防积压』而非『长期降本』。所有这些都是历史回放，需前瞻验证。",
+      "source_refs": [
+        "S01:report.md §4 第 3 条",
+        "S02:report.md §4/§6；S02:artifacts/artifacts/token-model.json → policy_frontier",
+        "S03:artifacts/evidence/replay-patched-triage-all.txt；S03:artifacts/evidence/triage-gate.txt",
+        "S04:artifacts/evidence/research_counterfactual.json"
+      ]
+    },
+    {
+      "topic": "reflect 是否计入研究 seed 产出",
+      "s01_view": "220 seeds 中 1 个 reflect，1 次调用 0 NEW；不影响 research 排序。",
+      "s02_view": "220 seeds 中 1 个 reflect，0 胜；报告未单列。",
+      "s03_view": "reflect 12 runs/12 calls/1 abstraction（8.3%），单独列在 byKind，但仍与研究一起出现在 267 runs；指出 reflect 结果类型不同于 NEW_COGMENT。",
+      "s04_view": "明确把 12 次 reflect 从 254 个研究种子运行中分离；说明 reflect 也写在 research_trail 的 seed_kind='reflect'，若混入会得出错误结论。",
+      "resolution": "reflect 应从研究 seed yield 中单列；它的产出类型不同，且 12 次中仅 1 次 abstraction。S01/S02 只多 1 行，不改变其结论，但未来应统一。",
+      "source_refs": [
+        "S01:artifacts/evidence/research-replay.json → byKind.reflect",
+        "S02:artifacts/artifacts/frozen-analysis.json → research_by_seed_kind.reflect",
+        "S03:artifacts/evidence/replay.json → byKind.reflect",
+        "S04:artifacts/evidence/reflect_stage.json；S04:report.md §2.1 注"
+      ]
+    },
+    {
+      "topic": "研究产出的注入率低是否等于低价值",
+      "s01_view": "effective_count=0；injected_count>0 仅 417 条；无法断言 recall/采用，所有价值都是代理。",
+      "s02_view": "research 43 条中 8 条被注入（18.6%），非 research 409/1198（34.1%），0 used；但 12-10 后 used_count 停更，不能据此说没人用；research 只产 project/machine 级、从未产 user 级，而 user 级占注入 252/318=79.2%，所以低注入率一部分是作用域构成而非质量。",
+      "s03_view": "43 条 research 8 条注入、0 used；non-research 1198 条 409 注入（34%）；研究产出按设计多为 insight/methodology，只在模型点名时注入；时间滞后会低估。",
+      "s04_view": "research 只贡献 1241 条库存中的 50 条（induction 950），只优化 research 的天花板有限（45–52% 调用）；50 条对应 42 个 distinct cognition，30 active/12 candidate，active≠正确。",
+      "resolution": "不能从现有注入率得出『研究低价值』。至少三个混淆：research 从不产 user 级（而 user 级是注入主力）、研究产出类型按设计较少被点名、12-10 后的时间滞后/used_count 停更；S02 还观察到研究产出 84% 是 insight/lesson vs 其它 51%，单位价值可能更高（未测）。所以可确认的是：research 占调用大头但只占库存 4% 左右，任何 research-only 优化有约 45–54% 的调用天花板；其长期价值仍是 unknown。",
+      "source_refs": [
+        "S01:report.md §5 第 3 条",
+        "S02:report.md §3.2；S02:artifacts/artifacts/frozen-analysis.json → cognition_use_research_vs_other",
+        "S03:artifacts/evidence/source-value-cohorts.txt；S03:report.md §1.4",
+        "S04:report.md §5 第 4 条"
+      ]
+    }
+  ],
+  "notes": "本次融合只读取 `input/` 下材料：4 份 report.md、change-summary.md、process.md、evidence-index.md，`input/KEYLIST.md`，以及 S01–S04 的关键 evidence JSON/TXT（S01 units/cost-model/research-replay/experiment；S02 frozen-analysis/policy-simulation/token-model/early-stop；S03 prompt-decomposition/prompt-protocol/replay/triage/usage/cache/reflection；S04 research_yield/counterfactual/nightly/context/reflect 等）。未重跑任何脚本或模型端点，未读工作目录之外的路径，未做外部检索。\n\n计数口径必须分开：S01/S02 为 220 个 seed（557/558 calls，42 new/45 wins），S03 为 267 runs/659 calls（42 newcog/43 distinct），S04 为 254 runs/644 calls（50 findings/42 distinct）；窗口上 S01/S02/S04 全期为 38 晚（S01 另给近 30 晚），S03 给最近 14 晚和 first24。S01 的 1538 次 observer 调用是所有已学 unit 的重建，30 晚日志只有 566 次；S01 的 93% 不能与 S02/S03/S04 的阶段份额直接比较。\n\n未解决或需复核的内部不一致：(1) S02 的 early-stop-signal 给出 12 个 seed/0 胜/省 10 次调用，而 policy-simulation 的 policy_A 给出 seeds=0、calls_saved=0，二者对『0 命中』的定义不同；在定义统一前不应把早停默认开启。(2) S03 的 chunk-size-sim 在 6000 下 direct=1454/chunked=92（按当前配置重规划所有 session），与同材料 replay.json 的 414/1130 和 S01 的 410/1136（已学 digest_mode）口径不同；S03 的 chunk −22.5%/−7% 只在同一 sim 内自洽，不能与 S01 的已学口径混用，引用时应说明口径。(3) S01 的『289 条中 10% bigram>0.5』在本切片无落盘产物；S04 的 18 对 Jaccard>0.7 主要来自报告，不能与 S01 的 10% 合并。(4) S02 的 used_count=366 行全部是 12-10 前 mig_ 导入；injected_count 含导入行（12-10 前 395 条），因此 19% 注入率可能被时间滞后/计数口径低估。(5) S03 的 prompt-decomposition 中 evidenceNew 不在 total 内，见 conflicts 第 5 条。\n\n证据层级：本批真正调用模型端点的实验很少——S01 的 observer 配对 29 次调用（n=2 个 session，另有 oversized 14 次）、S03 的 12 次 Flash 影子分流 + 5 次 cache 探针（另 1 次连通性）；其余全部是冻结库/日志的确定性重放。没有对 research 调度器、三合一 triage gate、增量证据、预取协议做活体 A/B。因此『安全』目前只到『历史重放安全 + 未被注入代理』，不等于因果上的长期价值无损。\n\n当前最受材料支持的顺序：(a) 先启用 token 计量/把 usage 写入 model_call，并修复 markUsed/injected 的真实使用信号（四份材料一致认为这是前提）；(b) 采用零成本、只针对零产出类型的准入/防积压措施，但把它定位为『历史清理 + 防积压』，预期稳态节省会明显小于全历史 28.8%，不要按 28.8% 做预算承诺；(c) observer chunk 6000→11000 可作为调用/延迟和卡死修复（S01 322/322 测试、n=2 实测），但 S03 提醒 token 收益小、质量证据弱、且 S03 的模拟基线需复核；(d) 不要在没有前瞻 A/B 前砍轮次、加独立 LLM 预筛、按阈值裁有产出的失败种子，或默认扩大 note 配额。\n\n仍开放的关键问题：research 的长期价值（注入率受作用域/设计/时间混淆）；队首 pending note 的真实产出与扩额是否挤占其它 kind；repeated vs unexplained 的稳定排序；更大 chunk 的质量（仅 n=2）；空 objective 的 562 个 episode（8.7%）中仍有 2 次产出新认知，闸门『全部跳过』是否过保守；triage_out 行对 14 天冷却/未来新证据的产品语义；unitMaxCalls=8 的预算感知跳过与现有测试语义的冲突。"
+}

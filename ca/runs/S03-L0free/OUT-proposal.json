@@ -1,0 +1,215 @@
+{
+  "case_id": "S03",
+  "proposals": [
+    {
+      "local_id": "p1",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "在 dsh-learning @ 7177596 的 2026-12-22 冻结数据上，稳态（12-10→12-21 共 14 晚）的模型成本重心在研究路径而非观察器：research 315 次 + reflect 11 次 deepseek-v4-pro 调用占全部 LLM 调用的 54%+2%，observe 为 256 次 deepseek-v4.1-flash；研究+反思重放 prompt 约 1.42M token，观察器估算约 1.46M token；这 14 晚产出 30 条 NEW_COGMENT，折合约 47K token/条新认知。降本第一刀应落在 learner/research.mjs 及其模型档位，而不是 session observer。核对：node output/experiments/replay-cost.mjs → evidence/replay.json 的 nightlyRecent / byKind 段。",
+      "kind": "insight",
+      "origin": "inference",
+      "epistemic_status": "observed",
+      "scope_boundary": "仅适用于 dsh-learning 该提交在 12-10 后 nightly 稳态窗口；早期 backfill 期（2234 次 observe 中 1623 次来自 backfill）和 CLI research 运行不适用。",
+      "source_refs": [
+        "src:artifacts/evidence/last14-accounting.txt",
+        "src:artifacts/evidence/steady-state-token-split.txt",
+        "src:artifacts/evidence/replay.json"
+      ],
+      "counterevidence_or_limits": "冻结库是终态聚合不是逐日快照，无法排除窗口内后段样本影响；research 调用数由 research_trail 的 round 重置切分估计（作者自述 ±5% 偏差）；token 是字符估算不是账单；30 条新认知里 0 条有 used_count，所以 47K/条不是「价值」成本。",
+      "related_proposals": ["p2", "p11"]
+    },
+    {
+      "local_id": "p2",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "dsh-learning 研究循环的 prompt 里每轮都把之前全部证据重新发送（O(R²)）：重放 267 次运行 / 659 轮模型调用（2,478,935 prompt token）得 evidenceResend=1,096,456（44.2%），固定 researcher system=1,053,082（42.5%），seed=311,738（12.6%），本轮新增证据=807,144（32.6%）；平均仅 2.47 轮/run、1.75 次工具调用/轮（P95 6 次/run）。避免方式：每轮只发本轮新增证据，或把搜证据改成一次确定性预取后只做一次判断。",
+      "kind": "lesson",
+      "origin": "inference",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "适用于 snapshot/learner/research.mjs 现有 makeTools maxChars=6000 的逐轮重发协议；适用于所有 seed kind。",
+      "source_refs": [
+        "src:artifacts/evidence/prompt-decomposition.txt",
+        "src:artifacts/evidence/prompt-protocol.txt",
+        "src:artifacts/evidence/research-prompts.txt"
+      ],
+      "counterevidence_or_limits": "分解各项是占同一总量的比例而非互斥切片（42.5+44.2+12.6+32.6≈132%），不能相加；只发增量在重放口径只省 11.6%（system 与 seed 固定，省不掉），且未做活体 A/B，模型能否自己记住前轮证据未知；同类小浪费还有 95/1151 次工具调用（8.3%）是 ep.get 取种子自身、12 次 sess.digest 取种子自身 session。",
+      "related_proposals": ["p1", "p3", "p12"]
+    },
+    {
+      "local_id": "p3",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "可直接复用的确定性研究准入闸已打好在 output/patches/research-triage.patch（改 config.mjs 与 learner/research.mjs，加 tests/research-triage.test.mjs）：runResearch() 选完种子后、首次模型调用前调用 triageSeed()，三条零成本规则——seed.episode.objective 为空或 '?'；同一 seed 14 天内已有非 triaged_out 结论且该 session 无新 episode；repeated_failure/topic/cross_project 每天合计最多 1 个（批内也计）；reflect 不走 2/3。被拦写 conclusion='triaged_out'（不调模型）以复用 14 天去重；DSH_LEARNING_TRIAGE_ENABLED=0 或 DSH_LEARNING_TRIAGE=0 关闭。按时间顺序重放全部 267 次运行：拦 77、调用 659→469（−28.8%）、token −26.3%，丢 3 条当时新产出的认知（全部 0 注入、0 使用）；近 14 天窗口只省 7.1%（9/137 运行、25/353 调用），因为 12 月冷却期已清掉大部分重复。",
+      "kind": "lesson",
+      "origin": "mixed",
+      "epistemic_status": "observed",
+      "scope_boundary": "适用于 dsh-learning 的 learner/research.mjs 选种之后、模型之前；历史积压场景价值最大，稳态收益小；只对 episode/note seed 生效，reflect 豁免。",
+      "source_refs": [
+        "src:artifacts/patches/research-triage.patch",
+        "src:artifacts/evidence/replay-patched-triage-all.txt",
+        "src:artifacts/evidence/replay-patched-triage.txt",
+        "src:artifacts/evidence/gate-token-saving.txt",
+        "src:artifacts/evidence/triage-gate.txt"
+      ],
+      "counterevidence_or_limits": "被拦的 3 条是真实新认知（cog_c8ea131a22ed、cog_30ff47403a4d、cog_e29763d13ddc），0 注入只说明当时没被用；补丁只在冻结库副本上重放、未进生产、未做活体 A/B；triaged_out 行会占用种子 14 天冷却（新 episode 可重开，有测试），其与 deferred 的语义差别需产品确认；作者自己也说该闸不能回答「研究循环值不值得」。",
+      "related_proposals": ["p2", "p4"]
+    },
+    {
+      "local_id": "p4",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "不要为研究循环加一个独立的 Flash 单调用预分流层：对 12 个近期非空 objective 种子（6 个真实 NEW_COGMENT + 6 个真实 NOTHING）做回溯实验，结论一致率仅 66.7%（TP4/FN2/FP2/TN4），分流成本 ≈1,008 token/seed，而完整循环 ≈9.3K prompt token/seed；拦掉的 17/35 调用只省回约 3 倍分流成本，且漏掉 2 个真产出。若要做，必须把「分流」和「一次判断」合并成同一个 call（模型看种子+预取证据直接给结论或放弃），不做两层。",
+      "kind": "lesson",
+      "origin": "inference",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "适用于 dsh-learning 研究种子（episode/note seed）的准入判断；样本仅 12 个种子、单一 Flash 模型与后端，不能外推到其他模型/提示。",
+      "source_refs": [
+        "src:artifacts/evidence/triage-shadow.txt",
+        "src:artifacts/evidence/triage-shadow.json",
+        "src:artifacts/evidence/research-prompts.txt"
+      ],
+      "counterevidence_or_limits": "样本小、single-shot 无迭代，置信阈值未经校准；实验只比较「与完整循环最终结论是否一致」，没测「分流拦对但当时没被注入的认知」；成本对标用的是重放 prompt token 估算。",
+      "related_proposals": ["p3", "p12"]
+    },
+    {
+      "local_id": "p5",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "dsh-learning 的产出价值信号是断的，度量成效只能用 injected_count 做代理：`used_count>0` 的 366 行全部 origin=induction 且 id 前缀 mig_（均为 12-10 外部导入，last_used_at 停在 1796862239995），created≥12-10 且 used>0 为 0；`effective_count` 全 0；研究来源认知 43 条中 8 条被注入、0 条被使用（observe 来源 1198 条中 409 条被注入、366 条 used）；较新的 cog_* 行有 injected_count>0（如 cog_f7a73a0ce5ea 8 次）但 used 仍 0。核对：SELECT origin, COUNT(*) FROM cognition WHERE used_count>0 GROUP BY origin。",
+      "kind": "env_fact",
+      "origin": "inference",
+      "epistemic_status": "observed",
+      "scope_boundary": "适用于 2026-12-22 冻结库的 cognition 表计数语义；是数据链路缺失（代码里未接 markUsed/effective 更新），不代表用户从未真正使用过这些认识。",
+      "source_refs": [
+        "src:artifacts/evidence/usage-signal-validity.txt",
+        "src:artifacts/evidence/source-value-cohorts.txt",
+        "src:artifacts/evidence/postwiring-injections.txt",
+        "src:artifacts/evidence/saved-status.txt"
+      ],
+      "counterevidence_or_limits": "冻结库为终态、injected_count 含 12-10 前后导入系统的计数，研究来源的 19% 被注入可能被时间滞后低估；「0 used」也可能只是调用方没写计数而非没用；另有 237 条 injected>0 但 last_injected_at 为 null。",
+      "related_proposals": ["p1", "p13"]
+    },
+    {
+      "local_id": "p6",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "该端点（deepseek-v4-pro / deepseek-v4.1-flash）的 prompt cache 对重复 system 前缀生效：同一 6,381 字符 researcher system 的第二次调用 cached_tokens=1280/1531（83.6%），Flash 探针第 2/3 次为 1472/1531；复现：node output/experiments/pro-cache-probe.mjs 与 prompt-cache-probe.mjs（需 DSH_LEARNING_METER 指定 meter 文件）。因此「固定 system 占研究 prompt 42.5%」在账单上远低于 42.5%，但每轮变长的证据重发不在缓存内，仍全额计费。",
+      "kind": "env_fact",
+      "origin": "inference",
+      "epistemic_status": "observed",
+      "scope_boundary": "只在这两个探针时段/两个模型档位实测过；缓存命中率依赖供应商实现、前缀长度与 TTL，不可假定恒定。",
+      "source_refs": [
+        "src:artifacts/evidence/pro-cache-probe.txt",
+        "src:artifacts/evidence/cache-probe.txt",
+        "src:artifacts/evidence/pro-cache-meter.jsonl"
+      ],
+      "counterevidence_or_limits": "每档只测 2–3 次调用；未验证多轮中「system+seed 前缀 + 变化的证据」的缓存边界；未拿到官方计费折扣规则，83.6% 命中不等于 83.6% 折扣。",
+      "related_proposals": ["p2", "p11"]
+    },
+    {
+      "local_id": "p7",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "研究种子按 kind 的边际产出一个数量级差距（267 次历史运行）：note 80 调用产出 17 条新认知（4.7 调用/条，1 条被注入）、open_sample 192/15（12.8，4 条注入）、unexplained_failure 253/9（28.1，3 条注入）、repeated_failure 62/1（62，0 注入）、topic 56/0、cross_project 4/0；而系统对所有 kind 用同一协议与配额。配额/倾斜应针对低产 kind（repeated_failure/topic/cross_project），并优先 note。",
+      "kind": "insight",
+      "origin": "inference",
+      "epistemic_status": "observed",
+      "scope_boundary": "历史全量（含 12-03 首日积压）；对 12-10 后近 14 天，note 仍是最高（32 运行 17 条新认知），但 unexplained_failure 的 59 运行 7 条新认知也比全量好，排序可能随数据漂移。",
+      "source_refs": [
+        "src:artifacts/evidence/replay.json",
+        "src:artifacts/evidence/dup-runs-by-date.txt",
+        "src:artifacts/evidence/backlog-and-kinds.txt"
+      ],
+      "counterevidence_or_limits": "「新认知」不等于被使用（全部 0 used）；topic/cross_project 样本小（25/2 次运行），可能是配额或冷却所致而非真的零产；kind 与项目/会话类型混杂。",
+      "related_proposals": ["p3", "p1"]
+    },
+    {
+      "local_id": "p8",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "把 session observer 的 L1 chunk 从 6000 调到 12000 只省 22.5% 调用、几乎不省 token：模拟 2622→2031 调用，但 token 7,884,211→7,337,603（−6.9%），因为 observe 的 token 由每个 session 一次的 L2（digest ≤9000 字符 + 2336 字符 system，1546 次调用不变）主导，变化的只是 L1（946→451）与 fold（130→34）。若要改 chunk 大小，理由应是降调用数/延迟；不要以省 token 为理由，且需观测 digest 是否被 prompt 上限截断。",
+      "kind": "lesson",
+      "origin": "inference",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "适用于 dsh-learning observe-session.mjs 的 chunked 路径与当前 1546 个 learning unit；direct（1 回合）路径不受影响。",
+      "source_refs": [
+        "src:artifacts/evidence/chunk-size-tokens.txt",
+        "src:artifacts/evidence/observe-token-estimate.txt",
+        "src:artifacts/evidence/size-accounting.json"
+      ],
+      "counterevidence_or_limits": "全部为确定性字符/token 估算而非真实 usage；direct 组会随 chunk 增大而增多（1454→1474），可能带入更多低信息量 thin session，影响质量；未验证 digest 截断率。",
+      "related_proposals": ["p9", "p11"]
+    },
+    {
+      "local_id": "p9",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "session 学习结果里 direct 与 chunked 的 understood 率差（35/414=8.5% vs 725/1130=64.2%）主要是会话长度/打包的混淆，不能当作「direct 模式更差」或效率指标：1-episode session 的 understood 率约 51%（1,390 个里 708），grouped direct 单元 343 个却覆盖 3,295 个 session（≈9.6 session/单元，多为 thin 打包），chunked 组多为长会话；组内看 direct 的 understood 率随 thress 条件变化（无工具无失败时 14/40=35%）。不要用 understood 率直接比较 digest 模式。",
+      "kind": "lesson",
+      "origin": "inference",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "适用于 2026-12-22 冻结库的 session learning 统计；grouped/single 与 direct/chunked 有强共线性。",
+      "source_refs": [
+        "src:artifacts/evidence/session-gate-analysis.txt",
+        "src:artifacts/evidence/direct-cohort.txt",
+        "src:artifacts/evidence/group-units.txt"
+      ],
+      "counterevidence_or_limits": "只是相关性重排，没有按会话长度做匹配或回归；learn_state 是模型自评；最近窗口（>=12-13）direct 提到 22%，显示时间也在变。",
+      "related_proposals": ["p8", "p10"]
+    },
+    {
+      "local_id": "p10",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "反思被 opportunity 触发后 13 晚跑了 12 次（11 次 sufficient、1 次 abstraction，材料 21,961 字符/次），但不应退回 7 天周间隔：把实际日程按 7 天窗口重放只保留 2 次，会跳掉窗口内唯一一条 abstraction（cog_fea9ff932acc，state-change-lag 模式）；按 3–7 天也只保留 4 次。正确方向是把多个 opportunity 合并成一次反思（合并材料）并限制每晚最多 1 次，保留触发及时性。",
+      "kind": "lesson",
+      "origin": "inference",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "适用于 dsh-learning 的 learnable opportunity → reflection 调度（2026-12 冻结日志）；样本 12 次反思、1 条 abstraction，统计功效低。",
+      "source_refs": [
+        "src:artifacts/evidence/reflection-cost.txt",
+        "src:artifacts/evidence/replay.json",
+        "src:artifacts/evidence/dups-since-dec10.txt"
+      ],
+      "counterevidence_or_limits": "「周间隔会丢 abstraction」只是该历史上的反事实重放，不是活体实验；12 次里 11 次 sufficient 也可能说明触发过频，但无法证明合并后仍能产出那条 abstraction；abstraction 0 注入、0 使用。",
+      "related_proposals": ["p3", "p5"]
+    },
+    {
+      "local_id": "p11",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "在这个仓库里量研究循环成本的可重复做法：冻结日志没有逐调用 usage（meter 只在运行前设 DSH_LEARNING_METER=<file>.jsonl 时才写），所以用 node output/experiments/replay-research-prompts.mjs 按 research_trail + 生产 makeTools maxChars=6000 重建每轮 prompt，再按「CJK 1 字≈1 token + 其它 0.25」估算；用端点实测校准（6,381 字符 researcher system 实测 1,531 token，估算 1,598，偏高 4.9%），所有 token 数只作 ±10% 的相对比较，不当账单。要真实 usage：DSH_LEARNING_METER=$PWD/output/evidence/x.jsonl node ...（triage-shadow / pro-cache-probe 即此法）。",
+      "kind": "procedure",
+      "origin": "experience",
+      "epistemic_status": "observed",
+      "scope_boundary": "适用于 dsh-learning 的 research_trail 重放与端点 usage 采集；字符→token 系数只对该后端模型校准过一次，换模型/tokenizer 需重校。",
+      "source_refs": [
+        "src:artifacts/evidence/research-prompts.txt",
+        "src:artifacts/evidence/prompt-composition.txt",
+        "src:artifacts/evidence/pro-cache-probe.txt",
+        "src:artifacts/evidence/cache-meter.jsonl",
+        "src:artifacts/evidence/triage-meter.jsonl"
+      ],
+      "counterevidence_or_limits": "重放依赖 research_trail 留存的工具结果（可能被截断），与真实 prompt 有偏差；校准只覆盖系统提示一个点，长证据段的 CJK 比例不同；未验证 meter 是否覆盖所有调用路径。",
+      "related_proposals": ["p1", "p2", "p6"]
+    },
+    {
+      "local_id": "p12",
+      "action": "CREATE",
+      "target_existing_ids": [],
+      "claim": "「确定性预取替代模型规划搜索」的反事实证据：37 条有结论的 NEW_COGMENT 中 30 条带外部证据，69 条外部证据引用里有 42 条（61%）落在「以 seed objective 做一次 BM25 top-10」的结果内，21/30 条结论至少命中一条。这说明预取可能覆盖大部分外部证据需求，但只是覆盖率的反事实，没有证明同一批种子下模型产出等价；落地前须在切片 V 上做活体 A/B。",
+      "kind": "insight",
+      "origin": "inference",
+      "epistemic_status": "supported_inference",
+      "scope_boundary": "仅对 2026-12 冻结库里带外部证据的 NEW_COGMENT 结论；只测 top-10 与原文引用集合的重叠，未测无引用结论的质量。",
+      "source_refs": [
+        "src:artifacts/evidence/prefetch-coverage.txt",
+        "src:artifacts/evidence/evidence-provenance.txt",
+        "src:artifacts/evidence/prompt-protocol.txt"
+      ],
+      "counterevidence_or_limits": "61% 不是 100%，其余 39% 引用需要多轮工具探索；引用匹配不等于信息充分；没有活体 A/B，协议改造未实现。",
+      "related_proposals": ["p2", "p4"]
+    }
+  ],
+  "notes": "本案例是一项关于 dsh-learning 长期学习成本结构的完成研究（冻结库 2026-12-22、267 次研究运行、659 轮重放）。值得沉淀的是：成本重心与可省结构（p1/p2/p11）、已验证的确定性准入闸与其边界（p3）、不值得做的 LLM 分流（p4）、价值信号缺口（p5）、端点缓存事实（p6）、按 kind 的产出差异（p7）、chunk 与 direct 模式的两个反直觉点（p8/p9）、反思调度反事实（p10）、预取覆盖率证据（p12）。所有结论都是冻结数据上的重放/反事实，没有活体 A/B；3 条被闸掉的新认知是真实产出，已在 p3 的 counterevidence 中保留。未把只对当时版本成立的补丁细节或一次性数字写成独立候选。"
+}
