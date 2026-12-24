@@ -78,7 +78,16 @@ agent 工作区 `smoke/workspace/` 里放了一份**工作中学习原则**的 A
   原 `cognition_note` / 召回不受影响。
 - 没有生产库迁移，没有删除，没有改 Alpha 配置。
 
-## 4. 未解决 / 待办
+## 4. 一处需如实说明的生产库副作用
+
+全量单测时 `tests/recall-ab.test.mjs` 有一个**原有**用例：它用 `scripts/recall-ab.mjs` 在
+`config.dbPath`（即生产 `/root/.dsh-learning/learning.db`）上跑四臂对照。旧代码本来就读取生产库
+（只读语义）；新代码 `openStore` 跑到 `digest_note_cache` 的 `CREATE TABLE IF NOT EXISTS` ⇒
+**生产库被建了一张空表**（0 行；cognition / episode / note / sessions_learned 计数不变）。
+影响：无行为变化；回退到 main 代码时该表被忽略（不被读写）。
+教训：以后在 F1 分支上跑单测要设 `DSH_LEARNING_DB` 指向副本。
+
+## 5. 未解决 / 待办
 
 - 生产 `model_call` 表仍 0 行 —— token 计量缺口未动（本轮不扩范围）。
 - `cognition_commit` 的 evidence 绑定目前取「最近一条 user/message + 当前 tool/call」两个 seq；
