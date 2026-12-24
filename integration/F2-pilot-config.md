@@ -13,7 +13,7 @@
 | 原生产库（未动） | `D:\dsh\learning\learning.db` |
 | 试点 home | `D:\dsh\f1\home\` |
 | 备份 | `D:\dsh\backup\f2-pilot-20261224-f2\`（ACL 限 dorgu/SYSTEM/Administrators）：`learning.db.vacuum.bak`、`profiles-feishu-cordis.patch.yml.orig`、`home-feishu-config.json`、`baseline-learning.json`、两枚 tar |
-| 桥（feishu profile） | profile patch 已改：a1-recall / cognition-note / reflection-opportunity 指向 `D:\dsh\f1\...`，dbPath=`learning-f2.db`；桥进程 **已起**（`f2-feishu-bridge` 计划任务，SYSTEM，BootTrigger，运行 `D:\dsh\start-bridge.ps1`）|
+| 桥（feishu profile） | profile patch 已改：a1-recall / cognition-note / reflection-opportunity 指向 `D:\dsh\f1\...`，dbPath=`learning-f2.db`；**桥已停（Disabled）**——见 §1.1 ⚠️ |
 | nightly（obs-only） | 计划任务 **`f2-learning-nightly`**（SYSTEM，每天 04:40，`D:\dsh\f1\run_nightly_f2.ps1`）|
 | 工作中学习原则 | `D:\dsh\ws\AGENTS.md`（feishu 默认 cwd；`dsh-agent-instructions` 在 minimal preset 下注入；已用 headless 最小会话实测注入）|
 
@@ -60,3 +60,25 @@
   observer 的实际补充（工作提交遗漏了哪些、observer 补了什么、重复了多少）、资源（调用数/token 不可精确→记录调用次数与时间）。
 - 现有 observer 的 `stage=saved signal=reinforced/exact_duplicate` + `stage=propose` 是主要计数口径。
 - 试点库 / 日志：`D:\dsh\learning\learning-f2.db`、`D:\dsh\f1\home\learning.log`、`D:\dsh\logs\bridge.stdout.log`。
+
+
+### 1.1 ⚠️ 桥冲突：mingt 与 boris alpha-bridge 同一飞书 app（2026-12-24 晚发现，桥已停）
+
+`mingt` 的桥用飞书 app「小白马」`cli_aaa9c8edbaf9dbeb`（`D:\dsh\env\bridge.env`），而 **boris 上的 alpha-bridge 也用同一个 app**
+（`E:\dsh\env\alpha_feishu.env`，12-19 迁移时把 alpha 桥指到了小白马）。飞书同一 app 只能有一条长连接，两条会互踢。
+⇒ 我 12-24 19:24 起的 `f2-feishu-bridge` 会把 boris alpha-bridge 踢下线 —— **已立即停掉并禁用**
+（`f2-feishu-bridge` = Disabled，node 进程 0 个，loop 0 个；boris alpha-bridge 保持原样）。
+
+**要试点，得先解决飞书入口（三选一，需用户定）：**
+
+1. **给 mingt 桥一个独立飞书 app**（推荐）：用户在飞书开放平台建一个测试用 bot（app id/secret），写进 `D:\dsh\env\bridge.env`
+   的 `FEISHU_APP_ID/FEISHU_APP_SECRET`，并给这个 bot 加 `D:\dsh\home\feishu\config.json` 的白名单 openid（按该 app 维度重新取）。
+   然后 `Enable-ScheduledTask f2-feishu-bridge`。
+2. **用户以飞书 `cli_aaa9c8` 小号在白马私聊发消息，由 mingt 桥接**——但会与 boris 互踢，**不可并行**；除非临时把 boris alpha-bridge 停掉（影响 Alpha 的主链路，不建议）。
+3. **不用飞书，改走现成入口**：mingt 上的 `headless` profile（`dsh --profile headless --json -`）可以用——但试点要「自然发生的工作会话」，
+   headless 需要人/任务来喂，不解决「没有工作来源」的问题。
+
+> 另：用户 12-24 指出——mingt 现在**没有人在上面派活**（alpha 已迁 boris、CI 在汤圆），所以即使桥起来了也没人发消息。
+> 试点需要一个真实的、日常使用的工作入口。**候选**：把试点改到**处暑本机**（feishu profile，已在用的日常入口，但与生产学习库/生产召回耦合，
+> 需要隔离设置）；或 mingt 桥 + 用户自己用小白马 bot 做一些真实任务；或 boris 的 feishu 入口（alpha-bridge 是 alpha 专用，不接别的）。
+> **待用户决定试点入口。**
