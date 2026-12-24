@@ -82,3 +82,45 @@
 > 试点需要一个真实的、日常使用的工作入口。**候选**：把试点改到**处暑本机**（feishu profile，已在用的日常入口，但与生产学习库/生产召回耦合，
 > 需要隔离设置）；或 mingt 桥 + 用户自己用小白马 bot 做一些真实任务；或 boris 的 feishu 入口（alpha-bridge 是 alpha 专用，不接别的）。
 > **待用户决定试点入口。**
+
+
+---
+
+# 2026-12-24 晚：试点改到两端「正在工作的 agent」= 处暑（本机）+ 芒果（芒种）
+
+用户：试点换到在工作的 agent（处暑和芒果都换），mingt 不做试点。
+mingt 的桥已停（Disabled... 见 §1.1），试点的学习入口现在在两台「正在跑 feishu 桥」的机器上。
+
+## 处暑（本机，Linux）
+
+| 项 | 值 |
+|---|---|
+| 试点库 | `/root/dsh-learning-pilot/learning-f2.db`（= 生产 `/root/.dsh-learning/learning.db` 的 `VACUUM INTO` 快照；1262 认知 / 6531 episode）|
+| F1 代码 | `/root/dsh-learning-pilot/f1/`（dsh-learning F1）+ `/root/dsh-learning-pilot/f1-feishu/plugins/`（dsh-feishu F1，node_modules 软链到原 dsh-feishu）|
+| 桥 profile | `/root/.dsh/profiles/feishu/cordis.patch.yml`：a1-recall / cognition-note / reflection-opportunity 指向 pilot 库 + F1 代码；加 `noteTools:false opportunityTools:false`（独立插件挂）|
+| 桥 | `dsh-bridge.service` 已重启（21:21:36，PID 4135755）→ 日志确认 `cognition_commit` registered、db=`learning-f2.db` |
+| 工作中学习原则 | `/root/dsh-ws/AGENTS.md`（feishu 默认 cwd；实测被注入：`Instructions from: dsh-ws/AGENTS.md`）|
+| nightly | crontab：生产 `dsh-learning nightly` + 周报 digest 已注释；新增 `40 4 * * * /root/dsh-learning-pilot/run_nightly_f2.sh`（F1 代码 + 试点库，`DSH_LEARNING_DEEP_ENABLED=0`、`DSH_LEARNING_RESEARCH_SKIP_COVERED=0`）|
+| 备份/回退 | `/root/dsh-learning-pilot/backup/cordis.patch.yml.orig-*`、`learning.env.orig-*`、`AGENTS.md.dsh-ws`；回退=恢复 profile + `systemctl restart dsh-bridge` + 恢复 crontab 那两行 |
+
+（crontab 曾因 sed 操作失误整表被覆盖，已从 `/tmp/cron.bak.1798123084` 全量恢复 36 行：原 32 行 + 注释掉的 prod nightly/digest + 新试点行。生产 nightly 现在不跑。）
+
+## 芒果（芒种，DESKTOP-N0HHQN3，ssh -i ~/.ssh/pc_ed25519 -p 2222 pc@100.84.28.40）
+
+| 项 | 值 |
+|---|---|
+| 试点库 | `D:\dsh-learning-pilot\learning-f2.db`（= `D:\dsh-learning\var\learning.db` 快照；651 认知 / 4927 episode）|
+| F1 代码 | `D:\dsh-learning-pilot\f1\` + `D:\dsh-learning-pilot\f1-feishu\`（node_modules 用 junction 指向 `D:\qjcNetDiskDownload\dsh-feishu\node_modules`）|
+| 桥 profile | `C:\Users\pc\.dsh\profiles\feishu\cordis.patch.yml`：三件套 → pilot 库 + F1 代码（a1-recall 加 memoryCliPath/memoryTools，noteTools/opportunityTools=false）；**该 profile 的 minimal→standard preset：`agentPreset=standard`** |
+| 桥 | `dsh-feishu-restart` 任务已重起（22:41:15，PID 23380）→ 日志确认 `cognition_commit` registered、db=`learning-f2.db` |
+| 工作中学习原则 | 追加到 `D:\AI-Teaching-Assistant\AGENTS.md`（默认 cwd；原文件已备份到 `D:\dsh-learning-pilot\backup\AGENTS.md.orig`）|
+| nightly | `D:\dsh-install\run_learning_nightly.ps1` 已被替换为试点脚本（指向 pilot 库、deep=0、skip_covered=0）；原脚本备份 `D:\dsh-learning-pilot\backup\run_learning_nightly.ps1.orig`；任务 `dsh-learning-nightly` 不变 |
+| 备份/回退 | `D:\dsh-learning-pilot\backup\`：`feishu-cordis.patch.yml.orig`、`learning.env.orig`、`AGENTS.md.orig`、`run_learning_nightly.ps1.orig`、`learning.db.snapshot` |
+
+**注意**：芒果 feishu 桥用飞书 app `cli_aa0c0ac4d3615d25`（与处暑 `cli_aa0f9fa058395cc7`、小白马 `cli_aaa9c8edbaf9dbeb` 都不同）——不存在互踢问题。
+
+## 两台都做了的（与之前 mingt 一致）
+- 不新增自动淘汰 / 物理遗忘（容量策略未改）
+- research 语义近重复自动跳过：关（`DSH_LEARNING_RESEARCH_SKIP_COVERED=0`）
+- 试点 nightly 只 collect+observe（深研究/反思暂时关闭，F2 后按观察逐步恢复）
+- observer 的行为：`observeMaxChars=800`、`unitChunkChars=11000`、chunk 缓存 —— 均由 F1 代码带来
