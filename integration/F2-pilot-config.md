@@ -124,3 +124,22 @@ mingt 的桥已停（Disabled... 见 §1.1），试点的学习入口现在在�
 - research 语义近重复自动跳过：关（`DSH_LEARNING_RESEARCH_SKIP_COVERED=0`）
 - 试点 nightly 只 collect+observe（深研究/反思暂时关闭，F2 后按观察逐步恢复）
 - observer 的行为：`observeMaxChars=800`、`unitChunkChars=11000`、chunk 缓存 —— 均由 F1 代码带来
+
+
+## 每日健康检查（2026-12-24 加）
+
+- **处暑**：cron `10 9 * * * /root/dsh-learning-pilot/check_f2_health.sh` → 写 `/root/dsh-learning-pilot/home/health.log`
+  （一行 JSON：pilot/prod 的 cog/ep/note/learned、24h stage/inject、lastInject、dbMB、status；+ warn 计数）。
+  查：桥活着、试点库可读、nightly 日志新鲜（>36h 报）、桥日志 24h 错误、cognition_commit 是否在桥日志出现（7d）、
+  生产库 cutover 后是否还有注入。
+- **芒果**：计划任务 `f2-learning-health`（每天 09:10，SYSTEM）→ `D:\dsh-learning-pilot\mz_health.ps1` → 写 `/dsh-learning-pilot/home/health.log`。
+  查同样内容（prod lastInject 以 22:41 CST 为 cutover 阈值）。
+
+## ⚠️ 芒果试点库被清空过一次（2026-12-24 22:51，已恢复）
+
+- 22:39 建好试点库（651 认知/4927 ep）→ 22:41 桥重启加载 F1 插件（db=learning-f2.db）→ **22:51 该库变成 253 KB schema-only（cog=0, 1 note）**；
+  没有找到是哪个进程干的（nightly 任务 4:40 未触发，无 pilot nightly 日志；非 F1 代码的路径会删除——它只做 CREATE IF NOT EXISTS）。
+  最可能的解释：桥进程（或某个 CLI 子进程）在 windows 上打开该库时 WAL 丢失/首次打开重建。
+- 已从 `D:\dsh-learning-pilot\backup\learning.db.snapshot` 恢复（651/4927），桥重新拉起（PID 26612），
+  之后 health.log 记录 `warn=0`、`bridge=1`、pilot=651/4927。
+- 待观察：若再发生，需查 `openStore` 是否在 WAL 模式下被多个进程并发打开导致主库文件被截断（sqlite WAL 恢复场景）。
