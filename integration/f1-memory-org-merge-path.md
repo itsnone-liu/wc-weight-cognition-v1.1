@@ -56,3 +56,15 @@
 1. 先等 F2 试点（mingt，1–2 周）结果 → 决定 F1 是否合并 main。
 2. 合并 F1 到 main 后，再把 memory-org 合进 main（或先 `feat/cognition-memory-merge` 试合跑全量测试）。
 3. 融合代码第一版只做 B 的 epistemic/w_origin 补齐 + C 的夜间组织可选阶段；不做 A/B 之外的改名。
+
+
+## 5. 合并已执行（2026-12-25）
+
+- dsh-learning 分支 `feat/cognition-memory-f1`：`bdeb697` merge experiments/memory-org（.gitignore 冲突一条，已解；411/411 测试通过）
+- `79520b6` 融合 B 步：`cli/propose.mjs` 写入后 `kernelStamp` → `ensureKernel`（幂等扩列）+ 按 kind/status/origin 写
+  `epistemic`（hypothesis→hypothesis；active→supported；其余 unknown）与 `w_origin`（induction→experience / analogy→inference / external→model_prior）；
+  +1 测试（412/412 通过）。
+- 已重新部署到处暑/芒果试点目录（`.../f1/` 含 `memory-org/`）；**未改**任何 profile/nightly 配置（行为不变）。
+- 观察：处暑试点库已有 kernel 表列（来自 12-21 实验残留：epistemic/entity_key/entity_type 有，w_origin/boundary/provenance 无），
+  首次 propose 写入时 `ensureKernel` 会补齐；老行保持 epistemic='unknown'、w_origin 默认 'legacy'。
+- 未做（需另议）：夜间「经历组织」阶段（C 步，memoryOrgSweep）尚未接入 nightly；memory-org 的 ops CLI 仍只在手工/实验路径。
