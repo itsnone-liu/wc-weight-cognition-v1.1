@@ -68,3 +68,17 @@
 - 观察：处暑试点库已有 kernel 表列（来自 12-21 实验残留：epistemic/entity_key/entity_type 有，w_origin/boundary/provenance 无），
   首次 propose 写入时 `ensureKernel` 会补齐；老行保持 epistemic='unknown'、w_origin 默认 'legacy'。
 - 未做（需另议）：夜间「经历组织」阶段（C 步，memoryOrgSweep）尚未接入 nightly；memory-org 的 ops CLI 仍只在手工/实验路径。
+
+
+## 6. C 步已接入（2026-12-25）：夜间「经历组织」进 nightly
+
+- 新模块 `learner/memory-org-night.mjs` → `runMemoryOrgNight(db, config)`：
+  - 取最近有内容的新经历（`outcome<>'unknown'`），`p5_state`（memory-org identity.mjs）去重：new/pending/failed/changed 才处理，done+同 hash 跳过；
+  - 组织模型（复用 research 档模型，输出预算 ≥1600）→ JSON 提案 → `memory-org/evolution/ops.mjs` `run()`（operation 行 + 事务 + undo）：
+    create（含 entity+entity_key → `resolveEntity` 复用稳定实体）/ link / revise / merge / supersedes（+ supersede follow-up）；
+  - 每 run 上界 `memoryOrgPerRun`（默认 6 经历）/ `memoryOrgMaxCalls`（默认 8 调用）；失败下一晚重试。
+- nightly 在 `observe` 之后插入该阶段（**独立于 deep 开关**；试点期 deep=0 也组织；summary 加 `memoryOrg` 字段）。
+- config：`DSH_LEARNING_MEMORY_ORG`（默认 1）/`_PER_RUN`/`_CALLS`/`_TIER`（默认 research）。
+- tests `memory-org-night.test.mjs` 6 例；全量 **418/418** 通过（`5e0f0c1`）。
+- 已部署处暑/芒果试点目录；处暑手动跑 1 次 `memoryOrg`（1 episode → done，proposals 0）。
+- 待观察：真实 nightly 里 `memoryOrg` 的实际产出与成本（每经历 1 次 pro 档调用）。
